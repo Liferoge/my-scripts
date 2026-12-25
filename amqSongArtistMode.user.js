@@ -1350,14 +1350,8 @@ function clearScoreboard() {
 
         #flushPendingReveal(kind) {
             const pending = this.#pendingReveals[kind];
-            const hashes = this.#playerHashes[kind];
-            if (this.#revealFlushed[kind] || !pending.size || pending.size < hashes.size) return;
-
-            hashes.forEach((_, player) => {
-                if (pending.has(player)) this.#showPlayerAnswer(player, pending.get(player), kind);
-            });
+            pending.forEach((value, player) => this.#showPlayerAnswer(player, value, kind));
             pending.clear();
-            this.#revealFlushed[kind] = true;
         }
 
         // =========================
@@ -1403,6 +1397,7 @@ function clearScoreboard() {
 
         #answerReveal() {
             this.#lockAnswers();
+            this.#outbox = []; // prévias pendentes já não importam
 
             const template = (kind, val) =>
             `${this.#SIGNATURE}${this.#HEADERS.reveal}${this.#HEADERS[kind]}${val}`;
@@ -1427,14 +1422,28 @@ function clearScoreboard() {
 
     #sendMessage(msg, teamMessage = false) {
         if (this.#updateRequired || this.#updateNoticeShown) return Promise.resolve(false);
-        const item = { msg: String(msg).slice(0, 150), team: Boolean(teamMessage), head: String(msg).slice(0, 5) };
-        // Prévia de digitação: mantém só a versão mais recente na fila
-        if (item.head.startsWith(this.#SIGNATURE + this.#HEADERS.preview)) {
-            this.#outbox = this.#outbox.filter(o => o.head !== item.head);
+        const text = String(msg).slice(0, 150);
+        const head = text.slice(0, 5);
+        if (!head.startsWith(this.#SIGNATURE + this.#HEADERS.preview)) {
+            this.#chatSend(text, teamMessage);
+            return Promise.resolve(true);
         }
-        this.#outbox.push(item);
+        this.#outbox = this.#outbox.filter(o => o.head !== head);
+        this.#outbox.push({ msg: text, team: Boolean(teamMessage), head });
         if (!this.#outboxTimer) this.#pumpOutbox();
         return Promise.resolve(true);
+    }
+
+    #chatSend(msg, team) {
+        try {
+            unsafeWindow.socket.sendCommand({
+                type: "lobby",
+                command: "game chat message",
+                data: { msg, teamMessage: Boolean(team) }
+            });
+        } catch (e) {
+            console.warn("S/A: falha ao enviar pelo chat", e);
+        }
     }
 
     #pumpOutbox() {
@@ -1443,16 +1452,8 @@ function clearScoreboard() {
             this.#outboxTimer = null;
             return;
         }
-        try {
-            unsafeWindow.socket.sendCommand({
-                type: "lobby",
-                command: "game chat message",
-                data: { msg: item.msg, teamMessage: item.team }
-            });
-        } catch (e) {
-            console.warn("S/A: falha ao enviar pelo chat", e);
-        }
-        this.#outboxTimer = setTimeout(() => this.#pumpOutbox(), 350);
+        this.#chatSend(item.msg, item.team);
+        this.#outboxTimer = setTimeout(() => this.#pumpOutbox(), 400);
     }
 
         // =========================
@@ -1472,13 +1473,7 @@ function clearScoreboard() {
         }
 
         #queueDraftSend(kind, value) {
-            if (!unsafeWindow.quiz?.teamMode) return;
-            const text = String(value ?? "");
-            clearTimeout(this.#draftSendTimer[kind]);
-            this.#draftSendTimer[kind] = setTimeout(() => {
-                this.#draftSendTimer[kind] = null;
-                this.#sendTeamDraft(kind, text);
-            }, 900);
+            this.#sendTeamDraft(kind, value);
         }
 
         #clearDraftTimer(kind) {
