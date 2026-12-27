@@ -820,6 +820,122 @@ function charMessageLines(found, names) {
     return out;
 }
 
+    // =========================
+    // AUTOCOMPLETE (/sam dd)
+    // =========================
+    const DD_KEY = "sam_dropdowns";
+    const ddCatalogs = { song: [], artist: [], character: [] };
+    let ddEnabled = GM_getValue(DD_KEY, true);
+    const ddFold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    function setDdCatalog(kind, names) {
+        ddCatalogs[kind] = [...new Set(names.filter(n => typeof n === "string" && n.trim()))]
+            .map(name => ({ name, key: ddFold(name) }))
+            .sort((a, b) => a.key.length - b.key.length);
+    }
+
+    async function loadDdCatalog(kind, endpoint, fallback) {
+        setDdCatalog(kind, fallback); // usa o banco local até o anisongdb responder
+        try {
+            const response = await fetch(`https://anisongdb.com/api/${endpoint}`);
+            if (!response.ok) throw new Error(response.status);
+            const data = await response.json();
+            if (Array.isArray(data) && data.length) setDdCatalog(kind, data);
+        } catch (e) {
+            console.warn(`S/A: autocomplete ${kind} usando o banco local`, e);
+        }
+    }
+
+    // Mesmo visual do dropdown do AMQ usado no amqSA_Itzame
+    function addDdStyle() {
+        if (document.getElementById("sam-dd-style")) return;
+        const style = document.createElement("style");
+        style.id = "sam-dd-style";
+        style.textContent = `
+            .sam-dropdown-list { position: absolute; top: 100%; left: 0; width: 100%; max-height: 190px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; z-index: 9999; margin: .2em 0 0; padding: 0; list-style: none; background: #424242; color: #d9d9d9; border-radius: .3em; box-shadow: 0 0 10px 2px rgb(0 0 0); box-sizing: border-box; text-align: left; text-shadow: none; scrollbar-width: thin; scrollbar-color: #6f6f6f #333; }
+            .sam-dropdown-list li { padding: .2em .5em; cursor: pointer; }
+            .sam-dropdown-list li:hover, .sam-dropdown-list li[aria-selected="true"] { background: #3d6d8f; }
+            .sam-dropdown-match { color: #4497ea; }
+            .sam-dropdown-list li[aria-selected="true"] .sam-dropdown-match { color: #9dc8f5; }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function attachDropdown(input, kind) {
+        if (input.dataset.samDd) return;
+        input.dataset.samDd = "1";
+        input.autocomplete = "off";
+        let list = null, items = [], index = -1, picking = false;
+        const close = () => { list?.remove(); list = null; items = []; index = -1; };
+
+        // Em artista/personagens, completa só o trecho depois da última vírgula
+        const split = () => {
+            const cut = kind === "song" ? 0 : input.value.lastIndexOf(",") + 1;
+            return [input.value.slice(0, cut), input.value.slice(cut).trim()];
+        };
+        const pick = name => {
+            const [head] = split();
+            picking = true;
+            input.value = (head ? head + " " : "") + name;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            picking = false;
+            close();
+        };
+        const highlight = () => [...list.children].forEach((row, i) => {
+            row.setAttribute("aria-selected", String(i === index));
+            if (i === index) row.scrollIntoView({ block: "nearest" });
+        });
+
+        input.addEventListener("input", () => {
+            close();
+            if (picking || !ddEnabled) return;
+            const query = ddFold(split()[1]);
+            if (query.length < 2) return;
+            const starts = [], contains = [];
+            for (const entry of ddCatalogs[kind]) {
+                const at = entry.key.indexOf(query);
+                if (at === 0) starts.push(entry.name);
+                else if (at > 0 && contains.length < 20) contains.push(entry.name);
+                if (starts.length >= 20) break;
+            }
+            items = [...starts, ...contains].slice(0, 20);
+            if (!items.length) return;
+            addDdStyle();
+            const host = input.parentElement;
+            host.style.position = "relative";
+            list = document.createElement("ul");
+            list.className = "sam-dropdown-list";
+            items.forEach((name, i) => {
+                const row = document.createElement("li");
+                const at = ddFold(name).indexOf(query);
+                const match = document.createElement("span");
+                match.className = "sam-dropdown-match";
+                match.textContent = name.slice(at, at + query.length);
+                row.append(name.slice(0, at), match, name.slice(at + query.length));
+                row.addEventListener("mousedown", e => { e.preventDefault(); pick(items[i]); });
+                list.appendChild(row);
+            });
+            host.appendChild(list);
+            index = 0; // Enter escolhe a primeira opção
+            highlight();
+        });
+        input.addEventListener("keydown", e => {
+            if (!list) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                index = (index + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+                highlight();
+            } else if (e.key === "Enter" && index >= 0) {
+                pick(items[index]);
+            } else {
+                if (e.key === "Escape" || e.key === "Enter" || e.key === "Tab") close();
+                return;
+            }
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }, true);
+        input.addEventListener("blur", close);
+    }
+
     class SongArtistMode {
         // =========================
         // CONSTANTS
@@ -853,6 +969,9 @@ function charMessageLines(found, names) {
         #charactersDb = {};
         #charactersByMal = new Map();
         #charUnits = [];      // personagens da música revelada
+        #pointParts = new Map();
+        #snapshots = new Map();
+        #lastSnapshotSender = "";
         #charLastCmd = "";
         #charLastCmdAt = 0;
         #charPending = null;  // { lines, idx }
@@ -963,6 +1082,11 @@ function charMessageLines(found, names) {
             } catch (err) {
                 console.error("S/A: falha ao carregar characters.json", err);
             }
+            const songs = Object.values(this.#songDb).filter(Array.isArray);
+            void loadDdCatalog("song", "song_name_autocomplete", songs.map(x => x[1]));
+            void loadDdCatalog("artist", "artist_autocomplete", songs.map(x => x[2]));
+            setDdCatalog("character", Object.values(this.#charactersDb)
+                .flatMap(e => e?.characters ?? []).map(c => c.name?.full));
         }
 
         // =========================
@@ -1349,6 +1473,7 @@ function charMessageLines(found, names) {
                 container.style.display = this.#enabled ? "" : "none";
 
                 const bindField = (field, kind) => {
+                    attachDropdown(field, kind);
                     field.addEventListener("input", () => {
                         applyEmojiShortcodes(field);
 
@@ -1509,6 +1634,11 @@ function charMessageLines(found, names) {
                         `S/A debug: recebidas=${this.#receivedFromOthers} ` +
                         `times=${Boolean(unsafeWindow.quiz?.teamMode)} avatares=${this.#playerContainers.size}`
                     );
+                    continue;
+                }
+                if (sender === unsafeWindow.selfName && this.#handleExtraCommand(text)) continue;
+                if (text.startsWith(this.#SIGNATURE + "x|")) {
+                    this.#receivePoints(sender, text);
                     continue;
                 }
                 if (!text.startsWith(this.#SIGNATURE)) {
@@ -1829,6 +1959,81 @@ function charMessageLines(found, names) {
                     this.#scoreCharacters(player, answer, team, processed);
                 }
             });
+        }
+
+        #handleExtraCommand(text) {
+            const [prefix, command, ...rest] = text.trim().split(/\s+/);
+            if (!["/sam", "/sa"].includes(prefix?.toLowerCase())) return false;
+            const say = msg => unsafeWindow.gameChat?.systemMessage?.(msg);
+            switch (command?.toLowerCase()) {
+                case "dd":
+                    ddEnabled = !ddEnabled;
+                    GM_setValue(DD_KEY, ddEnabled);
+                    say(`S/A autocomplete: ${ddEnabled ? "✅" : "❌"}`);
+                    return true;
+                case "points":
+                    this.#sendPoints();
+                    return true;
+                case "sync":
+                    this.#syncPoints(rest.join(" ").toLowerCase(), say);
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        // Envia o placar em uma ou mais mensagens: sa-x|parte|total|nome:música:artista:personagem
+        #sendPoints() {
+            const { song, artist, character } = this.#playerScores;
+            const names = new Set([...song.keys(), ...artist.keys(), ...character.keys()]);
+            const chunks = [];
+            let current = "";
+            for (const name of names) {
+                const item = [encodeURIComponent(name), song.get(name) || 0, artist.get(name) || 0, character.get(name) || 0].join(":");
+                if (current && current.length + item.length + 1 > 130) {
+                    chunks.push(current);
+                    current = "";
+                }
+                current += (current ? "," : "") + item;
+            }
+            if (current) chunks.push(current);
+            chunks.forEach((chunk, i) => setTimeout(() =>
+                this.#chatSend(`${this.#SIGNATURE}x|${i + 1}|${chunks.length}|${chunk}`, false), i * 400));
+        }
+
+        #receivePoints(sender, text) {
+            if (sender === unsafeWindow.selfName) return;
+            const [, part, total, data = ""] = text.split("|");
+            let pending = this.#pointParts.get(sender);
+            if (!pending || part === "1") {
+                pending = [];
+                this.#pointParts.set(sender, pending);
+            }
+            pending[Number(part) - 1] = data;
+            if (pending.filter(x => x !== undefined).length !== Number(total)) return;
+            this.#pointParts.delete(sender);
+            this.#lastSnapshotSender = sender;
+            this.#snapshots.set(sender, pending.join(",").split(",").map(item => item.split(":")));
+            unsafeWindow.gameChat?.systemMessage?.(`S/A: pontos recebidos de ${sender}. Use /sa sync para aplicar.`);
+        }
+
+        #syncPoints(target, say) {
+            const sender = target
+                ? [...this.#snapshots.keys()].find(n => n.toLowerCase() === target)
+                : this.#lastSnapshotSender;
+            const snapshot = this.#snapshots.get(sender);
+            if (!snapshot) {
+                say('S/A: nenhum placar recebido. Peça para alguém digitar "/sa points".');
+                return;
+            }
+            const maps = [this.#playerScores.song, this.#playerScores.artist, this.#playerScores.character];
+            maps.forEach(map => map.clear());
+            for (const [name, ...values] of snapshot) {
+                maps.forEach((map, i) => map.set(decodeURIComponent(name), Number(values[i]) || 0));
+            }
+            this.#saveScoreboard();
+            this.#updateScoreboard();
+            say(`S/A: placar sincronizado com ${sender}.`);
         }
 
         #getCharacters(songInfo) {
