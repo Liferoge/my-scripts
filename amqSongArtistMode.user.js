@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name               AMQ Song Artist Mode
 // @namespace          http://tampermonkey.net/
-// @version            2.3
+// @version            2.4
 // @description        Makes you able to play song/artist with other people who have this script installed
 // @author             Liferoge
 // @match              https://animemusicquiz.com/*
-// @resource           songDb https://files.catbox.moe/4d1ikt.json
+// @resource           songDb https://files.catbox.moe/ipxfxz.json
 // @resource           artistBaseDb https://github.com/Liferoge/my-scripts/raw/refs/heads/main/databases/groupversion.json
-// @resource           charactersDb https://raw.githubusercontent.com/Liferoge/my-scripts/refs/heads/main/databases/characters.json
+// @resource           charactersDb https://raw.githubusercontent.com/Liferoge/my-scripts/refs/heads/main/databases/characters_novo.json
 // @resource           groupDb https://github.com/Liferoge/my-scripts/raw/refs/heads/main/databases/groups.json
 // @grant              GM_getResourceText
 // @grant              GM_getValue
@@ -830,17 +830,23 @@ function charMessageLines(found, names) {
 
     function setDdCatalog(kind, names) {
         ddCatalogs[kind] = [...new Set(names.filter(n => typeof n === "string" && n.trim()))]
-            .map(name => ({ name, key: ddFold(name) }))
+            .map(name => ({
+                name,
+                key: ddFold(name),
+                words: kind === "song" ? null : normalizeWords(name).split(" ")
+            }))
             .sort((a, b) => a.key.length - b.key.length);
     }
 
-    async function loadDdCatalog(kind, endpoint, fallback) {
-        setDdCatalog(kind, fallback); // usa o banco local até o anisongdb responder
+    async function loadDdCatalog(kind, endpoint, fallback, extras = []) {
+        setDdCatalog(kind, [...fallback, ...extras]); // usa o banco local até o anisongdb responder
         try {
             const response = await fetch(`https://anisongdb.com/api/${endpoint}`);
             if (!response.ok) throw new Error(response.status);
             const data = await response.json();
-            if (Array.isArray(data) && data.length) setDdCatalog(kind, data);
+            if (Array.isArray(data) && data.length) {
+                setDdCatalog(kind, [...data, ...extras]);
+            }
         } catch (e) {
             console.warn(`S/A: autocomplete ${kind} usando o banco local`, e);
         }
@@ -859,6 +865,16 @@ function charMessageLines(found, names) {
             .sam-dropdown-list li[aria-selected="true"] .sam-dropdown-match { color: #9dc8f5; }
         `;
         document.head.appendChild(style);
+    }
+
+    // Cada palavra digitada precisa iniciar uma palavra diferente do nome, em qualquer ordem
+    function ddWordsMatch(words, tokens) {
+        const free = [...words];
+        return tokens.every(token => {
+            const i = free.findIndex(word => word.startsWith(token));
+            if (i >= 0) free.splice(i, 1);
+            return i >= 0;
+        });
     }
 
     function attachDropdown(input, kind) {
@@ -891,14 +907,20 @@ function charMessageLines(found, names) {
             if (picking || !ddEnabled) return;
             const query = ddFold(split()[1]);
             if (query.length < 2) return;
-            const starts = [], contains = [];
+            const roman = kind === "song" ? "" : normalizeWords(query);
+            const tokens = roman.split(" ").filter(Boolean);
+            // Prioridade: nome igual ao digitado > começa igual > romaji/outra ordem/meio do nome
+            const exact = [], starts = [], romaji = [], contains = [];
             for (const entry of ddCatalogs[kind]) {
                 const at = entry.key.indexOf(query);
-                if (at === 0) starts.push(entry.name);
-                else if (at > 0 && contains.length < 20) contains.push(entry.name);
-                if (starts.length >= 20) break;
+                if (entry.key === query) exact.push(entry.name);
+                else if (at === 0) { if (starts.length < 20) starts.push(entry.name); }
+                else if (tokens.length && entry.words.join(" ").startsWith(roman)) { if (romaji.length < 20) romaji.push(entry.name); }
+                else if (contains.length < 20 &&
+                    (at > 0 || (tokens.length && ddWordsMatch(entry.words, tokens)))) contains.push(entry.name);
             }
-            items = [...starts, ...contains].slice(0, 20);
+            exact.sort().sort((a, b) => (b === split()[1]) - (a === split()[1]));
+            items = [...exact, ...starts, ...romaji, ...contains].slice(0, 20);
             if (!items.length) return;
             addDdStyle();
             const host = input.parentElement;
@@ -907,11 +929,23 @@ function charMessageLines(found, names) {
             list.className = "sam-dropdown-list";
             items.forEach((name, i) => {
                 const row = document.createElement("li");
+                const mark = (before, matched, after) => {
+                    const span = document.createElement("span");
+                    span.className = "sam-dropdown-match";
+                    span.textContent = matched;
+                    row.append(before, span, after);
+                };
                 const at = ddFold(name).indexOf(query);
-                const match = document.createElement("span");
-                match.className = "sam-dropdown-match";
-                match.textContent = name.slice(at, at + query.length);
-                row.append(name.slice(0, at), match, name.slice(at + query.length));
+                if (at >= 0) {
+                    mark(name.slice(0, at), name.slice(at, at + query.length), name.slice(at + query.length));
+                } else {
+                    // Outra ordem ou grafia: destaca as palavras que combinaram
+                    name.split(/(\s+)/).forEach(part => {
+                        const word = normalizeWords(part);
+                        if (word && tokens.some(t => word.startsWith(t))) mark("", part, "");
+                        else row.append(part);
+                    });
+                }
                 row.addEventListener("mousedown", e => { e.preventDefault(); pick(items[i]); });
                 list.appendChild(row);
             });
@@ -919,7 +953,24 @@ function charMessageLines(found, names) {
             index = 0; // Enter escolhe a primeira opção
             highlight();
         });
+        // Enter em artista/personagens: já separa para o próximo nome
+        const addComma = () => {
+            const value = input.value.replace(/[\s,]+$/, "");
+            if (!value) return;
+            picking = true;
+            input.value = value + ", ";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            picking = false;
+            close();
+        };
         input.addEventListener("keydown", e => {
+            if (e.key === "Enter" && kind !== "song" && !e.isComposing) {
+                if (list && index >= 0) pick(items[index]);
+                addComma();
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return;
+            }
             if (!list) return;
             if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                 index = (index + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
@@ -934,6 +985,34 @@ function charMessageLines(found, names) {
             e.stopImmediatePropagation();
         }, true);
         input.addEventListener("blur", close);
+    }
+
+    // =========================
+    // MODO 2: cobra maiúsculas e símbolos (/sam mode 1|2)
+    // =========================
+    const MODE_KEY = "sam_mode";
+    let samMode = GM_getValue(MODE_KEY, 1) === 2 ? 2 : 1;
+
+    // Mantém caixa e símbolos; só iguala as variações de romaji
+    function strictFold(text) {
+        return String(text ?? "")
+            .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+            .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
+            .replace(/[’‘]/g, "'")
+            .replace(/ou|oo|ee|aa|uu|ei|ii|sh/gi, pair => pair[0])
+            .replace(/\s+/g, " ").trim();
+    }
+
+    // O nome inteiro precisa aparecer na resposta, na ordem normal ou invertida
+    function strictContains(answer, name) {
+        const text = strictFold(answer);
+        const words = strictFold(name).split(" ");
+        return [words.join(" "), [...words].reverse().join(" ")].some(phrase => {
+            if (!phrase) return false;
+            const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u").test(text);
+        });
     }
 
     class SongArtistMode {
@@ -971,7 +1050,9 @@ function charMessageLines(found, names) {
         #charUnits = [];      // personagens da música revelada
         #pointParts = new Map();
         #snapshots = new Map();
+        #snapshotModes = new Map();
         #lastSnapshotSender = "";
+        #creditBlocks = new Map(); // crédito -> artistas separados
         #charLastCmd = "";
         #charLastCmdAt = 0;
         #charPending = null;  // { lines, idx }
@@ -1083,10 +1164,20 @@ function charMessageLines(found, names) {
                 console.error("S/A: falha ao carregar characters.json", err);
             }
             const songs = Object.values(this.#songDb).filter(Array.isArray);
-            void loadDdCatalog("song", "song_name_autocomplete", songs.map(x => x[1]));
-            void loadDdCatalog("artist", "artist_autocomplete", songs.map(x => x[2]));
+            // O songDb já traz cada artista separado: [anime, música, crédito, [[artista], ...]]
+            for (const x of songs) {
+                this.#creditBlocks.set(String(x[2]).toLowerCase(), x[3] ?? []);
+            }
+            const artists = [
+                ...songs.flatMap(x => [x[2], ...(x[3] ?? []).flat()]),
+                ...Object.values(this.#groupDb).flat(2)
+            ];
+            void loadDdCatalog("song", "song_name_autocomplete",
+                songs.map(x => x[1]));
+            void loadDdCatalog("artist", "artist_autocomplete", songs.map(x => x[2]), artists);
             setDdCatalog("character", Object.values(this.#charactersDb)
-                .flatMap(e => e?.characters ?? []).map(c => c.name?.full));
+                .flatMap(e => e?.characters ?? [])
+                .flatMap(c => [c.name?.full, ...(c.name?.alternative ?? [])]));
         }
 
         // =========================
@@ -1561,7 +1652,7 @@ function charMessageLines(found, names) {
     this.#updateScoreboard();
 
     await new Promise((resolve) => setTimeout(resolve, 50));
-    unsafeWindow.gameChat.systemMessage(`S/A: ${this.#enabled ? "✅" : "❌"}`);
+    unsafeWindow.gameChat.systemMessage(`S/A: ${this.#enabled ? "✅" : "❌"} (modo ${samMode})`);
 
 };
 
@@ -1634,6 +1725,11 @@ function charMessageLines(found, names) {
                         `S/A debug: recebidas=${this.#receivedFromOthers} ` +
                         `times=${Boolean(unsafeWindow.quiz?.teamMode)} avatares=${this.#playerContainers.size}`
                     );
+                    continue;
+                }
+                const mode = /^\/sam mode ([12])$/i.exec(text.trim());
+                if (mode) {
+                    this.#setMode(Number(mode[1]), sender);
                     continue;
                 }
                 if (sender === unsafeWindow.selfName && this.#handleExtraCommand(text)) continue;
@@ -1723,10 +1819,10 @@ function charMessageLines(found, names) {
         // =========================
         #autoSubmit() {
             const song = this.#songField.value.trim();
-            const artist = this.#artistField.value.trim();
+            const artist = this.#artistField.value.replace(/[\s,]+$/, "").trim();
             if (song && !this.#currentSong) this.#submitAnswer("song", song);
             if (artist && !this.#currentArtist) this.#submitAnswer("artist", artist);
-            const character = this.#characterField.value.trim();
+            const character = this.#characterField.value.replace(/[\s,]+$/, "").trim();
             if (character && !this.#currentCharacter) this.#submitAnswer("character", character);
         }
 
@@ -1961,6 +2057,13 @@ function charMessageLines(found, names) {
             });
         }
 
+        #setMode(mode, sender) {
+            if (mode === samMode) return;
+            samMode = mode;
+            GM_setValue(MODE_KEY, mode);
+            unsafeWindow.gameChat?.systemMessage?.(`S/A: modo ${mode} ativado por ${sender}.`);
+        }
+
         #handleExtraCommand(text) {
             const [prefix, command, ...rest] = text.trim().split(/\s+/);
             if (!["/sam", "/sa"].includes(prefix?.toLowerCase())) return false;
@@ -1969,7 +2072,7 @@ function charMessageLines(found, names) {
                 case "dd":
                     ddEnabled = !ddEnabled;
                     GM_setValue(DD_KEY, ddEnabled);
-                    say(`S/A autocomplete: ${ddEnabled ? "✅" : "❌"}`);
+                    say(`S/A dropdown: ${ddEnabled ? "✅" : "❌"}`);
                     return true;
                 case "points":
                     this.#sendPoints();
@@ -1998,12 +2101,13 @@ function charMessageLines(found, names) {
             }
             if (current) chunks.push(current);
             chunks.forEach((chunk, i) => setTimeout(() =>
-                this.#chatSend(`${this.#SIGNATURE}x|${i + 1}|${chunks.length}|${chunk}`, false), i * 400));
+                this.#chatSend(`${this.#SIGNATURE}x|${i + 1}|${chunks.length}|${chunk}|${samMode}`, false), i * 400));
         }
 
         #receivePoints(sender, text) {
             if (sender === unsafeWindow.selfName) return;
-            const [, part, total, data = ""] = text.split("|");
+            const [, part, total, data = "", mode] = text.split("|");
+            if (mode === "1" || mode === "2") this.#snapshotModes.set(sender, Number(mode));
             let pending = this.#pointParts.get(sender);
             if (!pending || part === "1") {
                 pending = [];
@@ -2031,6 +2135,7 @@ function charMessageLines(found, names) {
             for (const [name, ...values] of snapshot) {
                 maps.forEach((map, i) => map.set(decodeURIComponent(name), Number(values[i]) || 0));
             }
+            if (this.#snapshotModes.has(sender)) this.#setMode(this.#snapshotModes.get(sender), sender);
             this.#saveScoreboard();
             this.#updateScoreboard();
             say(`S/A: placar sincronizado com ${sender}.`);
@@ -2060,7 +2165,9 @@ function charMessageLines(found, names) {
             let gained = 0;
             let matched = false;
             this.#charUnits.forEach((unit, i) => {
-                if (!validCharName(answer, unit.names)) return;
+                if (samMode === 2
+                    ? !unit.names.some(name => strictContains(answer, name))
+                    : !validCharName(answer, unit.names)) return;
                 matched = true;
                 unit.foundBy.add(team ?? player);
                 if (teamSet?.has(i)) return;
@@ -2727,13 +2834,23 @@ function charMessageLines(found, names) {
         }
         if (song) return song;
     }
-    // Música fora do banco: usa os dados do próprio AMQ
+    // Música fora dos bancos: usa os dados do próprio AMQ
     const info = this.#officialInfo;
     if (!info) return null;
-    const artists = info.artist
-        .split(/\s*,\s*|\s+&\s+|\s+(?:feat\.?|ft\.)\s+/i)
-        .filter(Boolean);
-    return [null, info.songName, info.artist, artists.map(a => [a])];
+    const known = name => this.#creditBlocks.get(name.toLowerCase());
+    let blocks = known(info.artist);
+    if (!blocks) {
+        // "&" só separa quando os dois lados são artistas conhecidos
+        blocks = info.artist
+            .split(/\s*,\s*|\s+(?:feat\.?|ft\.)\s+/i)
+            .filter(Boolean)
+            .flatMap(part => {
+                const pieces = part.split(/\s+&\s+/);
+                return !known(part) && pieces.every(known) ? pieces : [part];
+            })
+            .map(a => [a]);
+    }
+    return [null, info.songName, info.artist, blocks.length ? blocks : [[info.artist]]];
 }
 
 #getRoundKey() {
@@ -2745,6 +2862,10 @@ function charMessageLines(found, names) {
     const player = compact(answer);
     if (!player) return false;
     // Aceita o título do banco ou o título oficial do AMQ
+    if (samMode === 2) {
+        return [this.#getSongData()?.[1], this.#officialInfo?.songName]
+            .some(title => title && strictFold(title) === strictFold(answer));
+    }
     return [this.#getSongData()?.[1], this.#officialInfo?.songName]
         .some(title => title && compact(title) === player);
 }
@@ -2825,18 +2946,22 @@ function charMessageLines(found, names) {
     if (!answerWords.length) return [];
 
     return this.#buildArtistEntries().filter(entry =>
-                                             this.#artistEntryMatchesAnswer(answerWords, entry)
+                                             this.#artistEntryMatchesAnswer(answerWords, entry) &&
+                                             (samMode !== 2 || entry.aliases.some(alias => strictContains(answer, alias)))
                                             );
 }
 
 #artistEntryMatchesAnswer(answerWords, entry) {
+    // shi = si, só para artistas (mesma regra dos personagens)
+    const sh = text => String(text).replace(/sh/g, "s");
+    answerWords = answerWords.map(sh);
     const answerCollapsed = answerWords.join("");
-    const answerCompact = this.#normalizeCompactAnswer(answerWords.join(" "));
+    const answerCompact = sh(this.#normalizeCompactAnswer(answerWords.join(" ")));
 
     return entry.aliases.some(alias => {
         const aliasRaw = String(alias ?? "");
 
-        const aliasWords = this.#normalizeAnswer(aliasRaw)
+        const aliasWords = sh(this.#normalizeAnswer(aliasRaw))
         .split(" ")
         .filter(Boolean);
 
@@ -2846,13 +2971,13 @@ function charMessageLines(found, names) {
         const aliasCollapsedWords = String(aliasRaw)
         .trim()
         .split(/\s+/)
-        .map(part => this.#normalizeAnswer(part).replace(/\s+/g, ""))
+        .map(part => sh(this.#normalizeAnswer(part)).replace(/\s+/g, ""))
         .filter(Boolean);
         const reversedAliasCollapsedWords = [...aliasCollapsedWords].reverse();
 
         const aliasCollapsed = aliasCollapsedWords.join("");
         const reversedAliasCollapsed = reversedAliasCollapsedWords.join("");
-        const aliasCompact = this.#normalizeCompactAnswer(aliasRaw);
+        const aliasCompact = sh(this.#normalizeCompactAnswer(aliasRaw));
         const isShortAlias = aliasCompact.length <= 2;
 
         if (isShortAlias) {
