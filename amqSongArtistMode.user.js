@@ -1170,7 +1170,10 @@ function charMessageLines(found, names) {
             }
             const artists = [
                 ...songs.flatMap(x => [x[2], ...(x[3] ?? []).flat()]),
-                ...Object.values(this.#groupDb).flat(2)
+                ...Object.values(this.#groupDb).flat(2),
+                // membros que só existem no groupversion.json (ex.: KIHOW)
+                ...Object.values(this.#artistBaseDb).flat()
+                    .flatMap(b => b.members ?? []).flat()
             ];
             void loadDdCatalog("song", "song_name_autocomplete",
                 songs.map(x => x[1]));
