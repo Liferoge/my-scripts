@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name               AMQ Song Artist Mode
 // @namespace          http://tampermonkey.net/
-// @version            2.4
+// @version            2.6
 // @description        Makes you able to play song/artist with other people who have this script installed
 // @author             Liferoge
 // @match              https://animemusicquiz.com/*
@@ -2150,6 +2150,7 @@ function charMessageLines(found, names) {
             return entry.characters
                 .map(c => ({
                     names: [...new Set([c.name?.full, ...(c.name?.alternative ?? [])].filter(Boolean))],
+                    main: c.role === "MAIN",
                     foundBy: new Set() // time (modo times) ou jogador (solo)
                 }))
                 .filter(c => c.names.length);
@@ -2648,7 +2649,70 @@ function charMessageLines(found, names) {
                 entriesEl.scrollTop = scroll;
             }
             this.#renderCharacterStandings(shell, items, teamMode);
+            this.#renderCharacterList(shell, teamMode);
             positionSaScoreboard();
+            this.#fitPanel(shell, entriesEl);
+        }
+
+        // O painel copia a altura fixa do placar do AMQ: libera para crescer sem sobrepor
+        #fitPanel(shell, entriesEl) {
+            const set = (element, styles) => {
+                for (const [name, value] of Object.entries(styles)) element.style.setProperty(name, value, "important");
+            };
+            set(shell, { height: "auto", "max-height": "none", "flex-direction": "column", overflow: "visible" });
+            set(entriesEl, { height: "auto", "min-height": "0", "max-height": "30vh", "overflow-y": "auto", flex: "0 0 auto" });
+            // O fundo escuro também cobre as tabelas de personagens
+            const background = getComputedStyle(entriesEl.parentElement).backgroundColor;
+            if (background === "rgba(0, 0, 0, 0)") shell.style.backgroundColor = "#424242";
+
+            // A lista ocupa só o espaço que sobra na tela; o resto fica na rolagem
+            const list = shell.querySelector("#sam-ch-list")?.lastElementChild;
+            if (list && list.style.display !== "none") {
+                const space = window.innerHeight - list.getBoundingClientRect().top - 12;
+                list.style.maxHeight = `${Math.round(Math.max(70, Math.min(260, space)))}px`;
+            }
+        }
+
+        // Lista minimizável dos personagens da última música revelada (✅/❌ seu ou do seu time)
+        #renderCharacterList(shell, teamMode) {
+            let box = shell.querySelector("#sam-ch-list");
+            if (!box) {
+                box = document.createElement("div");
+                box.id = "sam-ch-list";
+                box.style.cssText = "padding:4px 6px;border-top:1px solid rgba(255,255,255,.25);font-size:11px;line-height:1.4;flex-shrink:0;text-align:left";
+                shell.appendChild(box);
+            }
+            const me = unsafeWindow.selfName;
+            const owner = teamMode ? this.#getPlayerTeamNumber(me) : me;
+            const units = this.#charUnits
+                .map(u => ({ name: u.names[0], main: u.main, found: u.foundBy.has(owner) }))
+                .sort((a, b) => b.main - a.main);
+            const minimized = GM_getValue("sam_ch_list_min", false);
+            const key = JSON.stringify([minimized, units]);
+            if (box.dataset.key === key) return;
+            box.dataset.key = key;
+
+            const scroll = box.lastElementChild?.scrollTop ?? 0;
+            const title = document.createElement("div");
+            const hits = units.filter(u => u.found).length;
+            title.textContent = `${minimized ? "▸" : "▾"} Characters${units.length ? ` (${hits}/${units.length})` : ""}`;
+            title.style.cssText = "cursor:pointer;font-weight:bold;font-size:12px;text-align:center;user-select:none";
+            title.onclick = () => {
+                GM_setValue("sam_ch_list_min", !minimized);
+                this.#updateScoreboard();
+            };
+
+            const list = document.createElement("div");
+            list.style.cssText = "max-height:180px;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6f6f6f #333";
+            list.style.display = minimized ? "none" : "block";
+            for (const unit of units) {
+                const row = document.createElement("div");
+                row.textContent = `${unit.found ? "✅" : "❌"} ${unit.name}${unit.main ? " (Main)" : ""}`;
+                list.appendChild(row);
+            }
+            if (!units.length) list.textContent = "-";
+            box.replaceChildren(title, list);
+            list.scrollTop = scroll;
         }
 
         // Placar próprio de personagens, menor, abaixo do S/A Standings
