@@ -2,12 +2,24 @@
   "FranChouChou": [
     {
       "members": [
-        ["Asami Tano"],
-        ["Risa Taneda"],
-        ["Minami Tanaka"],
-        ["Kaede Hondo"],
-        ["Rika Kinugawa"],
-        ["Maki Kawase"]
+        [
+          "Asami Tano"
+        ],
+        [
+          "Risa Taneda"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ],
+        [
+          "Maki Kawase"
+        ]
       ],
       "songs": [
         "Oikaze Travelers",
@@ -30,33 +42,171 @@
     },
     {
       "members": [
-        ["Kana Hanazawa"],
-        ["Asami Tano"],
-        ["Risa Taneda"],
-        ["Minami Tanaka"],
-        ["Kaede Hondo"],
-        ["Rika Kinugawa"],
-        ["Maki Kawase"]
+        [
+          "Kana Hanazawa"
+        ],
+        [
+          "Asami Tano"
+        ],
+        [
+          "Risa Taneda"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ],
+        [
+          "Maki Kawase"
+        ]
       ],
       "songs": [
         "Bucchakete For You"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Asami Tano"
+        ],
+        [
+          "Risa Taneda"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ],
+        [
+          "Maki Kawase"
+        ]
+      ],
+      "songs": [
+        "To my Dearest",
+        "Yomigaere",
+        "Yume o Te ni, Modoreru Basho mo Nai Hibi o",
+        "Bouken Zundokodon!",
+        "Kyou ga Rekishi ni Nokoru Nara"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Mamoru Miyano"
+        ],
+        [
+          "Asami Tano"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ]
+      ],
+      "songs": [
+        "DEAD or RAP!!!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Asami Tano"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ],
+        [
+          "Maki Kawase"
+        ]
+      ],
+      "songs": [
+        "Gekkou Survive"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kotono Mitsuishi"
+        ],
+        [
+          "Asami Tano"
+        ],
+        [
+          "Risa Taneda"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ],
+        [
+          "Maki Kawase"
+        ]
+      ],
+      "songs": [
+        "Yuukyuu Never Die",
+        "Matataku Sora ni Akogarete"
       ]
     }
   ],
   "Liella!": [
     {
       "members": [
-        ["Liyuu"],
-        ["Sayuri Date"],
-        ["Naomi Payton"],
-        ["Nako Misaki"],
-        ["Nagisa Aoyama"],
-        ["Nozomi Suzuhara"],
-        ["Akane Yabushima"],
-        ["Wakana Ookuma"],
-        ["Aya Emori"],
-        ["Yuina"],
-        ["Sakura Sakakura"]
+        [
+          "Liyuu"
+        ],
+        [
+          "Sayuri Date"
+        ],
+        [
+          "Naomi Payton"
+        ],
+        [
+          "Nako Misaki"
+        ],
+        [
+          "Nagisa Aoyama"
+        ],
+        [
+          "Nozomi Suzuhara"
+        ],
+        [
+          "Akane Yabushima"
+        ],
+        [
+          "Wakana Ookuma"
+        ],
+        [
+          "Aya Emori"
+        ],
+        [
+          "Yuina"
+        ],
+        [
+          "Sakura Sakakura"
+        ]
       ],
       "songs": [
         "Let's be ONE",
@@ -69,12 +219,24 @@
     },
     {
       "members": [
-        ["Liyuu"],
-        ["Sayuri Date"],
-        ["Naomi Payton"],
-        ["Nako Misaki"],
-        ["Nagisa Aoyama"],
-        ["Nozomi Suzuhara"]
+        [
+          "Liyuu"
+        ],
+        [
+          "Sayuri Date"
+        ],
+        [
+          "Naomi Payton"
+        ],
+        [
+          "Nako Misaki"
+        ],
+        [
+          "Nagisa Aoyama"
+        ],
+        [
+          "Nozomi Suzuhara"
+        ]
       ],
       "songs": [
         "Go!! Restart"
@@ -82,15 +244,33 @@
     },
     {
       "members": [
-        ["Liyuu"],
-        ["Sayuri Date"],
-        ["Naomi Payton"],
-        ["Nako Misaki"],
-        ["Nagisa Aoyama"],
-        ["Nozomi Suzuhara"],
-        ["Akane Yabushima"],
-        ["Wakana Ookuma"],
-        ["Aya Emori"]
+        [
+          "Liyuu"
+        ],
+        [
+          "Sayuri Date"
+        ],
+        [
+          "Naomi Payton"
+        ],
+        [
+          "Nako Misaki"
+        ],
+        [
+          "Nagisa Aoyama"
+        ],
+        [
+          "Nozomi Suzuhara"
+        ],
+        [
+          "Akane Yabushima"
+        ],
+        [
+          "Wakana Ookuma"
+        ],
+        [
+          "Aya Emori"
+        ]
       ],
       "songs": [
         "Mirai no Oto ga Kikoeru",
@@ -103,27 +283,91 @@
     },
     {
       "members": [
-        ["Liyuu"],
-        ["Naomi Payton"],
-        ["Nako Misaki"],
-        ["Nagisa Aoyama"],
-        ["Nozomi Suzuhara"],
-        ["Akane Yabushima"],
-        ["Wakana Ookuma"],
-        ["Aya Emori"]
+        [
+          "Liyuu"
+        ],
+        [
+          "Naomi Payton"
+        ],
+        [
+          "Nako Misaki"
+        ],
+        [
+          "Nagisa Aoyama"
+        ],
+        [
+          "Nozomi Suzuhara"
+        ],
+        [
+          "Akane Yabushima"
+        ],
+        [
+          "Wakana Ookuma"
+        ],
+        [
+          "Aya Emori"
+        ]
       ],
       "songs": [
         "Special Color"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Liyuu"
+        ],
+        [
+          "Sayuri Date"
+        ],
+        [
+          "Naomi Payton"
+        ],
+        [
+          "Nako Misaki"
+        ],
+        [
+          "Nagisa Aoyama"
+        ],
+        [
+          "Nozomi Suzuhara"
+        ],
+        [
+          "Akane Yabushima"
+        ],
+        [
+          "Wakana Ookuma"
+        ],
+        [
+          "Aya Emori"
+        ],
+        [
+          "Yuina"
+        ],
+        [
+          "Sakura Sakakura"
+        ]
+      ],
+      "songs": [
+        "Dazzling Game"
       ]
     }
   ],
   "StylipS": [
     {
       "members": [
-        ["Yui Ogura"],
-        ["Kaori Ishihara"],
-        ["Arisa Noto"],
-        ["Maho Matsunaga"]
+        [
+          "Yui Ogura"
+        ],
+        [
+          "Kaori Ishihara"
+        ],
+        [
+          "Arisa Noto"
+        ],
+        [
+          "Maho Matsunaga"
+        ]
       ],
       "songs": [
         "MIRACLE RUSH",
@@ -132,13 +376,37 @@
         "Hatsukoi EVOLUTION",
         "Choose meâ¡Darling"
       ]
+    },
+    {
+      "members": [
+        [
+          "Yui Ogura"
+        ],
+        [
+          "Kaori Ishihara"
+        ],
+        [
+          "Arisa Noto"
+        ],
+        [
+          "Maho Matsunaga"
+        ]
+      ],
+      "songs": [
+        "Choose me♡Darling",
+        "STUDY×STUDY"
+      ]
     }
   ],
   "Kalafina": [
     {
       "members": [
-        ["KEIKO"],
-        ["WAKANA"]
+        [
+          "KEIKO"
+        ],
+        [
+          "WAKANA"
+        ]
       ],
       "songs": [
         "Finale",
@@ -150,10 +418,18 @@
     },
     {
       "members": [
-        ["KEIKO"],
-        ["WAKANA"],
-        ["Hikaru Masai"],
-        ["Maya"]
+        [
+          "KEIKO"
+        ],
+        [
+          "WAKANA"
+        ],
+        [
+          "Hikaru Masai"
+        ],
+        [
+          "Maya"
+        ]
       ],
       "songs": [
         "ARIA",
@@ -165,11 +441,21 @@
   "Green Face": [
     {
       "members": [
-        ["Mamoru Miyano"],
-        ["Asami Tano"],
-        ["Minami Tanaka"],
-        ["Kaede Hondo"],
-        ["Rika Kinugawa"]
+        [
+          "Mamoru Miyano"
+        ],
+        [
+          "Asami Tano"
+        ],
+        [
+          "Minami Tanaka"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rika Kinugawa"
+        ]
       ],
       "songs": [
         "DEAD or RAP!!!"
@@ -179,22 +465,59 @@
   "Study": [
     {
       "members": [
-        ["Haruka Shiraishi"],
-        ["Miyu Tomita"],
-        ["Lynn"],
-        ["Madoka Asahina"],
-        ["Sayumi Suzushiro"]
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Miyu Tomita"
+        ],
+        [
+          "Lynn"
+        ],
+        [
+          "Madoka Asahina"
+        ],
+        [
+          "Sayumi Suzushiro"
+        ]
       ],
       "songs": [
         "Kankeiâ§Houteishiki"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Miyu Tomita"
+        ],
+        [
+          "Lynn"
+        ],
+        [
+          "Madoka Asahina"
+        ],
+        [
+          "Sayumi Suzushiro"
+        ]
+      ],
+      "songs": [
+        "Can now, Can now",
+        "Kankei≧Houteishiki"
       ]
     }
   ],
   "ClariS": [
     {
       "members": [
-        ["Clara"],
-        ["Karen"]
+        [
+          "Clara"
+        ],
+        [
+          "Karen"
+        ]
       ],
       "songs": [
         "Gravity",
@@ -219,19 +542,58 @@
     },
     {
       "members": [
-        ["Clara"],
-        ["Elly"],
-        ["Anna"]
+        [
+          "Clara"
+        ],
+        [
+          "Elly"
+        ],
+        [
+          "Anna"
+        ]
       ],
       "songs": [
         "Umitsuki"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Clara"
+        ],
+        [
+          "Karen"
+        ]
+      ],
+      "songs": [
+        "clever"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Clara"
+        ],
+        [
+          "Elly"
+        ],
+        [
+          "Anna"
+        ]
+      ],
+      "songs": [
+        "Revive",
+        "Hitokoto",
+        "Synchro Blue"
       ]
     }
   ],
   "MYTH & ROID": [
     {
       "members": [
-        ["KIHOW"]
+        [
+          "KIHOW"
+        ]
       ],
       "songs": [
         "TIT FOR TAT",
@@ -251,7 +613,9 @@
     },
     {
       "members": [
-        ["Mayu Maeshima"]
+        [
+          "Mayu Maeshima"
+        ]
       ],
       "songs": [
         "STYX HELIX",
@@ -262,12 +626,25 @@
         "ANGER/ANGER",
         "JINGO JUNGLE"
       ]
+    },
+    {
+      "members": [
+        [
+          "KIHOW"
+        ]
+      ],
+      "songs": [
+        "Why? RED induction",
+        "Awake Anew"
+      ]
     }
   ],
   "fripSide": [
     {
       "members": [
-        ["Yoshino Nanjo"]
+        [
+          "Yoshino Nanjo"
+        ]
       ],
       "songs": [
         "eternal reality",
@@ -295,7 +672,9 @@
     },
     {
       "members": [
-        ["nao"]
+        [
+          "nao"
+        ]
       ],
       "songs": [
         "flower of bravery"
@@ -305,7 +684,9 @@
   "supercell": [
     {
       "members": [
-        ["Koeda"]
+        [
+          "Koeda"
+        ]
       ],
       "songs": [
         "The Bravery",
@@ -320,11 +701,21 @@
   "Roselia": [
     {
       "members": [
-        ["Megu Sakuragawa"],
-        ["Haruka Kudou"],
-        ["Aina Aiba"],
-        ["Yuki Nakashima"],
-        ["Kanon Shizaki"]
+        [
+          "Megu Sakuragawa"
+        ],
+        [
+          "Haruka Kudou"
+        ],
+        [
+          "Aina Aiba"
+        ],
+        [
+          "Yuki Nakashima"
+        ],
+        [
+          "Kanon Shizaki"
+        ]
       ],
       "songs": [
         "Avant-garde HISTORY",
@@ -340,7 +731,9 @@
     },
     {
       "members": [
-        ["Aina Aiba"]
+        [
+          "Aina Aiba"
+        ]
       ],
       "songs": [
         "Safe and Sound",
@@ -349,11 +742,21 @@
     },
     {
       "members": [
-        ["Satomi Akesaka"],
-        ["Megu Sakuragawa"],
-        ["Yurika Endou"],
-        ["Haruka Kudou"],
-        ["Aina Aiba"]
+        [
+          "Satomi Akesaka"
+        ],
+        [
+          "Megu Sakuragawa"
+        ],
+        [
+          "Yurika Endou"
+        ],
+        [
+          "Haruka Kudou"
+        ],
+        [
+          "Aina Aiba"
+        ]
       ],
       "songs": [
         "Legendary",
@@ -366,19 +769,85 @@
     },
     {
       "members": [
-        ["Megu Sakuragawa"],
-        ["Aina Aiba"],
-        ["Kanon Shizaki"]
+        [
+          "Megu Sakuragawa"
+        ],
+        [
+          "Aina Aiba"
+        ],
+        [
+          "Kanon Shizaki"
+        ]
       ],
       "songs": [
         "\"Unions\" Road"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Megu Sakuragawa"
+        ],
+        [
+          "Haruka Kudou"
+        ],
+        [
+          "Aina Aiba"
+        ],
+        [
+          "Yuki Nakashima"
+        ],
+        [
+          "Kanon Shizaki"
+        ]
+      ],
+      "songs": [
+        "XV",
+        "Yume o Uchinuku Shunkan ni!",
+        "ZEAL of proud",
+        "Kyouen Red×Violet",
+        "Shien"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Aina Aiba"
+        ]
+      ],
+      "songs": [
+        "BRAVE JEWEL"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Satomi Akesaka"
+        ],
+        [
+          "Megu Sakuragawa"
+        ],
+        [
+          "Yurika Endo"
+        ],
+        [
+          "Haruka Kudou"
+        ],
+        [
+          "Aina Aiba"
+        ]
+      ],
+      "songs": [
+        "-HEROIC ADVENT-"
       ]
     }
   ],
   "RAISE A SUILEN": [
     {
       "members": [
-        ["Raychell"]
+        [
+          "Raychell"
+        ]
       ],
       "songs": [
         "Embrace of light",
@@ -389,7 +858,9 @@
   "GARNiDELiA": [
     {
       "members": [
-        ["MARiA"]
+        [
+          "MARiA"
+        ]
       ],
       "songs": [
         "grilletto"
@@ -399,7 +870,9 @@
   "sajou no hana": [
     {
       "members": [
-        ["sana"]
+        [
+          "sana"
+        ]
       ],
       "songs": [
         "Mabuta no Ura"
@@ -409,19 +882,45 @@
   "Nijigasaki Gakuen School Idol Doukoukai": [
     {
       "members": [
-        ["Miyu Kubota"],
-        ["Chiemi Tanaka"],
-        ["Akari Kito"],
-        ["Coco Hayashi"],
-        ["Moeka Koizumi"],
-        ["Maria Sashide"],
-        ["Aguri Onishi"],
-        ["Mayu Sagara"],
-        ["Natsumi Murakami"],
-        ["Kaori Maeda"],
-        ["Hinaki Yano"],
-        ["Akina Homoto"],
-        ["Shu Uchida"]
+        [
+          "Miyu Kubota"
+        ],
+        [
+          "Chiemi Tanaka"
+        ],
+        [
+          "Akari Kito"
+        ],
+        [
+          "Coco Hayashi"
+        ],
+        [
+          "Moeka Koizumi"
+        ],
+        [
+          "Maria Sashide"
+        ],
+        [
+          "Aguri Onishi"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Natsumi Murakami"
+        ],
+        [
+          "Kaori Maeda"
+        ],
+        [
+          "Hinaki Yano"
+        ],
+        [
+          "Akina Homoto"
+        ],
+        [
+          "Shu Uchida"
+        ]
       ],
       "songs": [
         "Nijigasaki Gakuen Kouka (Rock ver.)"
@@ -429,25 +928,175 @@
     },
     {
       "members": [
-        ["Miyu Kubota"],
-        ["Chiemi Tanaka"],
-        ["Akari Kito"],
-        ["Tomori Kusunoki"],
-        ["Maria Sashide"],
-        ["Aguri Onishi"],
-        ["Mayu Sagara"],
-        ["Natsumi Murakami"],
-        ["Kaori Maeda"]
+        [
+          "Miyu Kubota"
+        ],
+        [
+          "Chiemi Tanaka"
+        ],
+        [
+          "Akari Kito"
+        ],
+        [
+          "Tomori Kusunoki"
+        ],
+        [
+          "Maria Sashide"
+        ],
+        [
+          "Aguri Onishi"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Natsumi Murakami"
+        ],
+        [
+          "Kaori Maeda"
+        ]
       ],
       "songs": [
         "Niji-iro Passions!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miyu Kubota"
+        ],
+        [
+          "Chiemi Tanaka"
+        ],
+        [
+          "Akari Kito"
+        ],
+        [
+          "Tomori Kusunoki"
+        ],
+        [
+          "Maria Sashide"
+        ],
+        [
+          "Aguri Onishi"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Natsumi Murakami"
+        ],
+        [
+          "Kaori Maeda"
+        ]
+      ],
+      "songs": [
+        "NEO SKY, NEO MAP!",
+        "Yume ga Koko kara Hajimaru yo",
+        "Mirai Harmony"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miyu Kubota"
+        ],
+        [
+          "Chiemi Tanaka"
+        ],
+        [
+          "Akari Kito"
+        ],
+        [
+          "Tomori Kusunoki"
+        ],
+        [
+          "Moeka Koizumi"
+        ],
+        [
+          "Maria Sashide"
+        ],
+        [
+          "Aguri Onishi"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Natsumi Murakami"
+        ],
+        [
+          "Kaori Maeda"
+        ],
+        [
+          "Akina Homoto"
+        ],
+        [
+          "Shu Uchida"
+        ]
+      ],
+      "songs": [
+        "Yume ga Bokura no Taiyou sa",
+        "Colorful Dreams! Colorful Smiles!",
+        "TOKIMEKI Runners (TV Anime Sounyuuka Ver.)",
+        "Love U my friends (TV Anime Sounyuuka Ver.)",
+        "Future Parade",
+        "Level Oops! Adventures"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miyu Kubota"
+        ],
+        [
+          "Chiemi Tanaka"
+        ],
+        [
+          "Akari Kito"
+        ],
+        [
+          "Tomori Kusunoki"
+        ],
+        [
+          "Moeka Koizumi"
+        ],
+        [
+          "Maria Sashide"
+        ],
+        [
+          "Aguri Onishi"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Natsumi Murakami"
+        ],
+        [
+          "Kaori Maeda"
+        ],
+        [
+          "Hinaki Yano"
+        ],
+        [
+          "Akina Homoto"
+        ],
+        [
+          "Shu Uchida"
+        ]
+      ],
+      "songs": [
+        "What You Gonna Do"
       ]
     }
   ],
   "Oratorio The World God Only Knows": [
     {
       "members": [
-        ["ELISA"]
+        [
+          "ELISA"
+        ]
       ],
       "songs": [
         "God only knows Daisanmaku",
@@ -456,8 +1105,12 @@
     },
     {
       "members": [
-        ["ELISA"],
-        ["Lia"]
+        [
+          "ELISA"
+        ],
+        [
+          "Lia"
+        ]
       ],
       "songs": [
         "A Whole New World God Only Knows"
@@ -465,9 +1118,15 @@
     },
     {
       "members": [
-        ["Mika Arisaka & The Sunshowers"],
-        ["ELISA"],
-        ["Satomi Kawasaki"]
+        [
+          "Mika Arisaka & The Sunshowers"
+        ],
+        [
+          "ELISA"
+        ],
+        [
+          "Satomi Kawasaki"
+        ]
       ],
       "songs": [
         "Shuuseki Kairo no Yume Tabibito"
@@ -477,7 +1136,9 @@
   "RetBear": [
     {
       "members": [
-        ["10fu"]
+        [
+          "10fu"
+        ]
       ],
       "songs": [
         "Atamannaka DEAD END"
@@ -487,19 +1148,45 @@
   "Idol College": [
     {
       "members": [
-        ["Rie Yamaguchi"],
-        ["Yui Nakajima"],
-        ["Chisato Minami"],
-        ["Kisaki Saito"],
-        ["Yuka Ebihara"],
-        ["Julia Tomita"],
-        ["Shioka Ishizuka"],
-        ["Anju Kawato"],
-        ["Eru Shigemoto"],
-        ["Hina Kanda"],
-        ["Misaki Inaba"],
-        ["Nozomi Kawaoto"],
-        ["Honoko Konno"]
+        [
+          "Rie Yamaguchi"
+        ],
+        [
+          "Yui Nakajima"
+        ],
+        [
+          "Chisato Minami"
+        ],
+        [
+          "Kisaki Saito"
+        ],
+        [
+          "Yuka Ebihara"
+        ],
+        [
+          "Julia Tomita"
+        ],
+        [
+          "Shioka Ishizuka"
+        ],
+        [
+          "Anju Kawato"
+        ],
+        [
+          "Eru Shigemoto"
+        ],
+        [
+          "Hina Kanda"
+        ],
+        [
+          "Misaki Inaba"
+        ],
+        [
+          "Nozomi Kawaoto"
+        ],
+        [
+          "Honoko Konno"
+        ]
       ],
       "songs": [
         "True End Player"
@@ -507,24 +1194,60 @@
     },
     {
       "members": [
-        ["Yui Nakajima"],
-        ["Chisato Minami"],
-        ["Yuka Ebihara"],
-        ["Shioka Ishizuka"],
-        ["Anju Kawato"],
-        ["Nozomi Kawaoto"],
-        ["Momo Izuhara"],
-        ["Himeka Kaminaguchi"],
-        ["Mai Tozawa"],
-        ["Rina Kasegawa"],
-        ["Ayaka Hirata"],
-        ["Ichigo Okazaki"],
-        ["Yuuna Kawaji"],
-        ["Shiori Tadokoro"],
-        ["Haruna Sato"],
-        ["Juria Tomita"],
-        ["Honoka Konno"],
-        ["Sora Taguchi"]
+        [
+          "Yui Nakajima"
+        ],
+        [
+          "Chisato Minami"
+        ],
+        [
+          "Yuka Ebihara"
+        ],
+        [
+          "Shioka Ishizuka"
+        ],
+        [
+          "Anju Kawato"
+        ],
+        [
+          "Nozomi Kawaoto"
+        ],
+        [
+          "Momo Izuhara"
+        ],
+        [
+          "Himeka Kaminaguchi"
+        ],
+        [
+          "Mai Tozawa"
+        ],
+        [
+          "Rina Kasegawa"
+        ],
+        [
+          "Ayaka Hirata"
+        ],
+        [
+          "Ichigo Okazaki"
+        ],
+        [
+          "Yuuna Kawaji"
+        ],
+        [
+          "Shiori Tadokoro"
+        ],
+        [
+          "Haruna Sato"
+        ],
+        [
+          "Juria Tomita"
+        ],
+        [
+          "Honoka Konno"
+        ],
+        [
+          "Sora Taguchi"
+        ]
       ],
       "songs": [
         "Pantastic!"
@@ -534,7 +1257,9 @@
   "Diamond Dust": [
     {
       "members": [
-        ["Yuri"]
+        [
+          "Yuri"
+        ]
       ],
       "songs": [
         "Kara no Hako"
@@ -544,23 +1269,377 @@
   "JAM Project": [
     {
       "members": [
-        ["Hironobu Kageyama"],
-        ["Masaaki Endoh"],
-        ["Masami Okui"],
-        ["Hiroshi Kitadani"],
-        ["Rica Matsumoto"],
-        ["Yoshiki Fukuyama"]
+        [
+          "Hironobu Kageyama"
+        ],
+        [
+          "Masaaki Endoh"
+        ],
+        [
+          "Masami Okui"
+        ],
+        [
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Yoshiki Fukuyama"
+        ]
       ],
       "songs": [
         "Genkai Battle"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Ichiro Mizuki",
+          "Mizuking",
+          "Shigeyuki Matsumoto"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Eizo Sakamoto"
+        ]
+      ],
+      "songs": [
+        "SOULTAKER",
+        "FIRE WARS",
+        "TORNADO",
+        "ALright now!",
+        "GET UP CRUSH FIGHTER!",
+        "CRUSH GEAR FIGHT!!",
+        "Ai da yo ne!! ~Gear o Tsunagou~",
+        "Kaze no EAGLE",
+        "Danger Zone"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Ichiro Mizuki",
+          "Mizuking",
+          "Shigeyuki Matsumoto"
+        ],
+        [
+          "Kenichi Sudo"
+        ]
+      ],
+      "songs": [
+        "STORM",
+        "RISING"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Yohgo Kohno"
+        ]
+      ],
+      "songs": [
+        "Kaze ni Nare",
+        "CRAZY REVOLUTION"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Hiroshi Kitadani",
+          "Hiroshi Kitadani (JAM Project)"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Eizo Sakamoto"
+        ]
+      ],
+      "songs": [
+        "Nageki no Rosario",
+        "Gasshin! God Gravion!!!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Hiroshi Kitadani",
+          "Hiroshi Kitadani (JAM Project)"
+        ],
+        [
+          "Rica Matsumoto"
+        ]
+      ],
+      "songs": [
+        "GO!GO! Rescue",
+        "March of Rescue Hero"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masami Okui",
+          "MASAMI",
+          "Masami Okui (JAM Project)"
+        ],
+        [
+          "Hiroshi Kitadani",
+          "Hiroshi Kitadani (JAM Project)"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Yoshiki Fukuyama",
+          "Yoshiki Fukuyama (JAM Project)",
+          "JAM Project (Yoshiki Fukuyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ]
+      ],
+      "songs": [
+        "Kurenai no Kiba",
+        "Enou Gasshin! Sol Gravion!!!!",
+        "VOYAGER",
+        "DRAGON",
+        "No Serenity",
+        "Meikyuu no Prisoner",
+        "Protect You",
+        "Name of the Truth",
+        "Hoshizora no Requiem",
+        "Break Out",
+        "RISING FORCE",
+        "Divine love",
+        "Dead or Alive"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masami Okui",
+          "MASAMI",
+          "Masami Okui (JAM Project)"
+        ],
+        [
+          "Hiroshi Kitadani",
+          "Hiroshi Kitadani (JAM Project)"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Yoshiki Fukuyama",
+          "Yoshiki Fukuyama (JAM Project)",
+          "JAM Project (Yoshiki Fukuyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Ricardo Cruz"
+        ]
+      ],
+      "songs": [
+        "Neppuu! Shippuu! Cybuster"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Ichiro Mizuki",
+          "Mizuking",
+          "Shigeyuki Matsumoto"
+        ],
+        [
+          "Masami Okui",
+          "MASAMI",
+          "Masami Okui (JAM Project)"
+        ],
+        [
+          "Hiroshi Kitadani",
+          "Hiroshi Kitadani (JAM Project)"
+        ],
+        [
+          "Rica Matsumoto"
+        ],
+        [
+          "Yoshiki Fukuyama",
+          "Yoshiki Fukuyama (JAM Project)",
+          "JAM Project (Yoshiki Fukuyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Ricardo Cruz"
+        ]
+      ],
+      "songs": [
+        "STORMBRINGER"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hironobu Kageyama",
+          "Hironobu Kageyama (JAM Project)",
+          "JAM Project (Hironobu Kageyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masaaki Endoh",
+          "Masaaki Endoh (JAM Project)",
+          "JAM Project (Masaaki Endoh)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Masami Okui",
+          "MASAMI",
+          "Masami Okui (JAM Project)"
+        ],
+        [
+          "Hiroshi Kitadani",
+          "Hiroshi Kitadani (JAM Project)"
+        ],
+        [
+          "Yoshiki Fukuyama",
+          "Yoshiki Fukuyama (JAM Project)",
+          "JAM Project (Yoshiki Fukuyama)",
+          "Masami Okui",
+          "Hiroshi Kitadani"
+        ],
+        [
+          "Ricardo Cruz"
+        ]
+      ],
+      "songs": [
+        "Shugoshin -The guardian-",
+        "Seijaku no Apostle",
+        "Returner ~Fukkatsu no Legend~",
+        "Akatsuki o Ute"
       ]
     }
   ],
   "FLOW": [
     {
       "members": [
-        ["KEIGO"],
-        ["KOHSHI"]
+        [
+          "KEIGO"
+        ],
+        [
+          "KOHSHI"
+        ]
       ],
       "songs": [
         "CHA-LA HEAD-CHA-LA",
@@ -571,41 +1650,287 @@
   "AOP": [
     {
       "members": [
-        ["Kei Tomoe"],
-        ["Yuuki Hirose"],
-        ["Yui Fukuo"],
-        ["Saori Ogino"],
-        ["Aoi Mizuki"],
-        ["Risa Sakurana"]
+        [
+          "Kei Tomoe"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Yui Fukuo"
+        ],
+        [
+          "Saori Ogino"
+        ],
+        [
+          "Aoi Mizuki"
+        ],
+        [
+          "Risa Sakurana"
+        ]
       ],
       "songs": [
         "Zenryoku Batankyuu"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kei Tomoe"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Yui Fukuo"
+        ],
+        [
+          "Saori Ogino"
+        ],
+        [
+          "Aoi Mizuki"
+        ],
+        [
+          "Risa Sakurana"
+        ]
+      ],
+      "songs": [
+        "Cotona MODE",
+        "Kibou TRAVELER",
+        "Ano ne, Kimi dake ni",
+        "Chou Hannou Girl",
+        "Jitensha ni Hana wa Mau",
+        "Zenryoku Batankyuu Metal Arrange"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kei Tomoe"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Misae Komori"
+        ],
+        [
+          "Saori Ogino"
+        ],
+        [
+          "Risa Sakurana"
+        ],
+        [
+          "Saki Shimizugawa"
+        ]
+      ],
+      "songs": [
+        "Kaette Kita Ultraman",
+        "Olympus no Pollon",
+        "Taiyou Sentai Sun Vulcan",
+        "Aoi Chikyuu",
+        "Honto no Kiss o Okaeshi ni",
+        "Kikoeru Kashira",
+        "Mach Baron",
+        "Getter Robo!",
+        "Tatakae! Ultraman",
+        "Ai no Kinjitou",
+        "Ginga Senpuu Braiger",
+        "Mimi-chan to Panda Kopanda",
+        "Uchuu Senkan Yamato"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kei Tomoe"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Yui Fukuo"
+        ],
+        [
+          "Saori Ogino"
+        ],
+        [
+          "Aoi Mizuki"
+        ],
+        [
+          "Risa Sakurana"
+        ],
+        [
+          "Marina Amane"
+        ]
+      ],
+      "songs": [
+        "Hanamaru Pippi wa Yoiko dake",
+        "Hanamaru Pippi wa Yoiko dake Reiwa ver."
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kei Tomoe"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Yui Fukuo"
+        ],
+        [
+          "Non Harusaki"
+        ],
+        [
+          "Seena Hoshiki"
+        ],
+        [
+          "Rin Kojima"
+        ],
+        [
+          "Yukina Tsutsumi"
+        ],
+        [
+          "Aoi Mizuki"
+        ],
+        [
+          "Hinaki Kudo"
+        ],
+        [
+          "Yuuna Asahi"
+        ]
+      ],
+      "songs": [
+        "Ai ga Nakucha Tatakaenai"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kei Tomoe"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Non Harusaki"
+        ],
+        [
+          "Seena Hoshiki"
+        ],
+        [
+          "Rin Kojima"
+        ],
+        [
+          "Yukina Tsutsumi"
+        ],
+        [
+          "Hinaki Kudo"
+        ],
+        [
+          "Yuuna Asahi"
+        ]
+      ],
+      "songs": [
+        "Koi ni Saku Nazo, Harahara to",
+        "Soreyuke! Koigokoro",
+        "Hulaing Babies",
+        "FREEDOM de Muda ni Muteki!!",
+        "Kaze Fukeba Tsukiyo no Hate ni",
+        "Sekken WOW!",
+        "TSUNAGU"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Non Harusaki"
+        ],
+        [
+          "Seena Hoshiki"
+        ],
+        [
+          "Rin Kojima"
+        ],
+        [
+          "Yukina Tsutsumi"
+        ],
+        [
+          "Hinaki Kudo"
+        ],
+        [
+          "Yuuna Asahi"
+        ]
+      ],
+      "songs": [
+        "nice to NEET you!",
+        "nice to NEET you! (with you Version)",
+        "6-tsugo no Tamashii Nayuta made"
       ]
     }
   ],
   "XX:me": [
     {
       "members": [
-        ["Saori Hayami"],
-        ["Haruka Tomatsu"],
-        ["Nanami Yamashita"],
-        ["Shizuka Ishigami"],
-        ["Kana Ichinose"]
+        [
+          "Saori Hayami"
+        ],
+        [
+          "Haruka Tomatsu"
+        ],
+        [
+          "Nanami Yamashita"
+        ],
+        [
+          "Shizuka Ishigami"
+        ],
+        [
+          "Kana Ichinose"
+        ]
       ],
       "songs": [
         "Torikago"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Haruka Tomatsu",
+          "Haruka Tomatsu (from Eclipse)",
+          "test2"
+        ]
+      ],
+      "songs": [
+        "Hitori"
       ]
     }
   ],
   "Friends": [
     {
       "members": [
-        ["Yuu Kobayashi"],
-        ["MAKO"],
-        ["Satomi Akesaka"],
-        ["Kana Asumi"],
-        ["Asami Shimoda"],
-        ["Youko Honda"]
+        [
+          "Yuu Kobayashi"
+        ],
+        [
+          "MAKO"
+        ],
+        [
+          "Satomi Akesaka"
+        ],
+        [
+          "Kana Asumi"
+        ],
+        [
+          "Asami Shimoda"
+        ],
+        [
+          "Youko Honda"
+        ]
       ],
       "songs": [
         "Kitakaze"
@@ -615,24 +1940,113 @@
   "Earth Star Dream": [
     {
       "members": [
-        ["Eri Sogabe"],
-        ["Kanon Takao"],
-        ["Yuki Nakashima"],
-        ["Izumi Araida"],
-        ["Hikaru Koide"],
-        ["Maria Tanijiri"],
-        ["Arisa Aihara"]
+        [
+          "Eri Sogabe"
+        ],
+        [
+          "Kanon Takao"
+        ],
+        [
+          "Yuki Nakashima"
+        ],
+        [
+          "Izumi Araida"
+        ],
+        [
+          "Hikaru Koide"
+        ],
+        [
+          "Maria Tanijiri"
+        ],
+        [
+          "Arisa Aihara"
+        ]
       ],
       "songs": [
         "Yume-iro Toridori Paradeâ«"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Eri Sogabe"
+        ],
+        [
+          "Kanon Takao"
+        ],
+        [
+          "Yuki Nakashima"
+        ],
+        [
+          "Izumi Araida"
+        ],
+        [
+          "Hikaru Koide"
+        ],
+        [
+          "Maria Tanijiri"
+        ],
+        [
+          "Arisa Aihara"
+        ]
+      ],
+      "songs": [
+        "Tottemo Safari",
+        "Yume-iro Toridori Parade♫",
+        "Promise you"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Yuki Nakashima"
+        ],
+        [
+          "Maria Tanijiri"
+        ],
+        [
+          "Saori Murakita"
+        ],
+        [
+          "Manae Saito"
+        ]
+      ],
+      "songs": [
+        "Blood Type☆Heartbeat"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kanon Takao"
+        ],
+        [
+          "Izumi Araida"
+        ],
+        [
+          "Hikaru Koide"
+        ],
+        [
+          "Eri Sogabe"
+        ],
+        [
+          "Arisa Aihara"
+        ]
+      ],
+      "songs": [
+        "Happy∞Effect"
       ]
     }
   ],
   "EverdreaM": [
     {
       "members": [
-        ["Misato Matsuoka"],
-        ["Hitomi Sekine"]
+        [
+          "Misato Matsuoka"
+        ],
+        [
+          "Hitomi Sekine"
+        ]
       ],
       "songs": [
         "Tsuki dake ga Miteita",
@@ -643,10 +2057,18 @@
   "Comic Girls": [
     {
       "members": [
-        ["Saori Onishi"],
-        ["Kaede Hondo"],
-        ["Rie Takahashi"],
-        ["Hikaru Akao"]
+        [
+          "Saori Onishi"
+        ],
+        [
+          "Kaede Hondo"
+        ],
+        [
+          "Rie Takahashi"
+        ],
+        [
+          "Hikaru Akao"
+        ]
       ],
       "songs": [
         "Memories"
@@ -656,7 +2078,9 @@
   "King Gnu": [
     {
       "members": [
-        ["Satoru Iguchi"]
+        [
+          "Satoru Iguchi"
+        ]
       ],
       "songs": [
         "BOY"
@@ -666,7 +2090,9 @@
   "fhÃ¡na": [
     {
       "members": [
-        ["towana"]
+        [
+          "towana"
+        ]
       ],
       "songs": [
         "divine intervention"
@@ -676,30 +2102,74 @@
   "Poppin'Party": [
     {
       "members": [
-        ["Aimi"],
-        ["Ayasa Ito"],
-        ["Sae Otsuka"],
-        ["Rimi Nishimoto"]
+        [
+          "Aimi"
+        ],
+        [
+          "Ayasa Ito"
+        ],
+        [
+          "Sae Otsuka"
+        ],
+        [
+          "Rimi Nishimoto"
+        ]
       ],
       "songs": [
         "Watashi no Kokoro wa Choco Cornet"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Aimi",
+          "KYOKO"
+        ],
+        [
+          "Sae Otsuka"
+        ]
+      ],
+      "songs": [
+        "B.O.F"
       ]
     }
   ],
   "Hasu no Sora Jogakuin School Idol Club": [
     {
       "members": [
-        ["Amane Shindo"],
-        ["Kokona Nonaka"],
-        ["Rin Kurusu"],
-        ["Kotoko Sasaki"],
-        ["Nina Hanamiya"],
-        ["Nozomi Nirei"],
-        ["Kanna Kan"],
-        ["Kona Tsukine"],
-        ["Hina Sakurai"],
-        ["Fuka Hayama"],
-        ["Miu Miyake"]
+        [
+          "Amane Shindo"
+        ],
+        [
+          "Kokona Nonaka"
+        ],
+        [
+          "Rin Kurusu"
+        ],
+        [
+          "Kotoko Sasaki"
+        ],
+        [
+          "Nina Hanamiya"
+        ],
+        [
+          "Nozomi Nirei"
+        ],
+        [
+          "Kanna Kan"
+        ],
+        [
+          "Kona Tsukine"
+        ],
+        [
+          "Hina Sakurai"
+        ],
+        [
+          "Fuka Hayama"
+        ],
+        [
+          "Miu Miyake"
+        ]
       ],
       "songs": [
         "Hanasakeba Yume Kakeru"
@@ -709,22 +2179,68 @@
   "Nagarekawa Girls": [
     {
       "members": [
-        ["Sachika Misawa"],
-        ["Miku Ito"]
+        [
+          "Sachika Misawa"
+        ],
+        [
+          "Miku Ito"
+        ]
       ],
       "songs": [
         "Mirai Fanfare"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Sachika Misawa"
+        ],
+        [
+          "Miku Ito"
+        ]
+      ],
+      "songs": [
+        "Mirai Shoujo-tachi",
+        "Uogokoro-kun Song",
+        "Nagarekawa Girls Song",
+        "Rainbow Baton"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Sachika Misawa"
+        ],
+        [
+          "Miku Ito"
+        ],
+        [
+          "The Rest of the Fucking Town"
+        ]
+      ],
+      "songs": [
+        "Aa Nagarekawa"
       ]
     }
   ],
   "SUMMONERS 2+": [
     {
       "members": [
-        ["Emiri Katou"],
-        ["Yumi Hara"],
-        ["Rumi Okubo"],
-        ["Yu Serizawa"],
-        ["Azumi Waki"]
+        [
+          "Emiri Katou"
+        ],
+        [
+          "Yumi Hara"
+        ],
+        [
+          "Rumi Okubo"
+        ],
+        [
+          "Yu Serizawa"
+        ],
+        [
+          "Azumi Waki"
+        ]
       ],
       "songs": [
         "DeCIDE"
@@ -734,7 +2250,9 @@
   "Glitter*Green": [
     {
       "members": [
-        ["Suzuko Mimori"]
+        [
+          "Suzuko Mimori"
+        ]
       ],
       "songs": [
         "Glee! Glee! Glee!"
@@ -744,24 +2262,64 @@
   "Sanshuu Chuugaku Yuusha-bu": [
     {
       "members": [
-        ["Yumi Uchiyama"],
-        ["Suzuko Mimori"],
-        ["Tomoyo Kurosawa"],
-        ["Haruka Terui"],
-        ["Juri Nagatsuma"]
+        [
+          "Yumi Uchiyama"
+        ],
+        [
+          "Suzuko Mimori"
+        ],
+        [
+          "Tomoyo Kurosawa"
+        ],
+        [
+          "Haruka Terui"
+        ],
+        [
+          "Juri Nagatsuma"
+        ]
       ],
       "songs": [
         "Hoshi to Hana"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Yumi Uchiyama"
+        ],
+        [
+          "Suzuko Mimori"
+        ],
+        [
+          "Tomoyo Kurosawa"
+        ],
+        [
+          "Haruka Terui"
+        ],
+        [
+          "Juri Nagatsuma"
+        ]
+      ],
+      "songs": [
+        "Aurora Days"
       ]
     }
   ],
   "PassCode": [
     {
       "members": [
-        ["Nao Minami"],
-        ["Kaede Takashima"],
-        ["Hinako Ogami"],
-        ["Yuna Imada"]
+        [
+          "Nao Minami"
+        ],
+        [
+          "Kaede Takashima"
+        ],
+        [
+          "Hinako Ogami"
+        ],
+        [
+          "Yuna Imada"
+        ]
       ],
       "songs": [
         "Ray"
@@ -771,7 +2329,9 @@
   "MOB CHOIR": [
     {
       "members": [
-        ["sana"]
+        [
+          "sana"
+        ]
       ],
       "songs": [
         "Exist"
@@ -781,32 +2341,6988 @@
   "Junjou no Afilia": [
     {
       "members": [
-        ["Kaori Nagisa"],
-        ["Kana Hayama"],
-        ["Yumi Terasaka"],
-        ["Anna Oda"],
-        ["Serrah Amemori"],
-        ["Amina Tojo"],
-        ["Chloe Yuki"],
-        ["Meimi Mochizuki"]
+        [
+          "Kaori Nagisa"
+        ],
+        [
+          "Kana Hayama"
+        ],
+        [
+          "Yumi Terasaka"
+        ],
+        [
+          "Anna Oda"
+        ],
+        [
+          "Serrah Amemori"
+        ],
+        [
+          "Amina Tojo"
+        ],
+        [
+          "Chloe Yuki"
+        ],
+        [
+          "Meimi Mochizuki"
+        ]
       ],
       "songs": [
         "Kyuukyoku Unbalance!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miku Doll Charlotte"
+        ],
+        [
+          "Yukafin Doll"
+        ],
+        [
+          "Louise Sforzur"
+        ],
+        [
+          "Maho Aomi"
+        ],
+        [
+          "Akane Kohinata"
+        ],
+        [
+          "Aria M Milvana"
+        ],
+        [
+          "Ayami Chercy Snow"
+        ],
+        [
+          "Emiu Weilschmidt"
+        ],
+        [
+          "Laura Sucreine"
+        ],
+        [
+          "Raymee Heavenly"
+        ],
+        [
+          "Rayna S Mauser"
+        ]
+      ],
+      "songs": [
+        "Neptune☆Sagashite",
+        "Ito",
+        "S・M・L☆",
+        "Mirai Button"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miku Doll Charlotte"
+        ],
+        [
+          "Yukafin Doll"
+        ],
+        [
+          "Louise Sforzur"
+        ],
+        [
+          "Maho Aomi"
+        ],
+        [
+          "Nana Drop Bijou"
+        ],
+        [
+          "Moe Mieray"
+        ],
+        [
+          "Momoko Naruse"
+        ],
+        [
+          "Akane Kohinata"
+        ],
+        [
+          "Ayami Chercy Snow"
+        ],
+        [
+          "Myuna Shulita"
+        ],
+        [
+          "Alice Rozen"
+        ],
+        [
+          "Love Berry Janne"
+        ]
+      ],
+      "songs": [
+        "Embrace Blade"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kaori Nagisa"
+        ],
+        [
+          "Kana Hayama"
+        ],
+        [
+          "Yumi Terasaka"
+        ],
+        [
+          "Anna Oda"
+        ],
+        [
+          "Serrah Amemori"
+        ],
+        [
+          "Amina Tojo"
+        ],
+        [
+          "Beel Natsume"
+        ],
+        [
+          "Chloe Yuki"
+        ],
+        [
+          "Meimi Mochizuki"
+        ],
+        [
+          "Maho Aomi"
+        ]
+      ],
+      "songs": [
+        "Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miku Doll Charlotte"
+        ],
+        [
+          "Yukafin Doll"
+        ],
+        [
+          "Louise Sforzur"
+        ],
+        [
+          "Maho Aomi"
+        ],
+        [
+          "Akane Kohinata"
+        ],
+        [
+          "Aria M Milvana"
+        ],
+        [
+          "Ayami Chercy Snow"
+        ],
+        [
+          "Meena M Frace"
+        ],
+        [
+          "Kurumi Lala Milk"
+        ],
+        [
+          "Rose Gardenfairy"
+        ],
+        [
+          "Meiry Malonfeel"
+        ],
+        [
+          "Karen Classica"
+        ]
+      ],
+      "songs": [
+        "Koi o Game ni Shinaide"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miku Doll Charlotte"
+        ],
+        [
+          "Yukafin Doll"
+        ],
+        [
+          "Louise Sforzur"
+        ],
+        [
+          "Maho Aomi"
+        ],
+        [
+          "Akane Kohinata"
+        ],
+        [
+          "Aria M Milvana"
+        ],
+        [
+          "Ayami Chercy Snow"
+        ],
+        [
+          "Emiu Weilschmidt"
+        ],
+        [
+          "Laura Sucreine"
+        ],
+        [
+          "Raymee Heavenly"
+        ],
+        [
+          "Kurumi Lala Milk"
+        ],
+        [
+          "Meiry Malonfeel"
+        ]
+      ],
+      "songs": [
+        "Venus☆Megamix!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Miku Doll Charlotte"
+        ],
+        [
+          "Yukafin Doll"
+        ],
+        [
+          "Louise Sforzur"
+        ],
+        [
+          "Maho Aomi"
+        ],
+        [
+          "Nana Drop Bijou"
+        ],
+        [
+          "Akane Kohinata"
+        ],
+        [
+          "Ayami Chercy Snow"
+        ],
+        [
+          "Laura Sucreine"
+        ],
+        [
+          "Raymee Heavenly"
+        ],
+        [
+          "Myuna Shulita"
+        ],
+        [
+          "Alice Rozen"
+        ],
+        [
+          "Love Berry Janne"
+        ]
+      ],
+      "songs": [
+        "Never say Never"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kaori Nagisa"
+        ],
+        [
+          "Kana Hayama"
+        ],
+        [
+          "Yumi Terasaka"
+        ],
+        [
+          "Anna Oda"
+        ],
+        [
+          "Serrah Amemori"
+        ],
+        [
+          "Amina Tojo"
+        ],
+        [
+          "Beel Natsume"
+        ],
+        [
+          "Miharu Shirayuki"
+        ],
+        [
+          "Hanabi Utase"
+        ],
+        [
+          "Asami Komiyama"
+        ]
+      ],
+      "songs": [
+        "Kono Tate ni, Kakuremasu."
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kaori Nagisa"
+        ],
+        [
+          "Kana Hayama"
+        ],
+        [
+          "Yumi Terasaka"
+        ],
+        [
+          "Anna Oda"
+        ],
+        [
+          "Serrah Amemori"
+        ],
+        [
+          "Asami Komiyama"
+        ],
+        [
+          "Yuna Satsuki"
+        ]
+      ],
+      "songs": [
+        "Kawaii Ko no Shukumei"
       ]
     }
   ],
   "BiSH": [
     {
       "members": [
-        ["CENTCHiHiRO CHiTTiii"],
-        ["AiNA THE END"],
-        ["LiNGLiNG"],
-        ["HASHiYASUME ATSUKO"],
-        ["MOMOKO GUMi COMPANY"],
-        ["Ayuni D"]
+        [
+          "CENTCHiHiRO CHiTTiii"
+        ],
+        [
+          "AiNA THE END"
+        ],
+        [
+          "LiNGLiNG"
+        ],
+        [
+          "HASHiYASUME ATSUKO"
+        ],
+        [
+          "MOMOKO GUMi COMPANY"
+        ],
+        [
+          "Ayuni D"
+        ]
       ],
       "songs": [
         "HiDE the BLUE"
+      ]
+    }
+  ],
+  "Dreaming": [
+    {
+      "members": [
+        [
+          "Chiyo Terada"
+        ]
+      ],
+      "songs": [
+        "Anpanman Taisou ~Summer Concert Version~",
+        "Obake Nante Nai sa",
+        "Anpanman Cruise ~Senjou no Dixieland Medley~",
+        "Ice Cream no Uta",
+        "Tamashii no Uta 2021"
+      ]
+    }
+  ],
+  "Walküre": [
+    {
+      "members": [
+        [
+          "Nao Toyama",
+          "Nao Touyama"
+        ],
+        [
+          "Kiyono Yasuno"
+        ],
+        [
+          "Nozomi Nishida"
+        ]
+      ],
+      "songs": [
+        "AXIA~Daisuki de Daikirai~",
+        "Namidame Bakuhatsuon"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kiyono Yasuno"
+        ],
+        [
+          "Minori Suzuki"
+        ],
+        [
+          "JUNNA"
+        ]
+      ],
+      "songs": [
+        "GIRAFFE BLUES"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Minori Suzuki"
+        ]
+      ],
+      "songs": [
+        "God Bless You",
+        "Rune ga Pikatto Hikattara"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Minori Suzuki"
+        ],
+        [
+          "JUNNA"
+        ]
+      ],
+      "songs": [
+        "LOVE! THUNDER GROW"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Nao Toyama",
+          "Nao Touyama"
+        ],
+        [
+          "Kiyono Yasuno"
+        ],
+        [
+          "JUNNA"
+        ],
+        [
+          "Nozomi Nishida"
+        ]
+      ],
+      "songs": [
+        "Koi! Halation THE WAR",
+        "Silent Hacker",
+        "Walküre ga Tomaranai",
+        "Sora no Kakera"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Nozomi Nishida"
+        ]
+      ],
+      "songs": [
+        "Onya no Ko☆girl"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Nao Toyama",
+          "Nao Touyama"
+        ],
+        [
+          "Kiyono Yasuno"
+        ],
+        [
+          "JUNNA"
+        ],
+        [
+          "Nozomi Nishida"
+        ],
+        [
+          "Shinji Kawada"
+        ]
+      ],
+      "songs": [
+        "Walküre no Birthday Song"
+      ]
+    }
+  ],
+  "i☆Ris": [
+    {
+      "members": [
+        [
+          "Yuki Wakai",
+          "Yuki Wakai from i☆Ris",
+          "Yuki"
+        ],
+        [
+          "Yu Serizawa"
+        ],
+        [
+          "Himika Akaneya"
+        ],
+        [
+          "Miyu Kubota"
+        ],
+        [
+          "Azuki Shibuya"
+        ],
+        [
+          "Saki Yamakita"
+        ]
+      ],
+      "songs": [
+        "Color",
+        "§ Rainbow",
+        "Ichizu",
+        "Itazura Taiyou",
+        "Make it!",
+        "Miracle☆Paradise",
+        "Realize!",
+        "NEXTAGE",
+        "Dream Parade",
+        "Bright Fantasy",
+        "Goin'on",
+        "Hachamecha×Strike",
+        "Re:Call",
+        "Ready Smile!!",
+        "Shining Star",
+        "DIVE TO LIVE",
+        "Memorial",
+        "Changing point",
+        "Endless Notes",
+        "Ultimate☆MAGIC",
+        "FANTASTIC ILLUSION",
+        "Believer's HEAVEN"
+      ]
+    }
+  ],
+  "m.o.v.e": [
+    {
+      "members": [
+        [
+          "Yuri Masuda"
+        ]
+      ],
+      "songs": [
+        "over drive",
+        "See you, my best love"
+      ]
+    }
+  ],
+  "T-Pistonz": [
+    {
+      "members": [
+        [
+          "Tohru Yamazaki",
+          "Ton Niino"
+        ],
+        [
+          "Hiroshi Yamazaki",
+          "Hiroshi Dot"
+        ]
+      ],
+      "songs": [
+        "Tachiagariyo",
+        "Riiyo ~Seishun no Inazuma Eleven~",
+        "Gan Gan Gagan!",
+        "Yuusha no Tamashii"
+      ]
+    }
+  ],
+  "μ's": [
+    {
+      "members": [
+        [
+          "Pile"
+        ],
+        [
+          "Yurika Kubo"
+        ],
+        [
+          "Riho Iida"
+        ],
+        [
+          "Sora Tokui"
+        ],
+        [
+          "Aina Kusuda"
+        ],
+        [
+          "Yoshino Nanjo"
+        ]
+      ],
+      "songs": [
+        "Love wing bell"
+      ]
+    }
+  ],
+  "MAHO-dou": [
+    {
+      "members": [
+        [
+          "Chiemi Chiba"
+        ],
+        [
+          "Yuki Matsuoka"
+        ],
+        [
+          "Tomoko Akiya"
+        ]
+      ],
+      "songs": [
+        "Ojamajo Carnival!!",
+        "Kiyoshi Kono Yoru",
+        "Jingle Bells",
+        "Santa ga Machi ni Yatte Kuru",
+        "Nichiyoubi wa Mahou no Ko",
+        "Onnanoko wa Benkyouchuu!",
+        "MAHO de Cha-Cha-Cha"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chiemi Chiba"
+        ],
+        [
+          "Yuki Matsuoka"
+        ],
+        [
+          "Rumi Shishido"
+        ],
+        [
+          "Ikue Ootani"
+        ],
+        [
+          "Tomoko Akiya"
+        ],
+        [
+          "Nami Miyahara"
+        ]
+      ],
+      "songs": [
+        "DANCE! Ojamajo",
+        "Ojamajo Ondo de Happy-py!!",
+        "Soreyuke! Majo Ranger",
+        "Na・I・Sho YO! Ojamajo",
+        "Suteki ∞"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chiemi Chiba"
+        ],
+        [
+          "Yuki Matsuoka"
+        ],
+        [
+          "Rumi Shishido"
+        ],
+        [
+          "Tomoko Akiya"
+        ],
+        [
+          "Nami Miyahara"
+        ]
+      ],
+      "songs": [
+        "Honjama Ojamajo Daishuugou!!",
+        "Natsu no Mahou",
+        "Ojamajo de BAN²",
+        "Sweet Song ABC",
+        "Oh! Yasai Samba",
+        "Kaeru ga Hitotsu Nakya",
+        "Ojamajo Carnival!! (Majo Minarai o Sagashite Version)",
+        "Ojamajo Carnival!! (+Kodomo-tachi Version)"
+      ]
+    }
+  ],
+  "Momoiro Clover Z": [
+    {
+      "members": [
+        [
+          "Kanako Momota",
+          "Kanako Momota from Momoiro Clover Z"
+        ],
+        [
+          "Shiori Tamai"
+        ],
+        [
+          "Ayaka Sasaki"
+        ],
+        [
+          "Reni Takagi"
+        ]
+      ],
+      "songs": [
+        "Xiao Yi Xiao!",
+        "Odoru Ponpokorin",
+        "Anata no Omimi ni Plug In!",
+        "Tsuki-iro Chainon",
+        "HERO",
+        "Renacer Serenade",
+        "Yawaku Koishite ~Zutto Bokura de Iraremasu You ni~",
+        "Kaishin no Ichigeki"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kanako Momota",
+          "Kanako Momota from Momoiro Clover Z"
+        ],
+        [
+          "Shiori Tamai"
+        ],
+        [
+          "Ayaka Sasaki"
+        ],
+        [
+          "Reni Takagi"
+        ],
+        [
+          "Momoka Ariyasu"
+        ],
+        [
+          "Akari Hayami"
+        ]
+      ],
+      "songs": [
+        "Pinky Jones",
+        "Mirai Bowl"
+      ]
+    }
+  ],
+  "ST☆RISH": [
+    {
+      "members": [
+        [
+          "Kenichi Suzumura"
+        ],
+        [
+          "Kisho Taniyama",
+          "Rodeo"
+        ],
+        [
+          "Takuma Terashima"
+        ],
+        [
+          "Mamoru Miyano"
+        ],
+        [
+          "Junichi Suwabe"
+        ],
+        [
+          "Hiro Shimono"
+        ]
+      ],
+      "songs": [
+        "Maji LOVE1000%",
+        "Mirai Chizu"
+      ]
+    }
+  ],
+  "Plasmagica": [
+    {
+      "members": [
+        [
+          "Eri Inagawa"
+        ]
+      ],
+      "songs": [
+        "Seishun wa Non-Stop! Cyan ver."
+      ]
+    },
+    {
+      "members": [
+        [
+          "Manami Numakura"
+        ],
+        [
+          "Sumire Uesaka"
+        ],
+        [
+          "Eri Inagawa"
+        ]
+      ],
+      "songs": [
+        "Ryuusei Dreamline Ballad ver."
+      ]
+    },
+    {
+      "members": [
+        [
+          "Sumire Uesaka"
+        ]
+      ],
+      "songs": [
+        "Lemon to Hachimitsu"
+      ]
+    }
+  ],
+  "ORCHERIA": [
+    {
+      "members": [
+        [
+          "Miku Ito"
+        ],
+        [
+          "Akari Kito"
+        ],
+        [
+          "Azusa Aoi"
+        ],
+        [
+          "Yuri Fujimoto"
+        ],
+        [
+          "Azusa Tachibana"
+        ]
+      ],
+      "songs": [
+        "FUTURE SESSION -Ver. Constellation-",
+        "ONENESS HARMONY -Ver. Constellation-",
+        "QUINTET PULSE",
+        "Future Never Ends",
+        "Mirai Tsunagu Orchestra",
+        "Zensekai Utahime Sengen"
+      ]
+    }
+  ],
+  "Re:vale": [
+    {
+      "members": [
+        [
+          "Shinnosuke Tachibana"
+        ]
+      ],
+      "songs": [
+        "It's ALL-for you-"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kazuyuki Okitsu"
+        ],
+        [
+          "Shinnosuke Tachibana"
+        ]
+      ],
+      "songs": [
+        "Mikansei na Bokura"
+      ]
+    }
+  ],
+  "Rhodanthe*": [
+    {
+      "members": [
+        [
+          "Nao Toyama",
+          "Nao Touyama"
+        ],
+        [
+          "Yumi Uchiyama"
+        ],
+        [
+          "Asuka Nishi",
+          "Asuka Nishi from Hoshi no Shoujo-tai☆"
+        ],
+        [
+          "Risa Taneda"
+        ],
+        [
+          "Manami Tanaka"
+        ]
+      ],
+      "songs": [
+        "Jumping!!",
+        "Your Voice",
+        "Sakura-iro Cherish",
+        "Yume-iro Parade",
+        "My Best Friends",
+        "Kirameki-iro Summer Rainbow",
+        "Happy★Pretty★Clover",
+        "Starring!!",
+        "Shining Star"
+      ]
+    }
+  ],
+  "Tokimeki Kanshasai": [
+    {
+      "members": [
+        [
+          "Rie Murakawa"
+        ],
+        [
+          "M・A・O"
+        ],
+        [
+          "Miku Ito"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Roko Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Erii Yamazaki"
+        ],
+        [
+          "Miku Ito"
+        ],
+        [
+          "Haruka Shiraishi"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Kanon Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Rie Murakawa"
+        ],
+        [
+          "Erii Yamazaki"
+        ],
+        [
+          "Miku Ito"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (An Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Haruka Ishida"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Yuuki Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "M・A・O"
+        ],
+        [
+          "Moe Toyota"
+        ],
+        [
+          "Miku Ito"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Hatsuri Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Rie Murakawa"
+        ],
+        [
+          "Erii Yamazaki"
+        ],
+        [
+          "Haruka Shiraishi"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Mikan Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "M・A・O"
+        ],
+        [
+          "Moe Toyota"
+        ],
+        [
+          "Haruka Ishida"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Genki Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Rie Murakawa"
+        ],
+        [
+          "M・A・O"
+        ],
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Yuuki Hirose"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Misaki Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Moe Toyota"
+        ],
+        [
+          "Miku Ito"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Haruka Ishida"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Mana Main Version)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Erii Yamazaki"
+        ],
+        [
+          "Moe Toyota"
+        ],
+        [
+          "Miku Ito"
+        ],
+        [
+          "Yuuki Hirose"
+        ],
+        [
+          "Haruka Ishida"
+        ]
+      ],
+      "songs": [
+        "Hi no Ataru Basho (Hinanectar Main Version)"
+      ]
+    }
+  ],
+  "SutoPuri": [
+    {
+      "members": [
+        [
+          "Koinu",
+          "Rinu",
+          "Rinu (SutoPuri)"
+        ],
+        [
+          "Satomi"
+        ],
+        [
+          "Colon"
+        ],
+        [
+          "Root"
+        ]
+      ],
+      "songs": [
+        "Accelerate",
+        "Re☆STARt"
+      ]
+    }
+  ],
+  "FURIL": [
+    {
+      "members": [
+        [
+          "Yuka Imai"
+        ],
+        [
+          "Yukana",
+          "Yukana Nogami"
+        ],
+        [
+          "Kyoko Hikami"
+        ],
+        [
+          "Yuko Miyamura"
+        ]
+      ],
+      "songs": [
+        "Jingle Bells",
+        "Merry Angel",
+        "Sweet little love"
+      ]
+    }
+  ],
+  "Dempagumi.inc": [
+    {
+      "members": [
+        [
+          "Risa Aizawa",
+          "Risa Aizawa (Dempagumi.inc)",
+          "Risa"
+        ],
+        [
+          "Eimi Naruse",
+          "Eimi"
+        ],
+        [
+          "Nemu Yumemi",
+          "Nemu"
+        ],
+        [
+          "Mirin Furukawa"
+        ],
+        [
+          "Miu Atobe"
+        ]
+      ],
+      "songs": [
+        "Piko Piku Pikatte Koishite yo"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Risa Aizawa",
+          "Risa Aizawa (Dempagumi.inc)",
+          "Risa"
+        ],
+        [
+          "Eimi Naruse",
+          "Eimi"
+        ],
+        [
+          "Nemu Yumemi",
+          "Nemu"
+        ],
+        [
+          "Ayane Fujisaki",
+          "Ayane"
+        ],
+        [
+          "Moga Mogami"
+        ],
+        [
+          "Mirin Furukawa"
+        ]
+      ],
+      "songs": [
+        "Nyuru Nyuru Miracle",
+        "Ai ga Arukara!!",
+        "DenDen Passion",
+        "W.W.D",
+        "Aware! Warera ga Sekai no Chuushin",
+        "Sai Ψ Sai Kouchou!",
+        "Ψ desu I LIKE YOU",
+        "Truth of the ZERO",
+        "Ashita Chikyuu ga Konagona ni Natte mo"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Risa Aizawa",
+          "Risa Aizawa (Dempagumi.inc)",
+          "Risa"
+        ],
+        [
+          "Eimi Naruse",
+          "Eimi"
+        ],
+        [
+          "Nemu Yumemi",
+          "Nemu"
+        ],
+        [
+          "Ayane Fujisaki",
+          "Ayane"
+        ],
+        [
+          "Mirin Furukawa"
+        ],
+        [
+          "Nagi Nemoto"
+        ],
+        [
+          "Rin Kaname"
+        ]
+      ],
+      "songs": [
+        "Ψ Hakkenden!"
+      ]
+    }
+  ],
+  "Little Glee Monster": [
+    {
+      "members": [
+        [
+          "Maju Arai"
+        ],
+        [
+          "Serina Hasegawa"
+        ],
+        [
+          "Asahi Kobayashi"
+        ],
+        [
+          "Mayu Yoshida"
+        ],
+        [
+          "Karen Koga"
+        ],
+        [
+          "Manaka Fukumoto"
+        ]
+      ],
+      "songs": [
+        "Gao Gao All Stars"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Asahi Kobayashi"
+        ],
+        [
+          "Mayu Yoshida"
+        ],
+        [
+          "Karen Koga"
+        ]
+      ],
+      "songs": [
+        "Your Name"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Asahi Kobayashi"
+        ],
+        [
+          "Mayu Yoshida"
+        ],
+        [
+          "Karen Koga"
+        ],
+        [
+          "miyou"
+        ],
+        [
+          "Yumi Nagai"
+        ],
+        [
+          "Mika Fujihira"
+        ]
+      ],
+      "songs": [
+        "Ima Kono Toki o",
+        "UP TO ME!",
+        "ORIGAMI",
+        "Yume ja Nai Nara Nan nano sa",
+        "Pages"
+      ]
+    }
+  ],
+  "TECHNOBOYS PULCRAFT GREEN-FUND": [
+    {
+      "members": [
+        [
+          "Youhei Matsui"
+        ]
+      ],
+      "songs": [
+        "Perfect Ima Shirou, Kimi no Tame"
+      ]
+    }
+  ],
+  "Happy Around!": [
+    {
+      "members": [
+        [
+          "Yuka Nishio",
+          "Rinku",
+          "RINKU",
+          "HARUCA"
+        ],
+        [
+          "Haruka Mimura",
+          "VJ Only"
+        ],
+        [
+          "Karin Kagami",
+          "DJ mash"
+        ],
+        [
+          "Maiko Irie"
+        ]
+      ],
+      "songs": [
+        "Look at me♡",
+        "Peaky Around!"
+      ]
+    }
+  ],
+  "Teikoku Kageki-dan": [
+    {
+      "members": [
+        [
+          "Michie Tomizawa"
+        ],
+        [
+          "Urara Takano"
+        ],
+        [
+          "Kumiko Nishihara"
+        ],
+        [
+          "Yuriko Fuchizaki"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ]
+      ],
+      "songs": [
+        "Geki! Teikoku Kageki-dan",
+        "Gekitei (Geki! Teikoku Kageki-dan)",
+        "Yumemite Iyou"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chisa Yokoyama"
+        ],
+        [
+          "Michie Tomizawa"
+        ],
+        [
+          "Urara Takano"
+        ],
+        [
+          "Kumiko Nishihara"
+        ],
+        [
+          "Yuriko Fuchizaki"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ]
+      ],
+      "songs": [
+        "Hanasaku Otome",
+        "Ohanabatake"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chisa Yokoyama"
+        ],
+        [
+          "Michie Tomizawa"
+        ],
+        [
+          "Kumiko Nishihara"
+        ],
+        [
+          "Yuriko Fuchizaki"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ],
+        [
+          "Maya Okamoto"
+        ],
+        [
+          "Kazue Ikura",
+          "Kazu Ikura"
+        ]
+      ],
+      "songs": [
+        "Geki! Teikoku Kageki-dan (Kai)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chisa Yokoyama"
+        ],
+        [
+          "Michie Tomizawa"
+        ],
+        [
+          "Urara Takano"
+        ],
+        [
+          "Yuriko Fuchizaki"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ],
+        [
+          "Maya Okamoto"
+        ],
+        [
+          "Kazue Ikura",
+          "Kazu Ikura"
+        ]
+      ],
+      "songs": [
+        "Geki! Teikoku Kageki-dan (Kai II)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chisa Yokoyama"
+        ],
+        [
+          "Michie Tomizawa"
+        ],
+        [
+          "Urara Takano"
+        ],
+        [
+          "Kumiko Nishihara"
+        ],
+        [
+          "Yuriko Fuchizaki"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ],
+        [
+          "Maya Okamoto"
+        ],
+        [
+          "Kazue Ikura",
+          "Kazu Ikura"
+        ]
+      ],
+      "songs": [
+        "Yume no Tsuzuki"
+      ]
+    }
+  ],
+  "9nine": [
+    {
+      "members": [
+        [
+          "Uki Satake"
+        ],
+        [
+          "Sayaka Nishiwaki"
+        ],
+        [
+          "Hirona Murata"
+        ],
+        [
+          "Kanae Yoshii"
+        ]
+      ],
+      "songs": [
+        "SunSunSunrise",
+        "Negai no Hana"
+      ]
+    }
+  ],
+  "Luce Twinkle Wink☆": [
+    {
+      "members": [
+        [
+          "Saki Fukasawa"
+        ],
+        [
+          "Saori Itayama"
+        ],
+        [
+          "Megumi Nishikiori"
+        ],
+        [
+          "Yukino Usami"
+        ],
+        [
+          "Kaho Higaki"
+        ]
+      ],
+      "songs": [
+        "1st Love Story",
+        "Fight on!",
+        "Koi no prologue*",
+        "Symphony",
+        "go to Romance>>>>>"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Saori Itayama"
+        ],
+        [
+          "Yukino Usami"
+        ],
+        [
+          "Mio Sakimoto"
+        ],
+        [
+          "Momoka Shirosaki"
+        ],
+        [
+          "Kaho Higaki"
+        ]
+      ],
+      "songs": [
+        "I'mpossible?"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Saori Itayama"
+        ],
+        [
+          "Yukino Usami"
+        ],
+        [
+          "Mio Sakimoto"
+        ],
+        [
+          "Kaho Higaki"
+        ],
+        [
+          "Mei Nagumo"
+        ],
+        [
+          "Amane Ichinose"
+        ]
+      ],
+      "songs": [
+        "Nin Nin Heart de Omajinai!"
+      ]
+    }
+  ],
+  "ALI": [
+    {
+      "members": [
+        [
+          "LEO"
+        ]
+      ],
+      "songs": [
+        "LOST IN PARADISE",
+        "NEVER SAY GOODBYE",
+        "Professionalism",
+        "BEYOND",
+        "CASANOVA POSSE",
+        "FLASHBACK SYNDROME",
+        "Ougon no Kanata",
+        "FUNKIN' BEAUTIFUL"
+      ]
+    }
+  ],
+  "22/7": [
+    {
+      "members": [
+        [
+          "Mei Hanakawa"
+        ],
+        [
+          "Nagomi Saijou"
+        ],
+        [
+          "Sally Amaki"
+        ],
+        [
+          "Mizuha Kuraoka"
+        ],
+        [
+          "Chiharu Hokaze"
+        ],
+        [
+          "Ruri Umino"
+        ],
+        [
+          "Kanae Shirosawa"
+        ],
+        [
+          "Reina Miyase"
+        ]
+      ],
+      "songs": [
+        "Boku wa Sonzai Shiteinakatta",
+        "Shampoo no Nioi ga Shita",
+        "Rikaisha"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Nagomi Saijou"
+        ],
+        [
+          "Sally Amaki"
+        ],
+        [
+          "Uta Kawase"
+        ],
+        [
+          "Moe Suzuhana"
+        ],
+        [
+          "Satsuki Shiina"
+        ],
+        [
+          "Mao Asaoka"
+        ],
+        [
+          "Rino Mochizuki"
+        ],
+        [
+          "Emma Tsukishiro"
+        ],
+        [
+          "Luna Shijo"
+        ],
+        [
+          "Nao Aikawa"
+        ]
+      ],
+      "songs": [
+        "YES to NO no Aida ni"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Nagomi Saijou"
+        ],
+        [
+          "Sally Amaki"
+        ],
+        [
+          "Uta Kawase"
+        ],
+        [
+          "Satsuki Shiina"
+        ],
+        [
+          "Mao Asaoka"
+        ],
+        [
+          "Rino Mochizuki"
+        ],
+        [
+          "Emma Tsukishiro"
+        ],
+        [
+          "Luna Shijo"
+        ],
+        [
+          "Nao Aikawa"
+        ]
+      ],
+      "songs": [
+        "Rock wa Shinanai",
+        "Anata de Nakucha"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Sally Amaki"
+        ],
+        [
+          "Uta Kawase"
+        ],
+        [
+          "Satsuki Shiina"
+        ],
+        [
+          "Mao Asaoka"
+        ],
+        [
+          "Rino Mochizuki"
+        ],
+        [
+          "Emma Tsukishiro"
+        ],
+        [
+          "Nao Aikawa"
+        ]
+      ],
+      "songs": [
+        "Futatsu no Michi"
+      ]
+    }
+  ],
+  "ARCANA PROJECT": [
+    {
+      "members": [
+        [
+          "Hana Hanamiya"
+        ],
+        [
+          "Usa Sakurano"
+        ],
+        [
+          "Aozora Sorano"
+        ],
+        [
+          "Hikaru Amano"
+        ],
+        [
+          "Shion Aida"
+        ],
+        [
+          "Mai Sasaki"
+        ]
+      ],
+      "songs": [
+        "Campanella Hibiku Sora de",
+        "Yume de Sekai o Kaeru Nara"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hana Hanamiya"
+        ],
+        [
+          "Usa Sakurano"
+        ],
+        [
+          "Hikaru Amano"
+        ],
+        [
+          "Shion Aida"
+        ],
+        [
+          "Yuuka Shidomi"
+        ],
+        [
+          "Sakura Yoshino"
+        ]
+      ],
+      "songs": [
+        "Shiawase Flavor"
+      ]
+    }
+  ],
+  "ROCKY CHACK": [
+    {
+      "members": [
+        [
+          "Tarou Yamashita"
+        ]
+      ],
+      "songs": [
+        "OVER THE WORLD"
+      ]
+    }
+  ],
+  "dream": [
+    {
+      "members": [
+        [
+          "Dream Ami"
+        ],
+        [
+          "Yu Hasebe"
+        ],
+        [
+          "Kana Tachibana"
+        ],
+        [
+          "Risa Ai"
+        ],
+        [
+          "Erie Abe"
+        ],
+        [
+          "Aya Takamoto"
+        ],
+        [
+          "Shizuka Nishida"
+        ],
+        [
+          "Sayaka Yamamoto"
+        ]
+      ],
+      "songs": [
+        "MUSIC IS MY THING",
+        "Wo Ai Ni",
+        "Everlasting Snow"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Dream Ami"
+        ],
+        [
+          "Yu Hasebe"
+        ],
+        [
+          "Kana Tachibana"
+        ],
+        [
+          "Erie Abe"
+        ],
+        [
+          "Aya Takamoto"
+        ],
+        [
+          "Shizuka Nishida"
+        ],
+        [
+          "Sayaka Yamamoto"
+        ]
+      ],
+      "songs": [
+        "SHINE OF VOICE"
+      ]
+    }
+  ],
+  "HE★VENS": [
+    {
+      "members": [
+        [
+          "Hikaru Midorikawa"
+        ],
+        [
+          "Tsubasa Yonaga"
+        ],
+        [
+          "Daisuke Ono"
+        ]
+      ],
+      "songs": [
+        "HE★VENS GATE"
+      ]
+    }
+  ],
+  "Petit Rabbit's": [
+    {
+      "members": [
+        [
+          "Satomi Sato"
+        ],
+        [
+          "Inori Minase"
+        ],
+        [
+          "Maaya Uchida"
+        ],
+        [
+          "Ayane Sakura"
+        ],
+        [
+          "Sora Tokui"
+        ],
+        [
+          "Risa Taneda"
+        ],
+        [
+          "Rie Murakawa"
+        ]
+      ],
+      "songs": [
+        "Sekai ga Café ni Nacchatta!"
+      ]
+    }
+  ],
+  "3-nen E-gumi Utatan": [
+    {
+      "members": [
+        [
+          "Sayuri Yahagi"
+        ],
+        [
+          "Satomi Sato"
+        ],
+        [
+          "Nobuhiko Okamoto"
+        ],
+        [
+          "Aya Suzaki"
+        ],
+        [
+          "Shintaro Asanuma",
+          "Shintarou Asanuma"
+        ],
+        [
+          "Ryota Osaka"
+        ],
+        [
+          "Mai Fuchigami"
+        ],
+        [
+          "Yoshitaka Yamaya"
+        ]
+      ],
+      "songs": [
+        "Tabidachi no Uta"
+      ]
+    }
+  ],
+  "Criticrista": [
+    {
+      "members": [
+        [
+          "Rina Hidaka"
+        ]
+      ],
+      "songs": [
+        "My Resolution ~Mirai e no Kizuna~ (TV Special edit.)"
+      ]
+    }
+  ],
+  "Photon Maiden": [
+    {
+      "members": [
+        [
+          "Haruki Iwata"
+        ],
+        [
+          "Hinata Sato",
+          "Hinata Satou"
+        ],
+        [
+          "Risa Tsumugi",
+          "SAKI"
+        ],
+        [
+          "Kanon Nanaki"
+        ]
+      ],
+      "songs": [
+        "4 many colors",
+        "Taenaru Hoshi to"
+      ]
+    }
+  ],
+  "Duke Aces": [
+    {
+      "members": [
+        [
+          "Michio Tani"
+        ],
+        [
+          "Yoshitaka Makino"
+        ],
+        [
+          "Kazuhiko Yoshida"
+        ],
+        [
+          "Yasumasa Taniguchi"
+        ]
+      ],
+      "songs": [
+        "Yuusei Shounen Papii",
+        "Yuusei Kamen",
+        "Shiroi Tsubame",
+        "Yoi Uta"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Michio Tani"
+        ],
+        [
+          "Yoshitaka Makino"
+        ],
+        [
+          "Kazuhiko Yoshida"
+        ],
+        [
+          "Tomohiko Iino"
+        ]
+      ],
+      "songs": [
+        "Youkoso! Atarashii Nakama-tachi"
+      ]
+    }
+  ],
+  "Hey! Say! JUMP": [
+    {
+      "members": [
+        [
+          "Ryosuke Yamada"
+        ],
+        [
+          "Yuri Chinen"
+        ],
+        [
+          "Yuto Nakajima"
+        ],
+        [
+          "Daiki Arioka"
+        ],
+        [
+          "Yuya Takaki"
+        ],
+        [
+          "Kei Inoo"
+        ],
+        [
+          "Hikaru Yaotome"
+        ],
+        [
+          "Kota Yabu"
+        ],
+        [
+          "Keito Okamoto"
+        ]
+      ],
+      "songs": [
+        "Fantastic Time",
+        "OVER THE TOP"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Ryosuke Yamada"
+        ],
+        [
+          "Yuri Chinen"
+        ],
+        [
+          "Yuto Nakajima"
+        ],
+        [
+          "Daiki Arioka"
+        ],
+        [
+          "Yuya Takaki"
+        ],
+        [
+          "Kei Inoo"
+        ],
+        [
+          "Hikaru Yaotome"
+        ],
+        [
+          "Kota Yabu"
+        ]
+      ],
+      "songs": [
+        "Harutsubame",
+        "Sandersonia"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Ryosuke Yamada"
+        ],
+        [
+          "Yuri Chinen"
+        ],
+        [
+          "Daiki Arioka"
+        ],
+        [
+          "Yuya Takaki"
+        ],
+        [
+          "Kei Inoo"
+        ],
+        [
+          "Hikaru Yaotome"
+        ],
+        [
+          "Kota Yabu"
+        ]
+      ],
+      "songs": [
+        "CUE CUE CUTE"
+      ]
+    }
+  ],
+  "Angels": [
+    {
+      "members": [
+        [
+          "Masayo Kurata"
+        ],
+        [
+          "Rie Tanaka"
+        ],
+        [
+          "Atsuko Enomoto"
+        ]
+      ],
+      "songs": [
+        "Kiss kara Hajimaru Miracle",
+        "Eien no Koutetsu Tenshi",
+        "Kiss kara Hajimaru Miracle (2-shiki)",
+        "Sunda Aozora no Mukou ni",
+        "Suki Suki Suki Su-Kiss Shite"
+      ]
+    }
+  ],
+  "Maximum the Hormone": [
+    {
+      "members": [
+        [
+          "Maximum the Ryo-kun",
+          "Maximum the Ryo-kun (Maximum the Hormone)"
+        ],
+        [
+          "Daisuke Tsuda"
+        ],
+        [
+          "Nao Kawakita"
+        ],
+        [
+          "Futoshi Uehara"
+        ]
+      ],
+      "songs": [
+        "ROLLING 1000 tOON"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Maximum the Ryo-kun",
+          "Maximum the Ryo-kun (Maximum the Hormone)"
+        ],
+        [
+          "Daisuke Tsuda"
+        ],
+        [
+          "Nao Kawakita"
+        ]
+      ],
+      "songs": [
+        "Hawatari 2-oku Centi"
+      ]
+    }
+  ],
+  "m-flo": [
+    {
+      "members": [
+        [
+          "☆Taku Takahashi",
+          "☆Taku Takahashi (m-flo)"
+        ],
+        [
+          "Verbal"
+        ]
+      ],
+      "songs": [
+        "Now or Never",
+        "Love Me After 12AM",
+        "she loves the CREAM -Amazing Nuts! ver.",
+        "IRONY"
+      ]
+    }
+  ],
+  "mihimaru GT": [
+    {
+      "members": [
+        [
+          "Hiroko Akutsu"
+        ]
+      ],
+      "songs": [
+        "diverge"
+      ]
+    }
+  ],
+  "Mahora Gakuen Chuutoubu 2-A": [
+    {
+      "members": [
+        [
+          "Yuri Shiratori"
+        ],
+        [
+          "Yui Horie"
+        ],
+        [
+          "Natsuko Kuwatani"
+        ],
+        [
+          "Yuki Matsuoka"
+        ],
+        [
+          "Kimiko Koyama"
+        ],
+        [
+          "Akeno Watanabe"
+        ],
+        [
+          "Sawa Ishige"
+        ],
+        [
+          "Junko Minagawa"
+        ],
+        [
+          "Akemi Kanda"
+        ],
+        [
+          "Akane Omae"
+        ],
+        [
+          "Ai Nonaka"
+        ],
+        [
+          "Mai Kadowaki"
+        ],
+        [
+          "Mamiko Noto"
+        ],
+        [
+          "Madoka Kimura"
+        ],
+        [
+          "Ayana Sasagawa"
+        ],
+        [
+          "Kotomi Yamakawa"
+        ],
+        [
+          "Azumi Asakura",
+          "Azumi Yamamoto"
+        ],
+        [
+          "Shizuka Itou"
+        ],
+        [
+          "Ai Bandou"
+        ],
+        [
+          "Mami Deguchi"
+        ],
+        [
+          "Hazuki Tanaka",
+          "Hazuki"
+        ],
+        [
+          "Yu Kobayashi",
+          "Smith",
+          "Yuu Kobayashi"
+        ],
+        [
+          "Miho Sakuma"
+        ],
+        [
+          "Ryoko Shiraishi"
+        ],
+        [
+          "Misa Kobayashi"
+        ],
+        [
+          "Mari Kanou"
+        ],
+        [
+          "Yumi Shimura"
+        ],
+        [
+          "Mai Aizawa"
+        ],
+        [
+          "Naomi Inoue"
+        ],
+        [
+          "Yuka Inokuchi"
+        ],
+        [
+          "Megumi Takamoto"
+        ]
+      ],
+      "songs": [
+        "A-LY-YA!",
+        "1000%SPARKING!",
+        "Happy☆Material Return",
+        "Sakura Kaze ni Yakusoku o -Tabidachi no Uta-",
+        "Anata no Omimi ni Plug In!"
+      ]
+    }
+  ],
+  "Berryz Kobo": [
+    {
+      "members": [
+        [
+          "Risako Sugaya"
+        ],
+        [
+          "Yurina Kumai"
+        ],
+        [
+          "Momoko Tsugunaga"
+        ],
+        [
+          "Miyabi Natsuyaki"
+        ],
+        [
+          "Saki Shimizu"
+        ],
+        [
+          "Chinami Tokunaga"
+        ],
+        [
+          "Maasa Sudo"
+        ]
+      ],
+      "songs": [
+        "Gag 100-kaibun Aishite Kudasai",
+        "Seishun Bus Guide",
+        "Ryuusei Boy",
+        "Otakebi Boy WAO!",
+        "Maji Bomber!!",
+        "Shining Power"
+      ]
+    }
+  ],
+  "I-1 club": [
+    {
+      "members": [
+        [
+          "Emiri Katou"
+        ],
+        [
+          "Minami Tsuda"
+        ],
+        [
+          "Yuka Ootsubo"
+        ],
+        [
+          "Mayu Yoshioka"
+        ]
+      ],
+      "songs": [
+        "Little Challenger"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Emiri Katou"
+        ],
+        [
+          "Satomi Akesaka"
+        ],
+        [
+          "Kaori Fukuhara"
+        ],
+        [
+          "Kiyono Yasuno"
+        ],
+        [
+          "Minami Tsuda"
+        ],
+        [
+          "Nozomi Yamamoto"
+        ],
+        [
+          "Reina Ueda"
+        ]
+      ],
+      "songs": [
+        "Tomaranai Mirai",
+        "Kimi to Progress",
+        "Jewelry Wonderland"
+      ]
+    }
+  ],
+  "RISE": [
+    {
+      "members": [
+        [
+          "Ari Ozawa"
+        ],
+        [
+          "Ayaka Fukuhara"
+        ],
+        [
+          "Kana Yuuki"
+        ],
+        [
+          "Miho Okasaki"
+        ],
+        [
+          "Ruriko Noguchi"
+        ]
+      ],
+      "songs": [
+        "SUNRISE (Ver.RISE)",
+        "Daisuki da yo tte Sakebunda",
+        "Mugendai no Mahou",
+        "SUNRISE (ver.Summer memories)",
+        "Happy☆Shiny Stories",
+        "Zenryoku Challenger"
+      ]
+    }
+  ],
+  "TINGS": [
+    {
+      "members": [
+        [
+          "Sayumi Suzushiro"
+        ],
+        [
+          "Yuuko Natsuyoshi"
+        ],
+        [
+          "Moeko Kanisawa"
+        ]
+      ],
+      "songs": [
+        "Ippo Mae no Sekai",
+        "Yellow Rose",
+        "TOKYO WATASHI COLLECTION"
+      ]
+    }
+  ],
+  "Shiny Colors": [
+    {
+      "members": [
+        [
+          "Mariko Nagai"
+        ],
+        [
+          "Sayaka Kitahara"
+        ],
+        [
+          "Mizuki Yuina"
+        ],
+        [
+          "Karin Isobe"
+        ],
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Ryouko Maekawa"
+        ],
+        [
+          "Yuki Tanaka"
+        ],
+        [
+          "Noriko Shibasaki"
+        ],
+        [
+          "Reina Kondo"
+        ],
+        [
+          "Hiyori Kono",
+          "Hiyori Kouno"
+        ],
+        [
+          "Mayu Mineda"
+        ],
+        [
+          "Eri Yukimura"
+        ],
+        [
+          "Anna Yamaki"
+        ],
+        [
+          "Akiho Suzumoto"
+        ],
+        [
+          "Honoka Kuroki"
+        ],
+        [
+          "Hitomi Sekine"
+        ],
+        [
+          "Chisa Suganuma"
+        ],
+        [
+          "Shio Kisui"
+        ],
+        [
+          "Wakana Maruoka"
+        ]
+      ],
+      "songs": [
+        "Prism Flare",
+        "Poison Berry Daughters"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Mariko Nagai"
+        ],
+        [
+          "Sayaka Kitahara"
+        ],
+        [
+          "Mizuki Yuina"
+        ],
+        [
+          "Karin Isobe"
+        ],
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Ryouko Maekawa"
+        ],
+        [
+          "Yuki Tanaka"
+        ],
+        [
+          "Noriko Shibasaki"
+        ],
+        [
+          "Miho Okasaki"
+        ],
+        [
+          "Reina Kondo"
+        ],
+        [
+          "Hiyori Kono",
+          "Hiyori Kouno"
+        ],
+        [
+          "Rio Tsuchiya"
+        ],
+        [
+          "Mayu Mineda"
+        ],
+        [
+          "Eri Yukimura"
+        ],
+        [
+          "Anna Yamaki"
+        ],
+        [
+          "Akiho Suzumoto"
+        ],
+        [
+          "Yu Wakui"
+        ],
+        [
+          "Honoka Kuroki"
+        ],
+        [
+          "Hitomi Sekine"
+        ],
+        [
+          "Chisa Suganuma"
+        ],
+        [
+          "Shio Kisui"
+        ],
+        [
+          "Wakana Maruoka"
+        ],
+        [
+          "Saran Tajima"
+        ]
+      ],
+      "songs": [
+        "Prism Flare -23 colors-"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Mariko Nagai"
+        ],
+        [
+          "Sayaka Kitahara"
+        ],
+        [
+          "Mizuki Yuina"
+        ],
+        [
+          "Karin Isobe"
+        ],
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Ryouko Maekawa"
+        ],
+        [
+          "Yuki Tanaka"
+        ],
+        [
+          "Noriko Shibasaki"
+        ],
+        [
+          "Miho Okasaki"
+        ],
+        [
+          "Reina Kondo"
+        ],
+        [
+          "Hiyori Kono",
+          "Hiyori Kouno"
+        ],
+        [
+          "Aya Yamane"
+        ],
+        [
+          "Rio Tsuchiya"
+        ],
+        [
+          "Mayu Mineda"
+        ],
+        [
+          "Eri Yukimura"
+        ],
+        [
+          "Anna Yamaki"
+        ],
+        [
+          "Akiho Suzumoto"
+        ],
+        [
+          "Yu Wakui"
+        ],
+        [
+          "Honoka Kuroki"
+        ],
+        [
+          "Hitomi Sekine"
+        ],
+        [
+          "Chisa Suganuma"
+        ],
+        [
+          "Shio Kisui"
+        ],
+        [
+          "Wakana Maruoka"
+        ],
+        [
+          "Saran Tajima"
+        ],
+        [
+          "Azusa Shizuki"
+        ]
+      ],
+      "songs": [
+        "Prism Flare -25 colors-"
+      ]
+    }
+  ],
+  "Air Pavilion": [
+    {
+      "members": [
+        [
+          "Chris O'Shaughnessy"
+        ],
+        [
+          "Lea Hart"
+        ],
+        [
+          "John Sloman"
+        ],
+        [
+          "Toby Sadler"
+        ]
+      ],
+      "songs": [
+        "DANGER ON THE STREET"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chris O'Shaughnessy"
+        ],
+        [
+          "Lea Hart"
+        ],
+        [
+          "Toby Sadler"
+        ]
+      ],
+      "songs": [
+        "IT'S ONLY LOVE"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chris O'Shaughnessy"
+        ],
+        [
+          "Lea Hart"
+        ],
+        [
+          "Tak Yonemochi"
+        ],
+        [
+          "Biff Byford"
+        ],
+        [
+          "John Sloman"
+        ],
+        [
+          "Paul Di'Anno"
+        ],
+        [
+          "Bashiko"
+        ],
+        [
+          "Girlschool"
+        ]
+      ],
+      "songs": [
+        "SHE'S HOT STUFF"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Lea Hart"
+        ],
+        [
+          "Tak Yonemochi"
+        ]
+      ],
+      "songs": [
+        "WAITING HERE ALONE"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Chris O'Shaughnessy"
+        ],
+        [
+          "Lea Hart"
+        ],
+        [
+          "Paul Di'Anno"
+        ],
+        [
+          "Toby Sadler"
+        ]
+      ],
+      "songs": [
+        "DANGER ON THE STREET II"
+      ]
+    }
+  ],
+  "The NaB's": [
+    {
+      "members": [
+        [
+          "KARL"
+        ],
+        [
+          "RASTA"
+        ]
+      ],
+      "songs": [
+        "Ai no Kubikazari",
+        "Aoi Keiken",
+        "STORMY LOVE",
+        "Kimi to Ita Hoshi"
+      ]
+    }
+  ],
+  "Zetsubou Shoujo-tachi": [
+    {
+      "members": [
+        [
+          "Asami Sanada"
+        ],
+        [
+          "Miyuki Sawashiro"
+        ],
+        [
+          "Miyu Matsuki"
+        ],
+        [
+          "Yuuko Gotou"
+        ],
+        [
+          "Asuka Tanii"
+        ]
+      ],
+      "songs": [
+        "Marionette"
+      ]
+    }
+  ],
+  "Fudanjuku": [
+    {
+      "members": [
+        [
+          "Ai Hasegawa"
+        ],
+        [
+          "Kana Seguchi"
+        ],
+        [
+          "Mariru Harada"
+        ],
+        [
+          "Chiaki Kyan"
+        ],
+        [
+          "Maki Fukumi"
+        ],
+        [
+          "Yuka Kyoumoto"
+        ],
+        [
+          "Yuka Konan"
+        ],
+        [
+          "Erika Ura"
+        ]
+      ],
+      "songs": [
+        "Ame Tokidoki Hare Nochi Niji",
+        "Jinsei Wahaha!"
+      ]
+    }
+  ],
+  "Metamorphose": [
+    {
+      "members": [
+        [
+          "Yoko Ishida",
+          "NANA",
+          "Mizuho",
+          "YOKO"
+        ]
+      ],
+      "songs": [
+        "Over The Testament Ver.1"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kaori Oda"
+        ]
+      ],
+      "songs": [
+        "Over The Testament Ver.2"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Aki Misato"
+        ]
+      ],
+      "songs": [
+        "Over The Testament Ver.3"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Megumi Ogata"
+        ]
+      ],
+      "songs": [
+        "Over The Testament Ver.4"
+      ]
+    }
+  ],
+  "MILLIONSTARS": [
+    {
+      "members": [
+        [
+          "Aimi",
+          "KYOKO"
+        ],
+        [
+          "Haruka Yamazaki"
+        ],
+        [
+          "Rikako Yamaguchi"
+        ],
+        [
+          "Yui Watanabe"
+        ],
+        [
+          "Rie Murakawa"
+        ],
+        [
+          "Kotori Koiwai"
+        ],
+        [
+          "Ibuki Kido",
+          "Mio from BEST FRIENDS!"
+        ],
+        [
+          "Sora Amamiya"
+        ],
+        [
+          "Ayaka Suwa"
+        ],
+        [
+          "Reina Ueda"
+        ],
+        [
+          "Azusa Tadokoro",
+          "Karen from BEST FRIENDS!"
+        ],
+        [
+          "Miku Ito"
+        ],
+        [
+          "Minami Takahashi"
+        ],
+        [
+          "Machico"
+        ],
+        [
+          "Rie Suegara"
+        ],
+        [
+          "Eri Inagawa"
+        ],
+        [
+          "Momo Asakura"
+        ],
+        [
+          "Yuri Komagata"
+        ],
+        [
+          "Rika Abe"
+        ],
+        [
+          "Shiina Natsukawa"
+        ],
+        [
+          "Nao Tamura"
+        ],
+        [
+          "Yui Kondo"
+        ],
+        [
+          "Yukiyo Fujii"
+        ],
+        [
+          "Keiko Watanabe"
+        ],
+        [
+          "Megumi Toda"
+        ],
+        [
+          "Yuka Saito"
+        ],
+        [
+          "Asuka Kakumoto"
+        ],
+        [
+          "Saki Ogasawara"
+        ],
+        [
+          "Choucho Kiritani"
+        ],
+        [
+          "Emi Hirayama"
+        ],
+        [
+          "Nana Hamasaki"
+        ],
+        [
+          "Yu Kahara"
+        ],
+        [
+          "Eri Ohzeki"
+        ],
+        [
+          "Akari Harashima"
+        ],
+        [
+          "Kanako Nomura"
+        ],
+        [
+          "Atsuki Nakamura"
+        ]
+      ],
+      "songs": [
+        "Thank You!"
+      ]
+    }
+  ],
+  "east²": [
+    {
+      "members": [
+        [
+          "Yuzuha Oda"
+        ],
+        [
+          "Ran Ishii"
+        ]
+      ],
+      "songs": [
+        "Sakura Michi!"
+      ]
+    }
+  ],
+  "SMILE PRINCESS": [
+    {
+      "members": [
+        [
+          "Yoshino Aoyama"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Saika Kitamori"
+        ],
+        [
+          "Yurika Moriyama"
+        ],
+        [
+          "Asuka Shioiri"
+        ],
+        [
+          "Satomi Hongou"
+        ]
+      ],
+      "songs": [
+        "fakey merry game"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Yoshino Aoyama"
+        ],
+        [
+          "Mayu Sagara"
+        ],
+        [
+          "Saika Kitamori"
+        ],
+        [
+          "Yurika Moriyama"
+        ],
+        [
+          "Asuka Shioiri"
+        ],
+        [
+          "Satomi Hongou"
+        ],
+        [
+          "Azusa Tsujimori"
+        ]
+      ],
+      "songs": [
+        "MOVE ON BABY"
+      ]
+    }
+  ],
+  "Singers Three": [
+    {
+      "members": [
+        [
+          "Kayoko Ishuu",
+          "Kayo Ishu"
+        ],
+        [
+          "Hiroko Suzuki"
+        ],
+        [
+          "Kayoko Wada"
+        ]
+      ],
+      "songs": [
+        "Ninjin Boogie"
+      ]
+    }
+  ],
+  "Kanjani∞": [
+    {
+      "members": [
+        [
+          "You Yokoyama"
+        ],
+        [
+          "Shingo Murakami"
+        ],
+        [
+          "Ryuhei Maruyama"
+        ],
+        [
+          "Shouta Yasuda"
+        ],
+        [
+          "Tadayoshi Okura"
+        ]
+      ],
+      "songs": [
+        "Anthropos"
+      ]
+    }
+  ],
+  "Tohoshinki": [
+    {
+      "members": [
+        [
+          "Yunho"
+        ],
+        [
+          "Changmin"
+        ]
+      ],
+      "songs": [
+        "Daisuki Datta"
+      ]
+    }
+  ],
+  "Kigurumi": [
+    {
+      "members": [
+        [
+          "Rena Shimura"
+        ],
+        [
+          "Haruka"
+        ]
+      ],
+      "songs": [
+        "Kurutto Mawatte Ikkaiten",
+        "Tamagotchi Happy Version",
+        "Tamagotchi",
+        "Chiisana Hoshi no You ni"
+      ]
+    }
+  ],
+  "Lead": [
+    {
+      "members": [
+        [
+          "Shinya Taniuchi"
+        ],
+        [
+          "Keita Furuya"
+        ],
+        [
+          "AKIRA",
+          "Akira Kagimoto"
+        ],
+        [
+          "Hiroki Nakadoi"
+        ]
+      ],
+      "songs": [
+        "ONE FOR DA SOUL",
+        "STAND UP!",
+        "Sunnyday"
+      ]
+    }
+  ],
+  "NEWS": [
+    {
+      "members": [
+        [
+          "Yuya Tegoshi"
+        ],
+        [
+          "Takahisa Masuda"
+        ],
+        [
+          "Keiichiro Koyama"
+        ],
+        [
+          "Shigeaki Kato"
+        ]
+      ],
+      "songs": [
+        "Yonjuushi"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Takahisa Masuda"
+        ],
+        [
+          "Keiichiro Koyama"
+        ],
+        [
+          "Shigeaki Kato"
+        ]
+      ],
+      "songs": [
+        "BURN",
+        "ReBorn",
+        "Tick-Tock"
+      ]
+    }
+  ],
+  "Nogizaka46": [
+    {
+      "members": [
+        [
+          "Asuka Saitou"
+        ],
+        [
+          "Sayuri Matsumura"
+        ],
+        [
+          "Manatsu Akimoto"
+        ],
+        [
+          "Mai Shiraishi"
+        ],
+        [
+          "Nanami Hashimoto"
+        ],
+        [
+          "Nanase Nishino"
+        ],
+        [
+          "Erika Ikuta"
+        ],
+        [
+          "Rina Ikoma"
+        ],
+        [
+          "Reika Sakurai"
+        ],
+        [
+          "Yumi Wakatsuki"
+        ],
+        [
+          "Kazumi Takayama"
+        ],
+        [
+          "Marika Itou"
+        ],
+        [
+          "Misa Etou"
+        ],
+        [
+          "Mai Fukagawa"
+        ],
+        [
+          "Himeka Nakamoto"
+        ],
+        [
+          "Hina Kawago"
+        ],
+        [
+          "Miona Hori"
+        ]
+      ],
+      "songs": [
+        "Tsuki no Ookisa"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Asuka Saitou"
+        ],
+        [
+          "Sayuri Matsumura"
+        ],
+        [
+          "Manatsu Akimoto"
+        ],
+        [
+          "Mai Shiraishi"
+        ],
+        [
+          "Nanami Hashimoto"
+        ],
+        [
+          "Nanase Nishino"
+        ],
+        [
+          "Erika Ikuta"
+        ],
+        [
+          "Rina Ikoma"
+        ],
+        [
+          "Reika Sakurai"
+        ],
+        [
+          "Yumi Wakatsuki"
+        ],
+        [
+          "Kazumi Takayama"
+        ],
+        [
+          "Marika Itou"
+        ],
+        [
+          "Misa Etou"
+        ],
+        [
+          "Mai Fukagawa"
+        ],
+        [
+          "Sayuri Inoue"
+        ],
+        [
+          "Minami Hoshino"
+        ]
+      ],
+      "songs": [
+        "Ima, Hanashitai Dare ka ga Iru"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Sayuri Matsumura"
+        ],
+        [
+          "Manatsu Akimoto"
+        ],
+        [
+          "Ayane Suzuki"
+        ],
+        [
+          "Mai Shiraishi"
+        ],
+        [
+          "Nanase Nishino"
+        ],
+        [
+          "Erika Ikuta"
+        ],
+        [
+          "Kazumi Takayama"
+        ],
+        [
+          "Sayuri Inoue"
+        ],
+        [
+          "Minami Hoshino"
+        ],
+        [
+          "Yuri Saitou"
+        ],
+        [
+          "Mai Shinuchi"
+        ],
+        [
+          "Renka Iwamoto"
+        ],
+        [
+          "Minami Umezawa"
+        ],
+        [
+          "Momoko Ozono"
+        ],
+        [
+          "Mizuki Yamashita"
+        ],
+        [
+          "Yuuki Yoda"
+        ]
+      ],
+      "songs": [
+        "Sora Tobira"
+      ]
+    }
+  ],
+  "N's": [
+    {
+      "members": [
+        [
+          "Kaori Shimizu"
+        ],
+        [
+          "Kana Ueda"
+        ],
+        [
+          "Mai Goto"
+        ]
+      ],
+      "songs": [
+        "4989 09"
+      ]
+    }
+  ],
+  "Larval Stage Planning": [
+    {
+      "members": [
+        [
+          "Airi Kirishima"
+        ]
+      ],
+      "songs": [
+        "Stargazer",
+        "North method"
+      ]
+    }
+  ],
+  "Shiritsu Ebisu Chuugaku": [
+    {
+      "members": [
+        [
+          "Rika Mayama"
+        ],
+        [
+          "Ayaka Yasumoto"
+        ],
+        [
+          "Mirei Hoshina"
+        ],
+        [
+          "Hinata Kashiwagi"
+        ],
+        [
+          "Rina Matsuno"
+        ],
+        [
+          "Aika Hirota"
+        ],
+        [
+          "Kaho Kobayashi"
+        ],
+        [
+          "Riko Nakayama"
+        ]
+      ],
+      "songs": [
+        "Butterfly Effect"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Rika Mayama"
+        ],
+        [
+          "Ayaka Yasumoto"
+        ],
+        [
+          "Mirei Hoshina"
+        ],
+        [
+          "Kaho Kobayashi"
+        ],
+        [
+          "Riko Nakayama"
+        ],
+        [
+          "Cocona Sakuragi"
+        ],
+        [
+          "Yuno Kokubo"
+        ],
+        [
+          "Nonoka Kazami"
+        ],
+        [
+          "Emma Sakurai"
+        ],
+        [
+          "Yuna Nakamura"
+        ]
+      ],
+      "songs": [
+        "Tokyo's Way!"
+      ]
+    }
+  ],
+  "Otome Shinto": [
+    {
+      "members": [
+        [
+          "Ayame to Yurika from Otome Shinto"
+        ],
+        [
+          "Mari Aihara"
+        ],
+        [
+          "Mayu Ogata"
+        ],
+        [
+          "Arisa Sonohara"
+        ],
+        [
+          "Airi Hasegawa"
+        ]
+      ],
+      "songs": [
+        "Viva! Otome no Daibouken!!",
+        "Ame to Namida to Otome to Taiyaki",
+        "Wanderful Nyanderful"
+      ]
+    }
+  ],
+  "BOYS AND MEN": [
+    {
+      "members": [
+        [
+          "Masaru Mizuno"
+        ],
+        [
+          "Yukihisa Tamura"
+        ],
+        [
+          "Tatsunori Tsujimoto"
+        ],
+        [
+          "Yutaka Kobayashi"
+        ],
+        [
+          "Takafumi Honda"
+        ],
+        [
+          "Yuuhi"
+        ],
+        [
+          "Kento Hiramatsu"
+        ],
+        [
+          "Masato Yoshihara"
+        ],
+        [
+          "Taiki Wakana"
+        ],
+        [
+          "Takumi Tsuchida"
+        ],
+        [
+          "Shunsuke Tanaka"
+        ]
+      ],
+      "songs": [
+        "ARC of Smile!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Masaru Mizuno"
+        ],
+        [
+          "Yukihisa Tamura"
+        ],
+        [
+          "Tatsunori Tsujimoto"
+        ],
+        [
+          "Yutaka Kobayashi"
+        ],
+        [
+          "Takafumi Honda"
+        ],
+        [
+          "Yuuhi"
+        ],
+        [
+          "Kento Hiramatsu"
+        ],
+        [
+          "Masato Yoshihara"
+        ],
+        [
+          "Takumi Tsuchida"
+        ],
+        [
+          "Shunsuke Tanaka"
+        ]
+      ],
+      "songs": [
+        "Shinka Riron",
+        "NAGOYA BLUES"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Masaru Mizuno"
+        ],
+        [
+          "Yukihisa Tamura"
+        ],
+        [
+          "Tatsunori Tsujimoto"
+        ],
+        [
+          "Yutaka Kobayashi"
+        ],
+        [
+          "Takafumi Honda"
+        ],
+        [
+          "Yuuhi"
+        ],
+        [
+          "Kento Hiramatsu"
+        ],
+        [
+          "Masato Yoshihara"
+        ]
+      ],
+      "songs": [
+        "New Challenger"
+      ]
+    }
+  ],
+  "Team Syachihoko": [
+    {
+      "members": [
+        [
+          "Honoka Akimoto"
+        ],
+        [
+          "Haruna Sakamoto"
+        ],
+        [
+          "Nao Sakura"
+        ],
+        [
+          "Yuzuki Ooguro"
+        ],
+        [
+          "Chiyuri Itou"
+        ]
+      ],
+      "songs": [
+        "Chérie!",
+        "Yume demo Ii no"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Honoka Akimoto"
+        ],
+        [
+          "Haruna Sakamoto"
+        ],
+        [
+          "Nao Sakura"
+        ],
+        [
+          "Yuzuki Ooguro"
+        ]
+      ],
+      "songs": [
+        "HORIZON"
+      ]
+    }
+  ],
+  "Tsurezurenaru Ayatsuri Mugenan": [
+    {
+      "members": [
+        [
+          "Megumi Han"
+        ]
+      ],
+      "songs": [
+        "My Resolution ~Mirai e no Kizuna~ (TV Special edit.)"
+      ]
+    }
+  ],
+  "Hayabusa": [
+    {
+      "members": [
+        [
+          "Takeshi Sagata"
+        ],
+        [
+          "Kenichi Sakamuro"
+        ]
+      ],
+      "songs": [
+        "Jo☆Decky!!!",
+        "Chouten Fever!",
+        "Kinkira KING!"
+      ]
+    }
+  ],
+  "elfin'": [
+    {
+      "members": [
+        [
+          "Miyuu Tsuji"
+        ],
+        [
+          "Rie Hanafusa"
+        ],
+        [
+          "Maiko Ogura"
+        ],
+        [
+          "Ayaka Atsuchi"
+        ]
+      ],
+      "songs": [
+        "Guruguru Ponpon Daisakusen",
+        "Fu Nya Nyan Hero",
+        "Kimagure☆Nyan Nyan History!"
+      ]
+    }
+  ],
+  "LinQ": [
+    {
+      "members": [
+        [
+          "Yumi Takaki"
+        ],
+        [
+          "Natsu Amano"
+        ],
+        [
+          "Asaka Sakai"
+        ],
+        [
+          "Mayu Momosaki"
+        ],
+        [
+          "Chiaki Yoshikawa"
+        ],
+        [
+          "Yusa Sugimoto"
+        ],
+        [
+          "Ayano Yamaki"
+        ],
+        [
+          "Sakura Araki"
+        ],
+        [
+          "Rana Kaizuki"
+        ]
+      ],
+      "songs": [
+        "Furusato Japon"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Yumi Takaki"
+        ],
+        [
+          "MYU"
+        ],
+        [
+          "Natsu Amano"
+        ],
+        [
+          "Asaka Sakai"
+        ],
+        [
+          "Chiaki Yoshikawa"
+        ],
+        [
+          "Ayano Yamaki"
+        ],
+        [
+          "Sakura Araki"
+        ],
+        [
+          "Rana Kaizuki"
+        ]
+      ],
+      "songs": [
+        "Treasure"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Yumi Takaki"
+        ],
+        [
+          "Kana Fukuyama"
+        ],
+        [
+          "MYU"
+        ],
+        [
+          "Asaka Sakai"
+        ],
+        [
+          "Manami Sakura"
+        ],
+        [
+          "Chiaki Yoshikawa"
+        ],
+        [
+          "Ayano Yamaki"
+        ],
+        [
+          "Sakura Araki"
+        ],
+        [
+          "Rana Kaizuki"
+        ],
+        [
+          "Chisa Ando"
+        ],
+        [
+          "Maina Asahina",
+          "Maina Kohinata"
+        ]
+      ],
+      "songs": [
+        "Aa Jounetsu no BanBarayaa"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Ami Kirishita",
+          "Ami Himesaki"
+        ],
+        [
+          "Yumi Takaki"
+        ],
+        [
+          "Kana Fukuyama"
+        ],
+        [
+          "MYU"
+        ],
+        [
+          "Natsu Amano"
+        ],
+        [
+          "Miku Ichinose"
+        ],
+        [
+          "Mayu Kishida"
+        ],
+        [
+          "Asaka Sakai"
+        ],
+        [
+          "Manami Sakura"
+        ],
+        [
+          "Chiaki Yoshikawa"
+        ],
+        [
+          "Yusa Sugimoto"
+        ],
+        [
+          "Kurumi Matsumura"
+        ],
+        [
+          "Naoko Hara"
+        ],
+        [
+          "Fuuko Shiira"
+        ],
+        [
+          "Ayano Yamaki"
+        ],
+        [
+          "Ayaka Oba"
+        ],
+        [
+          "Chisei Fukase"
+        ],
+        [
+          "Mao Kitayama"
+        ],
+        [
+          "Maki Ito"
+        ],
+        [
+          "Aya Maikawa"
+        ],
+        [
+          "Sakura Araki"
+        ],
+        [
+          "Kokoro Araki"
+        ],
+        [
+          "Kotone Iwamoto"
+        ],
+        [
+          "Maina Asahina",
+          "Maina Kohinata"
+        ]
+      ],
+      "songs": [
+        "I, Screaming."
+      ]
+    }
+  ],
+  "Osomatsu-san All Stars": [
+    {
+      "members": [
+        [
+          "Takahiro Sakurai",
+          "MC469MA"
+        ],
+        [
+          "Kenichi Suzumura"
+        ],
+        [
+          "Nobuo Tobita"
+        ],
+        [
+          "Hiroshi Kamiya",
+          "Hiroshi Kamiya from No Name"
+        ],
+        [
+          "Kujira"
+        ],
+        [
+          "Kazuhiko Inoue"
+        ],
+        [
+          "Miyu Irino"
+        ],
+        [
+          "Momoko Saito"
+        ],
+        [
+          "Aya Endo"
+        ],
+        [
+          "Jun Fukuyama"
+        ],
+        [
+          "Daisuke Ono"
+        ],
+        [
+          "Yuichi Nakamura"
+        ],
+        [
+          "Yoji Ueda"
+        ],
+        [
+          "Sachi Kokuryu"
+        ]
+      ],
+      "songs": [
+        "SIX SAME FACES ~Konya mo Saikou!!!!!!!!!!!!!!~ -type FINAL-"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Takahiro Sakurai",
+          "MC469MA"
+        ],
+        [
+          "Hiroyuki Yoshino"
+        ],
+        [
+          "Kenichi Suzumura"
+        ],
+        [
+          "Nobuo Tobita"
+        ],
+        [
+          "Hiroshi Kamiya",
+          "Hiroshi Kamiya from No Name"
+        ],
+        [
+          "Kujira"
+        ],
+        [
+          "Kazuhiko Inoue"
+        ],
+        [
+          "Miyu Irino"
+        ],
+        [
+          "Momoko Saito"
+        ],
+        [
+          "Aya Endo"
+        ],
+        [
+          "Jun Fukuyama"
+        ],
+        [
+          "Daisuke Ono"
+        ],
+        [
+          "Yuichi Nakamura"
+        ],
+        [
+          "Yoji Ueda"
+        ],
+        [
+          "Kazutomi Yamamoto"
+        ],
+        [
+          "Nanami Yamashita"
+        ],
+        [
+          "Shino Shimoji"
+        ],
+        [
+          "Sachi Kokuryu"
+        ]
+      ],
+      "songs": [
+        "Hanamaru Pippi wa Yoiko dake"
+      ]
+    }
+  ],
+  "Matsuri nine.": [
+    {
+      "members": [
+        [
+          "Raiga Terasaka"
+        ],
+        [
+          "Kanade Nonoda"
+        ],
+        [
+          "Toy Yokoyama"
+        ],
+        [
+          "Kanda Rikuto"
+        ]
+      ],
+      "songs": [
+        "ROOTS"
+      ]
+    }
+  ],
+  "GuilDrops": [
+    {
+      "members": [
+        [
+          "Yurie Kozakai"
+        ],
+        [
+          "Shizuku Hoshinoya"
+        ],
+        [
+          "Yuri Ebara"
+        ],
+        [
+          "Marina Yamada"
+        ],
+        [
+          "Yua Nagae"
+        ],
+        [
+          "Shuu Natani"
+        ]
+      ],
+      "songs": [
+        "CANDY☆DROP",
+        "Meguri Megutte"
+      ]
+    }
+  ],
+  "Given": [
+    {
+      "members": [
+        [
+          "Shougo Yano"
+        ]
+      ],
+      "songs": [
+        "Marutsuke",
+        "Fuyu no Hanashi",
+        "Yoru ga Akeru",
+        "Uragawa no Sonzai"
+      ]
+    }
+  ],
+  "Fruit Tart": [
+    {
+      "members": [
+        [
+          "Hiyori Nitta"
+        ],
+        [
+          "Haruka Shiraishi"
+        ],
+        [
+          "Risa Kubota"
+        ],
+        [
+          "Reina Kondo"
+        ]
+      ],
+      "songs": [
+        "Tart na Kimochi",
+        "Nezumi Sentai Nezuranger"
+      ]
+    }
+  ],
+  "Division All Stars": [
+    {
+      "members": [
+        [
+          "Show Hayami"
+        ],
+        [
+          "Subaru Kimura"
+        ],
+        [
+          "Shintaro Asanuma"
+        ],
+        [
+          "Haruki Ishiya"
+        ],
+        [
+          "Kouhei Amasaki"
+        ],
+        [
+          "Soma Saito"
+        ],
+        [
+          "Yuusuke Shirai"
+        ],
+        [
+          "Kent Itou"
+        ],
+        [
+          "Ryuichi Kijima"
+        ],
+        [
+          "Wataru Komada"
+        ],
+        [
+          "Shinichiro Kamio"
+        ],
+        [
+          "Yukihiro Nozuyama"
+        ]
+      ],
+      "songs": [
+        "Hypnosis Mic -Rhyme Anima-",
+        "Rhyme Anima's Mixtape"
+      ]
+    }
+  ],
+  "Philosophy no Dance": [
+    {
+      "members": [
+        [
+          "Haru Hinata"
+        ],
+        [
+          "Mariri Okutsu"
+        ],
+        [
+          "Maria Satou"
+        ],
+        [
+          "Otoha Totsuka"
+        ]
+      ],
+      "songs": [
+        "Double Standard",
+        "Sunflower"
+      ]
+    }
+  ],
+  "Umeda Cypher": [
+    {
+      "members": [
+        [
+          "R-Shitei",
+          "R-Shitei (Creepy Nuts)"
+        ],
+        [
+          "KennyDoes"
+        ],
+        [
+          "TAKE-M"
+        ],
+        [
+          "teppei"
+        ],
+        [
+          "Cola"
+        ],
+        [
+          "Cosaqu",
+          "Cosaqu from Umeda Cypher"
+        ],
+        [
+          "KZ"
+        ],
+        [
+          "KOPERU"
+        ],
+        [
+          "KBD"
+        ],
+        [
+          "peko"
+        ],
+        [
+          "ILL SWAG GAGA"
+        ]
+      ],
+      "songs": [
+        "Switch"
+      ]
+    },
+    {
+      "members": [
+        [
+          "KennyDoes"
+        ],
+        [
+          "TAKE-M"
+        ],
+        [
+          "teppei"
+        ],
+        [
+          "Cola"
+        ],
+        [
+          "Cosaqu",
+          "Cosaqu from Umeda Cypher"
+        ],
+        [
+          "KZ"
+        ],
+        [
+          "KOPERU"
+        ],
+        [
+          "peko"
+        ]
+      ],
+      "songs": [
+        "OOKAMI"
+      ]
+    },
+    {
+      "members": [
+        [
+          "KennyDoes"
+        ],
+        [
+          "TAKE-M"
+        ],
+        [
+          "KOPERU"
+        ],
+        [
+          "peko"
+        ],
+        [
+          "ILL SWAG GAGA"
+        ]
+      ],
+      "songs": [
+        "Urusiren"
+      ]
+    },
+    {
+      "members": [
+        [
+          "KennyDoes"
+        ],
+        [
+          "TAKE-M"
+        ],
+        [
+          "Cosaqu",
+          "Cosaqu from Umeda Cypher"
+        ],
+        [
+          "KOPERU"
+        ],
+        [
+          "peko"
+        ]
+      ],
+      "songs": [
+        "FLOOR KILLER"
+      ]
+    }
+  ],
+  "Slapstick": [
+    {
+      "members": [
+        [
+          "Yuji Mitsuya"
+        ]
+      ],
+      "songs": [
+        "Oyasumi Good Night"
+      ]
+    }
+  ],
+  "Crystal King": [
+    {
+      "members": [
+        [
+          "Monsieur Yoshizaki"
+        ]
+      ],
+      "songs": [
+        "Ai o Torimodose!! (MOVIE ver.)",
+        "Yuria... Eien ni (MOVIE ver.)"
+      ]
+    }
+  ],
+  "Watarirouka Hashiritai 7": [
+    {
+      "members": [
+        [
+          "Mayu Watanabe"
+        ],
+        [
+          "Natsumi Hirajima",
+          "RIKA"
+        ],
+        [
+          "Haruka Nakagawa"
+        ],
+        [
+          "Aika Oota"
+        ],
+        [
+          "Mika Komori"
+        ],
+        [
+          "Misaki Iwasa"
+        ],
+        [
+          "Ayaka Kikuchi"
+        ]
+      ],
+      "songs": [
+        "Kibou Sanmyaku"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Mayu Watanabe"
+        ],
+        [
+          "Haruka Nakagawa"
+        ],
+        [
+          "Aika Oota"
+        ],
+        [
+          "Mika Komori"
+        ],
+        [
+          "Misaki Iwasa"
+        ],
+        [
+          "Ayaka Kikuchi"
+        ],
+        [
+          "Kazumi Urano"
+        ]
+      ],
+      "songs": [
+        "Shounen yo Uso o Tsuke!"
+      ]
+    }
+  ],
+  "Sexy Zone": [
+    {
+      "members": [
+        [
+          "Kento Nakajima"
+        ],
+        [
+          "Fuma Kikuchi"
+        ],
+        [
+          "Shori Sato"
+        ],
+        [
+          "So Matsushima"
+        ]
+      ],
+      "songs": [
+        "Kimi no Sei"
+      ]
+    }
+  ],
+  "Mugiwara Kaizoku-dan": [
+    {
+      "members": [
+        [
+          "Kappei Yamaguchi",
+          "Sogeking"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ],
+        [
+          "Cho",
+          "Yuuichi Nagashima"
+        ],
+        [
+          "Ikue Ootani"
+        ],
+        [
+          "Kazuki Yao"
+        ],
+        [
+          "Hiroaki Hirata"
+        ],
+        [
+          "Akemi Okamura"
+        ],
+        [
+          "Kazuya Nakai"
+        ],
+        [
+          "Yuriko Yamaguchi"
+        ]
+      ],
+      "songs": [
+        "A THOUSAND DREAMERS ~9-nin no Mugiwara Kaizoku-dan-hen~"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Kappei Yamaguchi",
+          "Sogeking"
+        ],
+        [
+          "Mayumi Tanaka",
+          "KiKi"
+        ],
+        [
+          "Cho",
+          "Yuuichi Nagashima"
+        ],
+        [
+          "Ikue Ootani"
+        ],
+        [
+          "Kazuki Yao"
+        ],
+        [
+          "Hiroaki Hirata"
+        ],
+        [
+          "Akemi Okamura"
+        ],
+        [
+          "Kazuya Nakai"
+        ],
+        [
+          "Yuriko Yamaguchi"
+        ],
+        [
+          "Katsuhisa Houki"
+        ]
+      ],
+      "songs": [
+        "We Go!~Mugiwara no Ichimi ver.~"
+      ]
+    }
+  ],
+  "POLYSICS": [
+    {
+      "members": [
+        [
+          "Hiroyuki Hayashi"
+        ],
+        [
+          "Fumi"
+        ],
+        [
+          "Kayo"
+        ]
+      ],
+      "songs": [
+        "You-You-You",
+        "Rocket"
+      ]
+    }
+  ],
+  "My Melodies": [
+    {
+      "members": [
+        [
+          "Mai Fukuda"
+        ],
+        [
+          "Sayaka Ueno"
+        ],
+        [
+          "Moeko Koizumi"
+        ],
+        [
+          "Saki Itakura"
+        ],
+        [
+          "Manami Okada"
+        ]
+      ],
+      "songs": [
+        "Hare★Sora",
+        "Te o Tsunagou"
+      ]
+    }
+  ],
+  "Kis-My-Ft2": [
+    {
+      "members": [
+        [
+          "Kento Senga"
+        ],
+        [
+          "Toshiya Miyata"
+        ],
+        [
+          "Wataru Yokoo"
+        ],
+        [
+          "Taisuke Fujigaya"
+        ],
+        [
+          "Yuta Tamamori"
+        ],
+        [
+          "Takashi Nikaido"
+        ]
+      ],
+      "songs": [
+        "Meramera"
+      ]
+    }
+  ],
+  "Shugo Chara Egg!": [
+    {
+      "members": [
+        [
+          "Mizuki Fukumura"
+        ],
+        [
+          "Akari Saho"
+        ],
+        [
+          "Irori Maeda"
+        ]
+      ],
+      "songs": [
+        "Watashi no Tamago"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Mizuki Fukumura"
+        ],
+        [
+          "Akari Saho"
+        ],
+        [
+          "Nanami Tanabe"
+        ],
+        [
+          "Irori Maeda"
+        ]
+      ],
+      "songs": [
+        "Arigatou ~Ookiku Kansha!~"
+      ]
+    }
+  ],
+  "DOBERMAN INFINITY": [
+    {
+      "members": [
+        [
+          "KUBO-C"
+        ],
+        [
+          "P-CHO"
+        ],
+        [
+          "GS"
+        ],
+        [
+          "MAB"
+        ]
+      ],
+      "songs": [
+        "GENERATION"
+      ]
+    }
+  ],
+  "Precure All Stars": [
+    {
+      "members": [
+        [
+          "Houko Kuwashima"
+        ],
+        [
+          "Aya Hisakawa"
+        ],
+        [
+          "Fumiko Orikasa",
+          "éf"
+        ],
+        [
+          "Nana Mizuki"
+        ],
+        [
+          "Rie Tanaka"
+        ],
+        [
+          "Yukana",
+          "Yukana Nogami"
+        ],
+        [
+          "Junko Takeuchi"
+        ],
+        [
+          "Eri Sendai"
+        ],
+        [
+          "Atsuko Enomoto"
+        ],
+        [
+          "AiM",
+          "Ai Maeda"
+        ],
+        [
+          "Akiko Nakagawa"
+        ],
+        [
+          "Youko Honna"
+        ],
+        [
+          "Ami Koshimizu"
+        ],
+        [
+          "Eri Kitamura"
+        ],
+        [
+          "Orie Kimoto"
+        ],
+        [
+          "Mariya Ise"
+        ],
+        [
+          "Kanae Oki"
+        ],
+        [
+          "Yuuko Sanpei"
+        ],
+        [
+          "Ai Nagano"
+        ],
+        [
+          "Fumie Mizusawa"
+        ],
+        [
+          "Yuka Komatsu"
+        ]
+      ],
+      "songs": [
+        "Arigatou ga Ippai"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Houko Kuwashima"
+        ],
+        [
+          "Aya Hisakawa"
+        ],
+        [
+          "Fumiko Orikasa",
+          "éf"
+        ],
+        [
+          "Megumi Toyoguchi"
+        ],
+        [
+          "Nana Mizuki"
+        ],
+        [
+          "Chinami Nishimura"
+        ],
+        [
+          "Rie Tanaka"
+        ],
+        [
+          "Yukana",
+          "Yukana Nogami"
+        ],
+        [
+          "Junko Takeuchi"
+        ],
+        [
+          "Eri Sendai"
+        ],
+        [
+          "Atsuko Enomoto"
+        ],
+        [
+          "AiM",
+          "Ai Maeda"
+        ],
+        [
+          "Akiko Nakagawa"
+        ],
+        [
+          "Youko Honna"
+        ],
+        [
+          "Rie Kugimiya"
+        ],
+        [
+          "Ami Koshimizu"
+        ],
+        [
+          "Masumi Asano"
+        ],
+        [
+          "Eri Kitamura"
+        ],
+        [
+          "Marina Inoue"
+        ],
+        [
+          "Hitomi Nabatame"
+        ],
+        [
+          "Misato Fukuen"
+        ],
+        [
+          "Orie Kimoto"
+        ],
+        [
+          "Kanako Miyamoto"
+        ],
+        [
+          "Mariya Ise"
+        ],
+        [
+          "Haruka Tomatsu",
+          "Haruka Tomatsu (from Eclipse)"
+        ],
+        [
+          "Megumi Nakajima",
+          "Megumi Nakajima (from Eclipse)"
+        ],
+        [
+          "Kanae Oki"
+        ],
+        [
+          "Yuuko Sanpei"
+        ],
+        [
+          "Ai Nagano"
+        ],
+        [
+          "Minako Kotobuki"
+        ],
+        [
+          "Hibiku Yamamura",
+          "hibiku"
+        ],
+        [
+          "Fumie Mizusawa"
+        ],
+        [
+          "Hisako Kanemoto"
+        ],
+        [
+          "Asami Tano"
+        ],
+        [
+          "Rumi Okubo",
+          "Rumi Ookubo"
+        ],
+        [
+          "Mai Fuchigami"
+        ],
+        [
+          "Rina Kitagawa"
+        ],
+        [
+          "Megumi Han"
+        ],
+        [
+          "Yu Shimamura"
+        ],
+        [
+          "Yuka Komatsu"
+        ]
+      ],
+      "songs": [
+        "Ima Koko kara"
+      ]
+    }
+  ],
+  "palet": [
+    {
+      "members": [
+        [
+          "Yui Fujimoto"
+        ],
+        [
+          "Miyuki Hiraguchi"
+        ],
+        [
+          "Mitsuki Kimijima"
+        ],
+        [
+          "Saki Takeda"
+        ],
+        [
+          "Mizuki Kimoto"
+        ],
+        [
+          "Riona Igusa"
+        ],
+        [
+          "Yumi Nakano"
+        ]
+      ],
+      "songs": [
+        "You are My Miracle",
+        "Koi Suru Wink"
+      ]
+    }
+  ],
+  "RAMM ni Haiyoru Nyaruko-san": [
+    {
+      "members": [
+        [
+          "Kana Asumi"
+        ]
+      ],
+      "songs": [
+        "Zutto Be with you",
+        "Kimi no Tonari de",
+        "Yotte S.O.S",
+        "Kitto Engage"
+      ]
+    }
+  ],
+  "Golden Ixion Bomber DT": [
+    {
+      "members": [
+        [
+          "Golden Bomber",
+          "Sho Kiryuin"
+        ],
+        [
+          "Takuya Eguchi"
+        ]
+      ],
+      "songs": [
+        "DT Suteru (Kon Ver.)"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hiroshi Kamiya",
+          "Hiroshi Kamiya from No Name"
+        ],
+        [
+          "Golden Bomber",
+          "Sho Kiryuin"
+        ]
+      ],
+      "songs": [
+        "Let's Go ED (Erec Ver.)"
+      ]
+    }
+  ],
+  "Fairies": [
+    {
+      "members": [
+        [
+          "Rikako Inoue"
+        ],
+        [
+          "Sora Nomoto"
+        ],
+        [
+          "Momoka Ito"
+        ],
+        [
+          "Mahiro Hayashida"
+        ],
+        [
+          "Miria Fujita"
+        ],
+        [
+          "Miki Shimomura"
+        ],
+        [
+          "Kawane Kiyomura"
+        ]
+      ],
+      "songs": [
+        "HERO"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Rikako Inoue"
+        ],
+        [
+          "Sora Nomoto"
+        ],
+        [
+          "Momoka Ito"
+        ],
+        [
+          "Mahiro Hayashida"
+        ],
+        [
+          "Miki Shimomura"
+        ]
+      ],
+      "songs": [
+        "Synchronized ~Synchro~"
+      ]
+    }
+  ],
+  "J☆Dee'Z": [
+    {
+      "members": [
+        [
+          "ami"
+        ],
+        [
+          "MOMOKA"
+        ],
+        [
+          "Nono"
+        ],
+        [
+          "Meik"
+        ]
+      ],
+      "songs": [
+        "X Kaikyou Y Keshiki",
+        "Peasmile!"
+      ]
+    }
+  ],
+  "Jigoku no Sata All Stars": [
+    {
+      "members": [
+        [
+          "Yumiko Kobayashi"
+        ],
+        [
+          "Touko Aoyama"
+        ],
+        [
+          "Eri Kitamura"
+        ],
+        [
+          "Tetsuya Kakihara"
+        ],
+        [
+          "Hiroki Yasumoto"
+        ],
+        [
+          "Takashi Nagasako"
+        ],
+        [
+          "YOUR SONG IS GOOD"
+        ]
+      ],
+      "songs": [
+        "Jigoku no Sata mo Kimi Shidai"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hiroki Yasumoto"
+        ],
+        [
+          "Yui Ogura"
+        ],
+        [
+          "Satomi Sato"
+        ],
+        [
+          "Yoshimasa Hosoya"
+        ],
+        [
+          "Sumire Uesaka"
+        ],
+        [
+          "Ayaka Suwa"
+        ],
+        [
+          "Takashi Nagasako"
+        ],
+        [
+          "YOUR SONG IS GOOD"
+        ]
+      ],
+      "songs": [
+        "Jigoku no Sata mo Kimi Shidai ~2014 Fuyu ver.~"
+      ]
+    }
+  ],
+  "Tokyo Performance Doll": [
+    {
+      "members": [
+        [
+          "Nana Katashima"
+        ],
+        [
+          "Serai Jonishi"
+        ],
+        [
+          "Saki Sakurai"
+        ],
+        [
+          "Kaho Hamasaki"
+        ],
+        [
+          "Akari Waki"
+        ],
+        [
+          "Futaba Tachibana"
+        ],
+        [
+          "Saki Jingu"
+        ],
+        [
+          "Anyu Kobayashi"
+        ],
+        [
+          "Sakurako Iida"
+        ]
+      ],
+      "songs": [
+        "BRAND NEW STORY",
+        "DREAMIN'",
+        "Junai Chaos"
+      ]
+    }
+  ],
+  "Erabareshi": [
+    {
+      "members": [
+        [
+          "Arisa Hario"
+        ],
+        [
+          "Shiho Kanzaki"
+        ],
+        [
+          "Yuri Asakura"
+        ],
+        [
+          "Azuki Moeno"
+        ],
+        [
+          "Kurumi Kawai"
+        ],
+        [
+          "Ranko Hamaguchi"
+        ],
+        [
+          "Fuuka Matsumoto"
+        ],
+        [
+          "Yumi Masuda"
+        ]
+      ],
+      "songs": [
+        "Miss Rabbit"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Arisa Hario"
+        ],
+        [
+          "Shiho Kanzaki"
+        ],
+        [
+          "Yuri Asakura"
+        ],
+        [
+          "Azuki Moeno"
+        ],
+        [
+          "Kurumi Kawai"
+        ],
+        [
+          "Ranko Hamaguchi"
+        ],
+        [
+          "Fuuka Matsumoto"
+        ]
+      ],
+      "songs": [
+        "GAL-tic LOVE"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Shiho Kanzaki"
+        ],
+        [
+          "Yuri Asakura"
+        ],
+        [
+          "Azuki Moeno"
+        ],
+        [
+          "Aika Nishi"
+        ],
+        [
+          "Miri Sanada"
+        ],
+        [
+          "Meu Koguma"
+        ],
+        [
+          "Hitomi Motoki"
+        ]
+      ],
+      "songs": [
+        "Ambitious"
+      ]
+    }
+  ],
+  "Purely Monster": [
+    {
+      "members": [
+        [
+          "Yui Nakajima"
+        ],
+        [
+          "Miyu Yoshizaki"
+        ],
+        [
+          "Eri Tomizawa"
+        ],
+        [
+          "Erika Ishitobi"
+        ],
+        [
+          "Miri Yanagi"
+        ],
+        [
+          "Akane Kiryuu"
+        ],
+        [
+          "Yuzuki Konno"
+        ],
+        [
+          "Reina Ando"
+        ],
+        [
+          "Mai Fujimoto"
+        ]
+      ],
+      "songs": [
+        "Tajigen Traveling"
+      ]
+    }
+  ],
+  "EMPiRE": [
+    {
+      "members": [
+        [
+          "YU-KI EMPiRE"
+        ],
+        [
+          "YUKA EMPiRE"
+        ],
+        [
+          "MAYU EMPiRE"
+        ],
+        [
+          "YUiNA EMPiRE"
+        ],
+        [
+          "MiDORiKO EMPiRE"
+        ]
+      ],
+      "songs": [
+        "Black to the dreamlight"
+      ]
+    },
+    {
+      "members": [
+        [
+          "YU-KI EMPiRE"
+        ],
+        [
+          "YUKA EMPiRE"
+        ],
+        [
+          "MAYU EMPiRE"
+        ],
+        [
+          "MiDORiKO EMPiRE"
+        ],
+        [
+          "MAHO EMPiRE"
+        ],
+        [
+          "MiKiNA EMPiRE"
+        ]
+      ],
+      "songs": [
+        "Pierce"
+      ]
+    }
+  ],
+  "Maneki-kecak": [
+    {
+      "members": [
+        [
+          "Miyu Nakagawa"
+        ],
+        [
+          "Rin Miyauchi"
+        ],
+        [
+          "Reona Matsushita"
+        ],
+        [
+          "Aoi Shinohara"
+        ],
+        [
+          "Mio Fukase"
+        ]
+      ],
+      "songs": [
+        "Aru Wakenai no Sono Oku ni",
+        "Itsuka Dokoka de",
+        "Awesome!"
+      ]
+    }
+  ],
+  "Knights": [
+    {
+      "members": [
+        [
+          "Shintaro Asanuma"
+        ],
+        [
+          "Masami Itou"
+        ]
+      ],
+      "songs": [
+        "We'll be \"Knights\""
+      ]
+    }
+  ],
+  "DOKONJOFINGER": [
+    {
+      "members": [
+        [
+          "Kent Itou"
+        ]
+      ],
+      "songs": [
+        "Idou Shudan wa Bike desu",
+        "Kaban ni wa Teppan desu"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Shouhei Komatsu",
+          "Souji Sarutobi"
+        ],
+        [
+          "Kent Itou"
+        ]
+      ],
+      "songs": [
+        "OBENTO MAGNUM"
+      ]
+    }
+  ],
+  "Yami_Q_ray": [
+    {
+      "members": [
+        [
+          "JUNNA"
+        ]
+      ],
+      "songs": [
+        "'Heinz vs Yami_Q_ray' Remixed by TOMISIRO"
+      ]
+    }
+  ],
+  "AXXX1S": [
+    {
+      "members": [
+        [
+          "Takumi Maruhashi"
+        ],
+        [
+          "Yuto Miyazuki"
+        ],
+        [
+          "Yuki Okada"
+        ],
+        [
+          "Mizuki Ichinose"
+        ],
+        [
+          "Shintaro Tanaka"
+        ],
+        [
+          "Eisuke Tamura"
+        ],
+        [
+          "Kayato Hashimoto"
+        ],
+        [
+          "Mikiya Endou"
+        ]
+      ],
+      "songs": [
+        "Special Force",
+        "ResQ!!",
+        "Ability"
+      ]
+    }
+  ],
+  "Utahime Dream Allstars": [
+    {
+      "members": [
+        [
+          "Karin Isobe"
+        ],
+        [
+          "Tomomi Jiena Sumi"
+        ],
+        [
+          "Anna Suzuki"
+        ],
+        [
+          "Reo Kurachi"
+        ],
+        [
+          "Arisa Sonohara"
+        ],
+        [
+          "Rena Yamasaki"
+        ],
+        [
+          "KAYA"
+        ],
+        [
+          "Yume Takeuchi"
+        ]
+      ],
+      "songs": [
+        "No Gifted",
+        "Kiseki Nanka Iranai",
+        "STELLAR"
+      ]
+    }
+  ],
+  "1999 Shoujo-tai": [
+    {
+      "members": [
+        [
+          "Tomoko Hikita",
+          "TOMO",
+          "Babbit"
+        ],
+        [
+          "Reiko Yasuhara",
+          "REIKO"
+        ],
+        [
+          "Miho Aida"
+        ]
+      ],
+      "songs": [
+        "Forever"
+      ]
+    }
+  ],
+  "CHA-CHA": [
+    {
+      "members": [
+        [
+          "Kunikazu Katsumata"
+        ],
+        [
+          "Nobutoshi Nakamura"
+        ],
+        [
+          "Matsubara Momotaro"
+        ],
+        [
+          "Takumi Nishio"
+        ]
+      ],
+      "songs": [
+        "Anpanman Taisou"
+      ]
+    }
+  ],
+  "KinKi Kids": [
+    {
+      "members": [
+        [
+          "Koichi Domoto"
+        ]
+      ],
+      "songs": [
+        "DESTINY"
+      ]
+    }
+  ],
+  "Buzy": [
+    {
+      "members": [
+        [
+          "Mao Miyazato"
+        ],
+        [
+          "Nao Touyama"
+        ],
+        [
+          "Mayumi Niwa"
+        ],
+        [
+          "Komugi Kadota"
+        ]
+      ],
+      "songs": [
+        "Why? (FUNKY VERSION)"
+      ]
+    }
+  ],
+  "Guitar Wolf": [
+    {
+      "members": [
+        [
+          "Seiji"
+        ]
+      ],
+      "songs": [
+        "JETT REASON"
+      ]
+    }
+  ],
+  "Idoling!!!": [
+    {
+      "members": [
+        [
+          "Rurika Yokoyama"
+        ],
+        [
+          "Mai Endo"
+        ],
+        [
+          "Erica Tonooka"
+        ],
+        [
+          "Erika Yazawa"
+        ],
+        [
+          "Fonchi"
+        ],
+        [
+          "Suzuka Morita"
+        ],
+        [
+          "Yui Kawamura"
+        ],
+        [
+          "Serina Nagano"
+        ],
+        [
+          "Hitomi Miyake"
+        ],
+        [
+          "Nao Asahi"
+        ],
+        [
+          "Ami Kikuchi"
+        ],
+        [
+          "Hitomi Sakai"
+        ],
+        [
+          "Yurika Tachibana"
+        ],
+        [
+          "Ai Okawa"
+        ],
+        [
+          "Kaede Hashimoto"
+        ]
+      ],
+      "songs": [
+        "S.O.W. Sense of Wonder"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Rurika Yokoyama"
+        ],
+        [
+          "Mai Endo"
+        ],
+        [
+          "Erica Tonooka"
+        ],
+        [
+          "Erika Yazawa"
+        ],
+        [
+          "Fonchi"
+        ],
+        [
+          "Suzuka Morita"
+        ],
+        [
+          "Yui Kawamura"
+        ],
+        [
+          "Serina Nagano"
+        ],
+        [
+          "Hitomi Miyake"
+        ],
+        [
+          "Nao Asahi"
+        ],
+        [
+          "Ami Kikuchi"
+        ],
+        [
+          "Hitomi Sakai"
+        ],
+        [
+          "Yurika Tachibana"
+        ],
+        [
+          "Ai Okawa"
+        ],
+        [
+          "Kaede Hashimoto"
+        ],
+        [
+          "Ruka Kurata"
+        ],
+        [
+          "Yuuna Ito"
+        ],
+        [
+          "Chika Ojima"
+        ],
+        [
+          "Manami Nomoto"
+        ]
+      ],
+      "songs": [
+        "Don't think. Feel !!!"
+      ]
+    }
+  ],
+  "SUPER☆GiRLS": [
+    {
+      "members": [
+        [
+          "Ami Maeshima"
+        ],
+        [
+          "Saori Yasaka"
+        ],
+        [
+          "Rika Shimura"
+        ],
+        [
+          "Hikaru Watanabe"
+        ],
+        [
+          "Rina Miyazaki"
+        ],
+        [
+          "Rino Katsuta"
+        ],
+        [
+          "Reira Arai"
+        ],
+        [
+          "Mirei Tanaka"
+        ],
+        [
+          "Ruka Mizote"
+        ],
+        [
+          "Aya Goto"
+        ]
+      ],
+      "songs": [
+        "PAN-PAKA-PAN!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Ami Maeshima"
+        ],
+        [
+          "Saori Yasaka"
+        ],
+        [
+          "Rika Shimura"
+        ],
+        [
+          "Kaede Kano"
+        ],
+        [
+          "Eri Akita"
+        ],
+        [
+          "Hikaru Watanabe"
+        ],
+        [
+          "Rina Miyazaki"
+        ],
+        [
+          "Rino Katsuta"
+        ],
+        [
+          "Reira Arai"
+        ],
+        [
+          "Mirei Tanaka"
+        ],
+        [
+          "Ruka Mizote"
+        ],
+        [
+          "Aya Goto"
+        ]
+      ],
+      "songs": [
+        "Happy GO Lucky! ~Happy☆Lucky de Go!~"
+      ]
+    }
+  ],
+  "Flower": [
+    {
+      "members": [
+        [
+          "Reina Washio"
+        ]
+      ],
+      "songs": [
+        "Hitomi no Oku no Milky Way",
+        "Taiyou no Elegy"
+      ]
+    }
+  ],
+  "FAKY": [
+    {
+      "members": [
+        [
+          "Lil' Fang"
+        ],
+        [
+          "Mikako"
+        ],
+        [
+          "Anna"
+        ],
+        [
+          "Diane"
+        ],
+        [
+          "Tina"
+        ]
+      ],
+      "songs": [
+        "Get Up"
+      ]
+    }
+  ],
+  "Choutokkyuu": [
+    {
+      "members": [
+        [
+          "Takashi Matsuo"
+        ],
+        [
+          "Shuya Shimura"
+        ]
+      ],
+      "songs": [
+        "C'est la vie"
+      ]
+    }
+  ],
+  "Niji no Conquistador": [
+    {
+      "members": [
+        [
+          "Emiri Suyama",
+          "Sakuya from BEST FRIENDS!"
+        ],
+        [
+          "Nagi Nemoto"
+        ],
+        [
+          "Akari Nakamura"
+        ],
+        [
+          "Karin Matoba"
+        ],
+        [
+          "Nana Yoshimura"
+        ],
+        [
+          "Nanami Nishi"
+        ],
+        [
+          "Hiyori Kinoshita"
+        ],
+        [
+          "Minari Nagata"
+        ],
+        [
+          "Yuka Shigematsu"
+        ],
+        [
+          "Nonoka Okumura"
+        ],
+        [
+          "Moe Tsurumi"
+        ],
+        [
+          "Yuuka Homura",
+          "Yuka Ito"
+        ],
+        [
+          "Marino Kai"
+        ]
+      ],
+      "songs": [
+        "THE☆Uchouten Summer!!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Nagi Nemoto"
+        ],
+        [
+          "Akari Nakamura"
+        ],
+        [
+          "Karin Matoba"
+        ],
+        [
+          "Moe Tsurumi"
+        ],
+        [
+          "Ao Yamato"
+        ],
+        [
+          "Nana Yamasaki"
+        ],
+        [
+          "Ayame Okada"
+        ],
+        [
+          "Riko Shimizu"
+        ],
+        [
+          "Airi Hiruta"
+        ],
+        [
+          "Miyu Kataoka"
+        ],
+        [
+          "Marina Kumamoto"
+        ],
+        [
+          "Rio Yamamoto"
+        ]
+      ],
+      "songs": [
+        "Bokura no Turn"
+      ]
+    }
+  ],
+  "SoundOrion": [
+    {
+      "members": [
+        [
+          "Momoyo Koyama"
+        ],
+        [
+          "Saya Aizawa"
+        ],
+        [
+          "Asuka Shioiri"
+        ],
+        [
+          "Runa Narumi"
+        ],
+        [
+          "Ami Komine"
+        ],
+        [
+          "Honoka Kuroki"
+        ]
+      ],
+      "songs": [
+        "Meguru Omoi Meguru"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Momoyo Koyama"
+        ],
+        [
+          "Asuka Shioiri"
+        ],
+        [
+          "Ami Komine"
+        ],
+        [
+          "Honoka Kuroki"
+        ]
+      ],
+      "songs": [
+        "Tentaizu",
+        "Sunny Canvas"
+      ]
+    }
+  ],
+  "Wi-Fi-5": [
+    {
+      "members": [
+        [
+          "Nagisa Takano"
+        ],
+        [
+          "Tomiko Claire"
+        ],
+        [
+          "Simon"
+        ],
+        [
+          "Raimu Shiratori"
+        ]
+      ],
+      "songs": [
+        "Microcosmos"
+      ]
+    }
+  ],
+  "WAWAWA": [
+    {
+      "members": [
+        [
+          "Ryou"
+        ],
+        [
+          "Matsuri"
+        ],
+        [
+          "Miyabi",
+          "Miyabi Nakano"
+        ],
+        [
+          "Rio"
+        ],
+        [
+          "Minori"
+        ],
+        [
+          "Rina"
+        ],
+        [
+          "Yutori"
+        ],
+        [
+          "Yuua"
+        ],
+        [
+          "Ramu"
+        ]
+      ],
+      "songs": [
+        "Happy Days!!!"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Ryou"
+        ],
+        [
+          "Matsuri"
+        ],
+        [
+          "Miyabi",
+          "Miyabi Nakano"
+        ],
+        [
+          "Rio"
+        ],
+        [
+          "Minori"
+        ],
+        [
+          "Rina"
+        ]
+      ],
+      "songs": [
+        "Hyakka Ryouran Kokoro Moyou"
+      ]
+    }
+  ],
+  "sora tob sakana": [
+    {
+      "members": [
+        [
+          "Natsuka Teraguchi"
+        ],
+        [
+          "Fuka Kanzaki"
+        ],
+        [
+          "Mana Yamazaki"
+        ]
+      ],
+      "songs": [
+        "Sasayaka na Shukusai",
+        "flash"
+      ]
+    }
+  ],
+  "Sweet Bullet": [
+    {
+      "members": [
+        [
+          "Maaya Uchida"
+        ],
+        [
+          "Moe Suzuhana"
+        ],
+        [
+          "Urara Takatsuji"
+        ],
+        [
+          "Aina Takeda"
+        ]
+      ],
+      "songs": [
+        "Muse ni Nacchau"
+      ]
+    }
+  ],
+  "BMK": [
+    {
+      "members": [
+        [
+          "Sota Nakahara"
+        ],
+        [
+          "Kyosuke Kometani"
+        ],
+        [
+          "Kazuki Misumi"
+        ],
+        [
+          "Kennosuke Matsuoka"
+        ],
+        [
+          "Takumi Sato"
+        ],
+        [
+          "Setsura Kitagawa"
+        ]
+      ],
+      "songs": [
+        "Barigachi Touchdown!!"
+      ]
+    }
+  ],
+  "ECLIPSE": [
+    {
+      "members": [
+        [
+          "Shouta Aoi"
+        ],
+        [
+          "Takuya Eguchi"
+        ],
+        [
+          "Toshiki Masuda"
+        ],
+        [
+          "Makoto Furukawa"
+        ]
+      ],
+      "songs": [
+        "Guilty†Cross"
+      ]
+    }
+  ],
+  "NO PRINCESS": [
+    {
+      "members": [
+        [
+          "Machico"
+        ],
+        [
+          "Reo Kurachi"
+        ]
+      ],
+      "songs": [
+        "Truth or Dare"
+      ]
+    }
+  ],
+  "LINKL PLANET": [
+    {
+      "members": [
+        [
+          "Remi Amakawa"
+        ],
+        [
+          "Mei Arai"
+        ],
+        [
+          "Sana Sato"
+        ],
+        [
+          "Nana Miyazaki"
+        ],
+        [
+          "Yukina Omoto"
+        ],
+        [
+          "Karin Suzuki"
+        ],
+        [
+          "Mika Takayanagi"
+        ],
+        [
+          "Ruka Higashionna"
+        ]
+      ],
+      "songs": [
+        "Gachi de Kosei"
+      ]
+    }
+  ],
+  "Taiyou to Odore Tsukiyo ni Utae": [
+    {
+      "members": [
+        [
+          "Mayu Aoi"
+        ],
+        [
+          "Hiyori Nagira"
+        ],
+        [
+          "Hazuki Nonose"
+        ],
+        [
+          "Nodoka Hasumi"
+        ],
+        [
+          "Kao Hanasaki"
+        ],
+        [
+          "Shizuku Ameshima"
+        ],
+        [
+          "Anri Enomiya"
+        ],
+        [
+          "Mio Mitsuha"
+        ],
+        [
+          "Julia Yuzuki"
+        ]
+      ],
+      "songs": [
+        "Otowa"
+      ]
+    },
+    {
+      "members": [
+        [
+          "Hazuki Nonose"
+        ],
+        [
+          "Nodoka Hasumi"
+        ],
+        [
+          "Kao Hanasaki"
+        ],
+        [
+          "Anri Enomiya"
+        ],
+        [
+          "Mio Mitsuha"
+        ],
+        [
+          "Karin Haruna"
+        ],
+        [
+          "Natsu Amagase"
+        ]
+      ],
+      "songs": [
+        "Moshimo"
+      ]
+    }
+  ],
+  "ANKH": [
+    {
+      "members": [
+        [
+          "Hideki Shibaya"
+        ],
+        [
+          "Yoshitaka Ono"
+        ],
+        [
+          "Tohru Hasebe"
+        ],
+        [
+          "Hideki Matsubara"
+        ],
+        [
+          "Yasuhisa Soga"
+        ],
+        [
+          "Eigo Ito"
+        ]
+      ],
+      "songs": [
+        "Mirai ni Mukatte"
+      ]
+    }
+  ],
+  "Hikaru GENJI": [
+    {
+      "members": [
+        [
+          "Kazumi Morohoshi"
+        ],
+        [
+          "Kohji Uchiumi"
+        ],
+        [
+          "Junichi Yamamoto"
+        ],
+        [
+          "Akira Akasaka"
+        ],
+        [
+          "Atsuhiro Sato"
+        ]
+      ],
+      "songs": [
+        "Yuuki 100%",
+        "DON'T MIND Namida"
+      ]
+    }
+  ],
+  "Fire Bomber American": [
+    {
+      "members": [
+        [
+          "Dennis Gunn"
+        ]
+      ],
+      "songs": [
+        "POWER TO THE DREAM"
+      ]
+    }
+  ],
+  "Pure'": [
+    {
+      "members": [
+        [
+          "Mari Adachi"
+        ],
+        [
+          "Riko Sayama"
+        ]
+      ],
+      "songs": [
+        "MAPS"
+      ]
+    }
+  ],
+  "2am": [
+    {
+      "members": [
+        [
+          "Hiroyuki Miyasako"
+        ]
+      ],
+      "songs": [
+        "enemy of life"
+      ]
+    }
+  ],
+  "Zukkoke Girls": [
+    {
+      "members": [
+        [
+          "Chisa Yokoyama"
+        ],
+        [
+          "Urara Takano"
+        ],
+        [
+          "SUZUTOMO"
+        ]
+      ],
+      "songs": [
+        "⇧UP³"
+      ]
+    }
+  ],
+  "PARADISE GO!! GO!!": [
+    {
+      "members": [
+        [
+          "Misaki Matsumoto"
+        ],
+        [
+          "Kiyomi Yoshihara"
+        ],
+        [
+          "NATALIE"
+        ],
+        [
+          "Junko Morita"
+        ],
+        [
+          "Ayaka Ito",
+          "Ayaka Ito (PARADISE GO!! GO!!)"
+        ],
+        [
+          "Rika Kotera"
+        ],
+        [
+          "Risa Yoshida"
+        ]
+      ],
+      "songs": [
+        "Real Love"
+      ]
+    }
+  ],
+  "EXILE": [
+    {
+      "members": [
+        [
+          "ATSUSHI (EXILE)"
+        ],
+        [
+          "TAKAHIRO (EXILE)"
+        ]
+      ],
+      "songs": [
+        "GENERATION"
+      ]
+    }
+  ],
+  "stella quintet": [
+    {
+      "members": [
+        [
+          "Daisuke Kishio"
+        ],
+        [
+          "Kentarou Itou"
+        ],
+        [
+          "Kisho Taniyama",
+          "Rodeo"
+        ],
+        [
+          "Jun Fukuyama"
+        ],
+        [
+          "Masakazu Morita"
+        ],
+        [
+          "Mamoru Miyano"
+        ]
+      ],
+      "songs": [
+        "Soukyuu no Score ~The score in blue~"
+      ]
+    }
+  ],
+  "SKE48": [
+    {
+      "members": [
+        [
+          "Mina Ooba"
+        ],
+        [
+          "Jurina Matsui"
+        ],
+        [
+          "Akane Takayanagi"
+        ],
+        [
+          "Kanon Kimoto"
+        ],
+        [
+          "Masana Oya"
+        ],
+        [
+          "Rion Azuma"
+        ],
+        [
+          "Ryouha Kitagawa"
+        ],
+        [
+          "Haruka Futamura"
+        ],
+        [
+          "Yuuna Ego"
+        ],
+        [
+          "Sarina Souda"
+        ],
+        [
+          "Nao Furuhata"
+        ],
+        [
+          "Haruka Kumazaki"
+        ],
+        [
+          "Rara Gotou"
+        ],
+        [
+          "Aya Shibata"
+        ],
+        [
+          "Maya Sugawara"
+        ],
+        [
+          "Marika Tani"
+        ],
+        [
+          "Akari Suda"
+        ]
+      ],
+      "songs": [
+        "Chicken LINE"
+      ]
+    }
+  ],
+  "Needless★Girls+": [
+    {
+      "members": [
+        [
+          "Yui Makino"
+        ],
+        [
+          "Eri Kitamura"
+        ],
+        [
+          "Saori Goto"
+        ],
+        [
+          "Minori Chihara"
+        ],
+        [
+          "Emiri Katou"
+        ]
+      ],
+      "songs": [
+        "WANTED! for the love"
+      ]
+    }
+  ],
+  "GEM": [
+    {
+      "members": [
+        [
+          "Rana Murakami"
+        ],
+        [
+          "Yuu Morioka"
+        ],
+        [
+          "Yuuki Kanazawa"
+        ],
+        [
+          "Nana Minamiguchi"
+        ],
+        [
+          "Jurin Kumashiro"
+        ],
+        [
+          "Kako Oguri"
+        ],
+        [
+          "Maya Takeda"
+        ],
+        [
+          "Maho Iyama"
+        ],
+        [
+          "Sara Hirano"
+        ]
+      ],
+      "songs": [
+        "Baby, Love me!"
+      ]
+    }
+  ],
+  "METAFIVE": [
+    {
+      "members": [
+        [
+          "Cornelius",
+          "Keigo Oyamada"
+        ],
+        [
+          "Yukihiro Takahashi"
+        ],
+        [
+          "LEO Imai"
+        ]
+      ],
+      "songs": [
+        "LUV PANDEMIC"
+      ]
+    }
+  ],
+  "Yumemiru Adolescence": [
+    {
+      "members": [
+        [
+          "Karin Ogino"
+        ],
+        [
+          "Kyouka"
+        ],
+        [
+          "Rei Kobayashi"
+        ],
+        [
+          "Yuumi Shida"
+        ]
+      ],
+      "songs": [
+        "20xx"
+      ]
+    }
+  ],
+  "TREASURE": [
+    {
+      "members": [
+        [
+          "Choi Hyun-suk"
+        ],
+        [
+          "Jihoon"
+        ],
+        [
+          "Junkyu"
+        ],
+        [
+          "Yoon Jae-hyuk"
+        ],
+        [
+          "Doyoung"
+        ],
+        [
+          "Haruto"
+        ],
+        [
+          "Park Jeong-woo"
+        ],
+        [
+          "So Jung-hwan"
+        ],
+        [
+          "Mashiho"
+        ],
+        [
+          "Bang Ye-dam"
+        ],
+        [
+          "Asahi"
+        ],
+        [
+          "YOSHI"
+        ]
+      ],
+      "songs": [
+        "BEAUTIFUL"
+      ]
+    }
+  ],
+  "Iketeru Hearts": [
+    {
+      "members": [
+        [
+          "Madoka Usami"
+        ],
+        [
+          "Kotone Uchida"
+        ],
+        [
+          "Karin Ochi"
+        ],
+        [
+          "Rie Tachibana"
+        ],
+        [
+          "Nijika"
+        ],
+        [
+          "Risako Aise"
+        ],
+        [
+          "Aki Imai"
+        ],
+        [
+          "Shiika Koizumi"
+        ],
+        [
+          "Leia Shiroki"
+        ]
+      ],
+      "songs": [
+        "Sparkle☆Power"
+      ]
+    }
+  ],
+  "Ryuuguu Shou 7-nen C-gumi": [
+    {
+      "members": [
+        [
+          "Kensho Ono"
+        ],
+        [
+          "Akiyuki Nasu"
+        ],
+        [
+          "Manabu Kaneko"
+        ],
+        [
+          "Shigeki Nakanishi"
+        ],
+        [
+          "Taiga Asuwa"
+        ]
+      ],
+      "songs": [
+        "Every Meisaku is Aware"
+      ]
+    }
+  ],
+  "=LOVE": [
+    {
+      "members": [
+        [
+          "Hitomi Takamatsu"
+        ],
+        [
+          "Anna Yamamoto"
+        ],
+        [
+          "Emiri Otani"
+        ],
+        [
+          "Hana Oba"
+        ],
+        [
+          "Risa Otoshima"
+        ],
+        [
+          "Kiara Saito"
+        ],
+        [
+          "Nagisa Saito"
+        ],
+        [
+          "Maika Sasaki"
+        ],
+        [
+          "Shoko Takiwaki"
+        ],
+        [
+          "Iori Noguchi",
+          "Iori Noguchi (=LOVE)"
+        ],
+        [
+          "Sana Morohashi"
+        ],
+        [
+          "Nonno Satake"
+        ]
+      ],
+      "songs": [
+        "Aikatsu Happy End"
+      ]
+    }
+  ],
+  "The Brow Beat": [
+    {
+      "members": [
+        [
+          "Ryuji Sato"
+        ]
+      ],
+      "songs": [
+        "Wakaranai Ai"
+      ]
+    }
+  ],
+  "Megami-ryousei": [
+    {
+      "members": [
+        [
+          "Yuki Yomichi"
+        ],
+        [
+          "Fleia"
+        ],
+        [
+          "Kururu Kurasaka"
+        ],
+        [
+          "Nairu"
+        ],
+        [
+          "Ashu Nekota"
+        ]
+      ],
+      "songs": [
+        "Naughty Love"
+      ]
+    }
+  ],
+  "Pajama Parties": [
+    {
+      "members": [
+        [
+          "Sumire Morohoshi"
+        ],
+        [
+          "Ari Ozawa"
+        ],
+        [
+          "Maria Naganawa"
+        ],
+        [
+          "Yu Sasahara"
+        ],
+        [
+          "Makoto Tanaka"
+        ],
+        [
+          "Mari Uchiyama"
+        ],
+        [
+          "Haruka Aoki"
+        ]
+      ],
+      "songs": [
+        "Pajama Parties no Uta ~All Star Ver.~"
+      ]
+    }
+  ],
+  "PICG": [
+    {
+      "members": [
+        [
+          "Kouki Uchiyama"
+        ],
+        [
+          "Yuuichirou Umehara"
+        ],
+        [
+          "Shouya Chiba"
+        ],
+        [
+          "Chiaki Kobayashi"
+        ]
+      ],
+      "songs": [
+        "Flash!"
+      ]
+    }
+  ],
+  "TEMPEST": [
+    {
+      "members": [
+        [
+          "Hanbin"
+        ],
+        [
+          "Hyungseop"
+        ],
+        [
+          "Hyuk"
+        ],
+        [
+          "Eunchan"
+        ],
+        [
+          "Lew"
+        ],
+        [
+          "Hwarang"
+        ],
+        [
+          "Taerae"
+        ]
+      ],
+      "songs": [
+        "Baddest Behavior"
+      ]
+    }
+  ],
+  "ME:I": [
+    {
+      "members": [
+        [
+          "Ran Ishii"
+        ],
+        [
+          "Tsuzumi Ebihara"
+        ],
+        [
+          "Shizuku Iida"
+        ],
+        [
+          "Momona Kasahara"
+        ],
+        [
+          "Cocoro Kato"
+        ],
+        [
+          "Rinon Murakami"
+        ],
+        [
+          "Miu Sakurai"
+        ],
+        [
+          "Kokona Sasaki"
+        ],
+        [
+          "Keiko Shimizu"
+        ],
+        [
+          "Ayane Takami"
+        ],
+        [
+          "Suzu Yamamoto"
+        ]
+      ],
+      "songs": [
+        "Ready Go"
+      ]
+    }
+  ],
+  "OCHA NORMA": [
+    {
+      "members": [
+        [
+          "Madoka Saito"
+        ],
+        [
+          "Ruli Hiromoto"
+        ],
+        [
+          "Kanami Ishiguri"
+        ],
+        [
+          "Kirara Yonemura"
+        ],
+        [
+          "Nanami Kubota"
+        ],
+        [
+          "Sumire Tashiro"
+        ],
+        [
+          "Natsume Nakayama"
+        ],
+        [
+          "Miku Nishizaki"
+        ],
+        [
+          "Momo Kitahara"
+        ],
+        [
+          "Roko Tsutsui"
+        ]
+      ],
+      "songs": [
+        "Shekenale"
+      ]
+    }
+  ],
+  "765 MILLION ALLSTARS": [
+    {
+      "members": [
+        [
+          "Rie Kugimiya"
+        ],
+        [
+          "Azumi Asakura",
+          "Azumi Yamamoto"
+        ],
+        [
+          "Akiko Hasegawa"
+        ],
+        [
+          "Asami Imai"
+        ],
+        [
+          "Eriko Nakamura"
+        ],
+        [
+          "Hiromi Hirata"
+        ],
+        [
+          "Haruka Yamazaki"
+        ],
+        [
+          "Azusa Tadokoro",
+          "Karen from BEST FRIENDS!"
+        ],
+        [
+          "Machico"
+        ],
+        [
+          "Saki Minami"
+        ],
+        [
+          "Arisa Kori"
+        ]
+      ],
+      "songs": [
+        "READY!!"
+      ]
+    }
+  ],
+  "SEAGULLS": [
+    {
+      "members": [
+        [
+          "Yuri Shimazaki"
+        ],
+        [
+          "Ryuuichi Yokoyama"
+        ],
+        [
+          "Motoi Yamauchi"
+        ]
+      ],
+      "songs": [
+        "Soratobu Kikansha"
+      ]
+    }
+  ],
+  "Kikai♡Shoujo-tai": [
+    {
+      "members": [
+        [
+          "Mariko Honda"
+        ],
+        [
+          "Inori Minase"
+        ],
+        [
+          "Kazusa Aranami"
+        ]
+      ],
+      "songs": [
+        "Robot Girls Z"
+      ]
+    }
+  ],
+  "CiRCLE THANKS PARTY! Special Band": [
+    {
+      "members": [
+        [
+          "Poppin'Party"
+        ],
+        [
+          "Roselia"
+        ],
+        [
+          "RAISE A SUILEN"
+        ],
+        [
+          "Pastel*Palettes"
+        ],
+        [
+          "Afterglow"
+        ],
+        [
+          "Hello, Happy World!"
+        ],
+        [
+          "Morfonica"
+        ]
+      ],
+      "songs": [
+        "CiRCLE THANKS MUSIC♪"
       ]
     }
   ]
