@@ -2,6 +2,7 @@
 // @name         AMQ Chat Translator
 // @namespace    amq-chat-translator
 // @version      1.5
+// @author       O lendário Cláudio
 // @description  Toque numa mensagem do chat do AMQ para traduzir; /en texto envia traduzido
 // @match        https://*.animemusicquiz.com/*
 // @grant        GM_xmlhttpRequest
