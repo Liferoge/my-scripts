@@ -793,6 +793,24 @@ function validCharName(guess, names) {
 const CHAT_BURST = 13;
 const CHAT_MAX_LEN = 140;
 
+/* Remove kanji/kana/hangul/cirílico etc. dos apelidos:
+   "Levi Ackerman (リヴァイ・アッカーマン)" -> "Levi Ackerman".
+   Retorna "" quando não sobra nada em alfabeto latino. */
+const NON_LATIN = /(?![\u02B0-\u02FF])(?!\p{Script=Latin})\p{L}/u;
+function latinName(name) {
+    let s = String(name ?? '').trim();
+    if (!NON_LATIN.test(s)) return s;
+    // tira os parênteses/colchetes que contêm outra escrita
+    s = s.replace(/[(（\[【][^()（）\[\]【】]*[)）\]】]/g, m => NON_LATIN.test(m) ? ' ' : m);
+    // e o que sobrar fora deles
+    s = s.replace(new RegExp(NON_LATIN.source, 'gu'), ' ')
+        .replace(/[\u3000-\u303F\u30A0\u30FB\uFF65]/g, ' ')
+        .replace(/[(（\[【]\s*[)）\]】]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[\s\/,;:・\-]+|[\s\/,;:・\-]+$/g, '');
+    return /[\p{Script=Latin}\d]/u.test(s) ? s : '';
+}
+
 function charMessageLines(found, names) {
     const marker = found ? '✅ ' : '❌ ';
     const cont = '↳ ';                              // continuation prefix for overflow lines
@@ -1180,7 +1198,7 @@ function charMessageLines(found, names) {
             void loadDdCatalog("artist", "artist_autocomplete", songs.map(x => x[2]), artists);
             setDdCatalog("character", Object.values(this.#charactersDb)
                 .flatMap(e => e?.characters ?? [])
-                .flatMap(c => [c.name?.full, ...(c.name?.alternative ?? [])]));
+                .flatMap(c => [c.name?.full, ...(c.name?.alternative ?? [])].map(latinName)));
         }
 
         // =========================
@@ -2152,7 +2170,7 @@ function charMessageLines(found, names) {
             if (!entry?.ok || !Array.isArray(entry.characters)) return [];
             return entry.characters
                 .map(c => ({
-                    names: [...new Set([c.name?.full, ...(c.name?.alternative ?? [])].filter(Boolean))],
+                    names: [...new Set([c.name?.full, ...(c.name?.alternative ?? [])].map(latinName).filter(Boolean))],
                     main: c.role === "MAIN",
                     foundBy: new Set() // time (modo times) ou jogador (solo)
                 }))
@@ -2685,6 +2703,10 @@ function charMessageLines(found, names) {
                 box.style.cssText = "padding:4px 6px;border-top:1px solid rgba(255,255,255,.25);font-size:11px;line-height:1.4;flex-shrink:0;text-align:left";
                 shell.appendChild(box);
             }
+            // Mesmo tamanho de letra dos nomes do S/A Standings
+            const nameRef = shell.querySelector(`#${SA_SCOREBOARD_ENTRIES_ID} .qpsPlayerName`);
+            if (nameRef) box.style.fontSize = getComputedStyle(nameRef).fontSize;
+
             const me = unsafeWindow.selfName;
             const owner = teamMode ? this.#getPlayerTeamNumber(me) : me;
             const units = this.#charUnits
@@ -2699,7 +2721,7 @@ function charMessageLines(found, names) {
             const title = document.createElement("div");
             const hits = units.filter(u => u.found).length;
             title.textContent = `${minimized ? "▸" : "▾"} Characters${units.length ? ` (${hits}/${units.length})` : ""}`;
-            title.style.cssText = "cursor:pointer;font-weight:bold;font-size:12px;text-align:center;user-select:none";
+            title.style.cssText = "cursor:pointer;font-weight:bold;text-align:center;user-select:none";
             title.onclick = () => {
                 GM_setValue("sam_ch_list_min", !minimized);
                 this.#updateScoreboard();
@@ -2727,6 +2749,10 @@ function charMessageLines(found, names) {
                 box.style.cssText = "margin-top:6px;padding:4px 6px;border-top:2px solid rgba(255,255,255,.25);font-size:11px;line-height:1.35;flex-shrink:0";
                 shell.appendChild(box);
             }
+            // Mesmo tamanho de letra dos nomes do S/A Standings
+            const nameRef = shell.querySelector(`#${SA_SCOREBOARD_ENTRIES_ID} .qpsPlayerName`);
+            if (nameRef) box.style.fontSize = getComputedStyle(nameRef).fontSize;
+
             const sorted = [...items].sort((a, b) =>
                 b.character - a.character || (a.team ?? 0) - (b.team ?? 0) || a.name.localeCompare(b.name));
             const key = JSON.stringify(sorted.map(i => [i.name, i.team, i.character]));
@@ -2735,7 +2761,7 @@ function charMessageLines(found, names) {
 
             const title = document.createElement("div");
             title.textContent = "CH Standings";
-            title.style.cssText = "text-align:center;font-weight:bold;font-size:13px";
+            title.style.cssText = "text-align:center;font-weight:bold";
             const list = document.createElement("div");
             list.style.cssText = "max-height:90px;overflow-y:auto";
 
@@ -2753,7 +2779,7 @@ function charMessageLines(found, names) {
                     span.style.cssText = css;
                     row.appendChild(span);
                 };
-                cell(String(rank), "width:16px;text-align:right");
+                cell(String(rank), "min-width:1.5em;text-align:right");
                 cell(teamMode ? `[T${item.team}] ${item.name}` : item.name,
                     "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left");
                 cell(String(item.character), "font-weight:bold");
@@ -3506,7 +3532,8 @@ function charMessageLines(found, names) {
                 parentEntityKey: primaryEntityKey,
                 clusterKey,
                 signature: memberSignature,
-                satisfiesMemberSignatures: nestedMemberSignatures,
+                // o nome/apelido do próprio grupo não conta como citar todos os membros
+                satisfiesMemberSignatures: isGroupAlias ? new Set() : nestedMemberSignatures,
                 group: entryAliases[0],
                 display: memberAliases[0],
                 aliases: memberAliases,
