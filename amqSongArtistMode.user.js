@@ -3332,13 +3332,32 @@ function charMessageLines(found, names) {
             this.#markGrid(shell); // depois do ajuste de altura
         }
 
+        // Só o necessário para passar na frente do botão "!", sem cobrir as janelas do AMQ
+        #zAboveAlert(shell) {
+            const panel = shell.getBoundingClientRect();
+            let z = 0;
+            for (const el of document.querySelectorAll("button, a, div, span, i")) {
+                const isAlert = /exclamation/.test(el.getAttribute("class") ?? "")
+                    || (!el.childElementCount && el.textContent.trim() === "!");
+                if (!isAlert || shell.contains(el)) continue;
+                const r = el.getBoundingClientRect();
+                if (!r.width || r.right < panel.left || r.left > panel.right || r.bottom < panel.top || r.top > panel.bottom) continue;
+                let own = 0; // vale o z-index do ancestral mais externo
+                for (let node = el; node && node !== document.body; node = node.parentElement) {
+                    const value = parseInt(getComputedStyle(node).zIndex, 10);
+                    if (!Number.isNaN(value)) own = value;
+                }
+                if (own < 1000) z = Math.max(z, own);
+            }
+            return z + 1;
+        }
+
         // O painel copia a altura fixa do placar do AMQ: libera para crescer sem sobrepor
         #fitPanel(shell, entriesEl) {
             const set = (element, styles) => {
                 for (const [name, value] of Object.entries(styles)) element.style.setProperty(name, value, "important");
             };
-            // z-index: fica acima de elementos invisíveis do AMQ, mas abaixo das janelas (1050)
-            set(shell, { height: "auto", "max-height": "none", "flex-direction": "column", overflow: "visible", "z-index": "1000" });
+            set(shell, { height: "auto", "max-height": "none", "flex-direction": "column", overflow: "visible", "z-index": String(this.#zAboveAlert(shell)) });
             set(entriesEl, { height: "auto", "min-height": "0", "max-height": "30vh", "overflow-y": "auto", flex: "0 0 auto" });
             // O fundo escuro também cobre as tabelas de personagens
             const background = getComputedStyle(entriesEl.parentElement).backgroundColor;
