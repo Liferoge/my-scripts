@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name               AMQ Song Artist Mode
 // @namespace          http://tampermonkey.net/
-// @version            2.8
+// @version            2.9
 // @description        Makes you able to play song/artist with other people who have this script installed
 // @author             Liferoge
 // @match              https://animemusicquiz.com/*
