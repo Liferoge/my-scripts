@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name               AMQ Song Artist Mode
 // @namespace          http://tampermonkey.net/
-// @version            2.6
+// @version            2.8
 // @description        Makes you able to play song/artist with other people who have this script installed
 // @author             Liferoge
 // @match              https://animemusicquiz.com/*
@@ -9,6 +9,7 @@
 // @resource           artistBaseDb https://github.com/Liferoge/my-scripts/raw/refs/heads/main/databases/groupversion.json
 // @resource           charactersDb https://raw.githubusercontent.com/Liferoge/my-scripts/refs/heads/main/databases/characters_novo.json
 // @resource           groupDb https://github.com/Liferoge/my-scripts/raw/refs/heads/main/databases/groups.json
+// @resource           seiyuusDb https://raw.githubusercontent.com/Liferoge/my-scripts/refs/heads/main/databases/seiyuus.json
 // @grant              GM_getResourceText
 // @grant              GM_getValue
 // @grant              GM_setValue
@@ -842,6 +843,10 @@ function charMessageLines(found, names) {
     // AUTOCOMPLETE (/sam dd)
     // =========================
     const DD_KEY = "sam_dropdowns";
+    // /sam autotitle: envia o anime quando música e artista estiverem completos
+    const AUTOTITLE_KEY = "sam_autotitle";
+    const ANIME_NAMES_KEY = "sa_anime_names"; // grafia atual revelada pelo AMQ
+    let autoTitle = GM_getValue(AUTOTITLE_KEY, false);
     const ddCatalogs = { song: [], artist: [], character: [] };
     let ddEnabled = GM_getValue(DD_KEY, true);
     const ddFold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -1033,6 +1038,122 @@ function charMessageLines(found, names) {
         });
     }
 
+    // =========================
+    // 🎤 quem canta: cruza os artistas da música com o seiyuus.json
+    // =========================
+    function voiceKey(name) {
+        return normalizeWords(String(name ?? "").replace(/oh(?![aeiou])/gi, "o"))
+            .split(" ").filter(Boolean).sort().join(" ");
+    }
+
+    // id do personagem -> nomes (normalizados) de todas as vozes dele
+    function loadCharacterVoices() {
+        const voices = new Map();
+        try {
+            const data = JSON.parse(GM_getResourceText("seiyuusDb") || "{}");
+            const staffKeys = new Map();
+            for (const [id, names] of Object.entries(data.staff ?? {})) {
+                // apelidos de uma palavra só ficam de fora, para não confundir pessoas
+                staffKeys.set(id, names.filter((n, i) => i === 0 || /\s/.test(n)).map(voiceKey).filter(Boolean));
+            }
+            for (const [animeId, anime] of Object.entries(data.animes ?? {})) {
+                for (const [character, value] of Object.entries(anime)) {
+                    const ids = typeof value === "object" ? value.vozes.map(v => v.id) : [value];
+                    const keys = voices.get(character) ?? new Set();
+                    const own = new Set(ids.flatMap(id => staffKeys.get(String(id)) ?? []));
+                    own.forEach(key => keys.add(key));
+                    voices.set(`${animeId}/${character}`, own); // vozes só deste anime
+                    voices.set(character, keys);
+                }
+            }
+        } catch (e) {
+            console.warn("S/A: seiyuus.json não carregado", e);
+        }
+        return voices;
+    }
+
+    // =========================
+    // 🖼️ foto do personagem ao passar o mouse (busca no AniList)
+    // =========================
+    const IMAGES_KEY = "sa_char_images";
+    const characterImages = new Map(Object.entries(GM_getValue(IMAGES_KEY, {}))); // id -> url
+    let imageRequest = null; // um pedido por vez
+    let imageTip = null;
+    let imageTimer = null;
+
+    function hideCharacterImage() {
+        clearInterval(imageTimer);
+        imageTip?.remove();
+        imageTip = null;
+    }
+
+    // Busca de uma vez a foto do personagem e as dos outros da lista (até 50 por pedido)
+    async function loadCharacterImage(id, listIds) {
+        while (imageRequest) await imageRequest.catch(() => {});
+        if (characterImages.has(id)) return characterImages.get(id);
+
+        const ids = [...new Set([id, ...listIds])].filter(x => !characterImages.has(x)).slice(0, 50);
+        imageRequest = (async () => {
+            const res = await fetch("https://graphql.anilist.co", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    query: "query($ids:[Int]){Page(perPage:50){characters(id_in:$ids){id image{large}}}}",
+                    variables: { ids: ids.map(Number) }
+                })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            for (const c of (await res.json()).data?.Page?.characters ?? []) {
+                if (c.image?.large) characterImages.set(String(c.id), c.image.large);
+            }
+            // guarda os 3000 links mais recentes
+            GM_setValue(IMAGES_KEY, Object.fromEntries([...characterImages].slice(-3000)));
+        })();
+        try {
+            await imageRequest;
+        } finally {
+            imageRequest = null;
+        }
+        return characterImages.get(id);
+    }
+
+    async function showCharacterImage(id, row, listIds) {
+        hideCharacterImage();
+        const tip = imageTip = document.createElement("div");
+        tip.style.cssText = "position:fixed;z-index:100000;pointer-events:none;background:#222;border:1px solid #6f6f6f;border-radius:4px;padding:4px;color:#fff;font-size:13px;width:150px;text-align:center";
+        tip.textContent = "Carregando…";
+        const rect = row.getBoundingClientRect();
+        tip.style.left = `${rect.left >= 170 ? rect.left - 165 : rect.right + 8}px`;
+        tip.style.top = `${Math.max(8, Math.min(rect.top, window.innerHeight - 250))}px`;
+        document.body.appendChild(tip);
+        imageTimer = setInterval(() => {
+            if (!row.isConnected || !row.matches(":hover")) hideCharacterImage();
+        }, 300);
+
+        try {
+            let url = characterImages.get(id);
+            if (!url) {
+                // espera um instante, para não pedir só porque o mouse passou por cima
+                await new Promise(resolve => setTimeout(resolve, 250));
+                if (imageTip !== tip) return;
+                url = await loadCharacterImage(id, listIds);
+                if (!url) throw new Error("sem imagem");
+            }
+            if (imageTip !== tip) return; // o mouse já saiu
+            const img = document.createElement("img");
+            img.style.cssText = "display:block;width:100%";
+            img.onerror = () => { tip.textContent = "Imagem bloqueada"; };
+            img.src = url;
+            tip.replaceChildren(img);
+        } catch (e) {
+            console.warn("S/A: foto do personagem", e);
+            if (imageTip !== tip) return;
+            tip.textContent = e instanceof TypeError
+                ? "AniList não respondeu. Tente de novo em 1 minuto."
+                : `Erro: ${e.message}`;
+        }
+    }
+
     class SongArtistMode {
         // =========================
         // CONSTANTS
@@ -1067,10 +1188,10 @@ function charMessageLines(found, names) {
         #charactersByMal = new Map();
         #charUnits = [];      // personagens da música revelada
         #pointParts = new Map();
-        #snapshots = new Map();
-        #snapshotModes = new Map();
-        #lastSnapshotSender = "";
+        #syncReplyTimer = null;
+        #lastVersionAsk = new Map();
         #creditBlocks = new Map(); // crédito -> artistas separados
+        #characterVoices = new Map();
         #charLastCmd = "";
         #charLastCmdAt = 0;
         #charPending = null;  // { lines, idx }
@@ -1093,6 +1214,7 @@ function charMessageLines(found, names) {
         #currentArtist = "";
         #receivedFromOthers = 0;
         #officialInfo = null; // nome/artista enviados pelo AMQ no resultado
+        #titleSent = false;
 
         // Unified containers: song/artist
         #playerContainers = new Map();
@@ -1182,6 +1304,7 @@ function charMessageLines(found, names) {
                 console.error("S/A: falha ao carregar characters.json", err);
             }
             const songs = Object.values(this.#songDb).filter(Array.isArray);
+            this.#characterVoices = loadCharacterVoices();
             // O songDb já traz cada artista separado: [anime, música, crédito, [[artista], ...]]
             for (const x of songs) {
                 this.#creditBlocks.set(String(x[2]).toLowerCase(), x[3] ?? []);
@@ -1467,6 +1590,7 @@ function charMessageLines(found, names) {
             this.#currentArtist = "";
             this.#currentCharacter = "";
             this.#officialInfo = null;
+            this.#titleSent = false;
             this.#processedRound.clear();
             this.#scored.song.clear();
             this.#scored.artist.clear();
@@ -1602,6 +1726,7 @@ function charMessageLines(found, names) {
                         }
 
                         this.#queueDraftSend(kind, text);
+                        this.#tryAutoTitle();
                     });
 
                     field.disabled = false;
@@ -1673,7 +1798,7 @@ function charMessageLines(found, names) {
     this.#updateScoreboard();
 
     await new Promise((resolve) => setTimeout(resolve, 50));
-    unsafeWindow.gameChat.systemMessage(`S/A: ${this.#enabled ? "✅" : "❌"} (modo ${samMode})`);
+    unsafeWindow.gameChat.systemMessage(`S/A: ${this.#enabled ? "✅" : "❌"} (mode ${samMode})`);
 
 };
 
@@ -1743,9 +1868,17 @@ function charMessageLines(found, names) {
                 }
                 if (sender === unsafeWindow.selfName && text.trim().toLowerCase() === "/samdebug") {
                     unsafeWindow.gameChat?.systemMessage?.(
-                        `S/A debug: recebidas=${this.#receivedFromOthers} ` +
-                        `times=${Boolean(unsafeWindow.quiz?.teamMode)} avatares=${this.#playerContainers.size}`
+                        `S/A debug: received=${this.#receivedFromOthers} ` +
+                        `teams=${Boolean(unsafeWindow.quiz?.teamMode)} avatars=${this.#playerContainers.size}`
                     );
+                    continue;
+                }
+                if (text.trim().toLowerCase() === "/sam ver") {
+                    // qualquer pessoa pode pedir; ignora a mesma mensagem entregue duas vezes
+                    if (Date.now() - (this.#lastVersionAsk.get(sender) ?? 0) > 500) {
+                        this.#lastVersionAsk.set(sender, Date.now());
+                        this.#chatSend(`S/A version: ${SCRIPT_VERSION}`, false);
+                    }
                     continue;
                 }
                 const mode = /^\/sam mode ([12])$/i.exec(text.trim());
@@ -1822,6 +1955,7 @@ function charMessageLines(found, names) {
 
             if (this.#isInMyTeam(sender)) {
                 this.#showPlayerAnswer(sender, content, kind, "typing");
+                this.#tryAutoTitle();
             }
 
             if (unsafeWindow.quiz?.teamMode && kind === "artist" && this.#isInMyTeam(sender)) {
@@ -1833,6 +1967,61 @@ function charMessageLines(found, names) {
             const pending = this.#pendingReveals[kind];
             pending.forEach((value, player) => this.#showPlayerAnswer(player, value, kind));
             pending.clear();
+        }
+
+        // =========================
+        // AUTO TITLE
+        // =========================
+        // Cada artista ou grupo precisa do próprio nome ou de todos os membros
+        #isArtistComplete(answer) {
+            const { matchedKeys, satisfiedKeys, clusters } = this.#buildArtistAnswerClusters(answer);
+            return clusters.size > 0 && [...clusters.values()].every(cluster =>
+                this.#evaluateArtistCluster(cluster, matchedKeys, satisfiedKeys).satisfied);
+        }
+
+        #tryAutoTitle() {
+            const quiz = unsafeWindow.quiz;
+            if (!autoTitle || this.#titleSent || this.#officialInfo) return;
+            if (!quiz?.inQuiz || quiz.isSpectator) return;
+
+            // só com a música atual no banco, para nunca enviar o anime errado
+            const vid = this.#getVideoList().find(id => this.#songDb[id] || this.#localDb[id]);
+            if (!vid) return;
+            const song = this.#getSongData();
+            if (!song?.[0] || !song[1]) return;
+
+            const me = unsafeWindow.selfName;
+            const songAnswers = [this.#songField?.value];
+            if (quiz.teamMode) {
+                songAnswers.push(...this.#getTeamMembers(me).map(p => this.#playerAnswers.song.get(p)));
+            }
+            if (!songAnswers.some(a => a && this.#validateSongAnswer(a))) return;
+
+            const artist = quiz.teamMode
+                ? this.#getTeamMergedArtistAnswer(me)
+                : String(this.#artistField?.value ?? "");
+            if (!artist.trim() || !this.#isArtistComplete(artist)) return;
+
+            const names = GM_getValue(ANIME_NAMES_KEY, {});
+            const name = names[vid] ?? names[`al:${song[4]?.anilist}`] ?? song[0];
+            try {
+                quiz.answerInput.setNewAnswer(name);
+                this.#titleSent = true;
+            } catch (e) {
+                console.warn("S/A: autotitle falhou", e);
+            }
+        }
+
+        // Guarda a grafia que o AMQ mostrou (ex.: "Lucky☆Star")
+        #learnAnimeName(songInfo) {
+            const romaji = songInfo?.animeNames?.romaji;
+            const vid = this.#getVideoList()[0];
+            if (!romaji || !vid) return;
+            const names = GM_getValue(ANIME_NAMES_KEY, {});
+            names[vid] = romaji;
+            const anilist = songInfo.siteIds?.aniListId;
+            if (anilist) names[`al:${anilist}`] = romaji;
+            GM_setValue(ANIME_NAMES_KEY, names);
         }
 
         // =========================
@@ -2032,10 +2221,12 @@ function charMessageLines(found, names) {
         // ANSWER RESULTS & SCORING
         // =========================
         #answerResults(songInfo = {}) {
+            this.#learnAnimeName(songInfo);
             const { artist, songName } = songInfo;
             this.#charUnits = this.#getCharacters(songInfo);
             this.#charPending = null;
             this.#officialInfo = { artist: String(artist ?? ""), songName: String(songName ?? "") };
+            this.#markSingers();
             this.#evaluateAndScore("artist", artist);
             this.#evaluateAndScore("character", null);
             this.#evaluateAndScore("song", songName);
@@ -2082,12 +2273,12 @@ function charMessageLines(found, names) {
             if (mode === samMode) return;
             samMode = mode;
             GM_setValue(MODE_KEY, mode);
-            unsafeWindow.gameChat?.systemMessage?.(`S/A: modo ${mode} ativado por ${sender}.`);
+            unsafeWindow.gameChat?.systemMessage?.(`S/A: mode ${mode} enabled by ${sender}.`);
         }
 
         #handleExtraCommand(text) {
-            const [prefix, command, ...rest] = text.trim().split(/\s+/);
-            if (!["/sam", "/sa"].includes(prefix?.toLowerCase())) return false;
+            const [prefix, command] = text.trim().split(/\s+/);
+            if (prefix?.toLowerCase() !== "/sam") return false;
             const say = msg => unsafeWindow.gameChat?.systemMessage?.(msg);
             switch (command?.toLowerCase()) {
                 case "dd":
@@ -2095,11 +2286,16 @@ function charMessageLines(found, names) {
                     GM_setValue(DD_KEY, ddEnabled);
                     say(`S/A dropdown: ${ddEnabled ? "✅" : "❌"}`);
                     return true;
-                case "points":
-                    this.#sendPoints();
+                case "autotitle":
+                case "at":
+                    autoTitle = !autoTitle;
+                    GM_setValue(AUTOTITLE_KEY, autoTitle);
+                    say(`S/A autotitle: ${autoTitle ? "✅" : "❌"}`);
+                    this.#tryAutoTitle();
                     return true;
                 case "sync":
-                    this.#syncPoints(rest.join(" ").toLowerCase(), say);
+                    this.#sendPoints();
+                    say("S/A: scoreboard sent to the room.");
                     return true;
                 default:
                     return false;
@@ -2121,6 +2317,7 @@ function charMessageLines(found, names) {
                 current += (current ? "," : "") + item;
             }
             if (current) chunks.push(current);
+            if (!chunks.length) chunks.push(""); // placar vazio também pede sincronização
             chunks.forEach((chunk, i) => setTimeout(() =>
                 this.#chatSend(`${this.#SIGNATURE}x|${i + 1}|${chunks.length}|${chunk}|${samMode}`, false), i * 400));
         }
@@ -2128,7 +2325,6 @@ function charMessageLines(found, names) {
         #receivePoints(sender, text) {
             if (sender === unsafeWindow.selfName) return;
             const [, part, total, data = "", mode] = text.split("|");
-            if (mode === "1" || mode === "2") this.#snapshotModes.set(sender, Number(mode));
             let pending = this.#pointParts.get(sender);
             if (!pending || part === "1") {
                 pending = [];
@@ -2137,29 +2333,34 @@ function charMessageLines(found, names) {
             pending[Number(part) - 1] = data;
             if (pending.filter(x => x !== undefined).length !== Number(total)) return;
             this.#pointParts.delete(sender);
-            this.#lastSnapshotSender = sender;
-            this.#snapshots.set(sender, pending.join(",").split(",").map(item => item.split(":")));
-            unsafeWindow.gameChat?.systemMessage?.(`S/A: pontos recebidos de ${sender}. Use /sa sync para aplicar.`);
+            const snapshot = pending.join(",").split(",").map(item => item.split(":")).filter(item => item[0]);
+            this.#applyPoints(sender, snapshot, Number(mode));
         }
 
-        #syncPoints(target, say) {
-            const sender = target
-                ? [...this.#snapshots.keys()].find(n => n.toLowerCase() === target)
-                : this.#lastSnapshotSender;
-            const snapshot = this.#snapshots.get(sender);
-            if (!snapshot) {
-                say('S/A: nenhum placar recebido. Peça para alguém digitar "/sa points".');
+        // O maior placar vale: sincronizo se o recebido não for menor; se o meu for maior, respondo com ele
+        #applyPoints(sender, snapshot, mode) {
+            const say = msg => unsafeWindow.gameChat?.systemMessage?.(msg);
+            const maps = [this.#playerScores.song, this.#playerScores.artist, this.#playerScores.character];
+            const sum = values => values.reduce((acc, v) => acc + (Number(v) || 0), 0);
+            const mine = sum(maps.flatMap(map => [...map.values()]));
+            const theirs = sum(snapshot.flatMap(([, ...values]) => values));
+            clearTimeout(this.#syncReplyTimer);
+            if (theirs < mine) {
+                // espera aleatória: se outro com placar igual ou maior responder antes, não envio
+                this.#syncReplyTimer = setTimeout(() => {
+                    say(`S/A: ${sender}'s scoreboard has fewer points, sending mine.`);
+                    this.#sendPoints();
+                }, 500 + Math.random() * 2500);
                 return;
             }
-            const maps = [this.#playerScores.song, this.#playerScores.artist, this.#playerScores.character];
             maps.forEach(map => map.clear());
             for (const [name, ...values] of snapshot) {
                 maps.forEach((map, i) => map.set(decodeURIComponent(name), Number(values[i]) || 0));
             }
-            if (this.#snapshotModes.has(sender)) this.#setMode(this.#snapshotModes.get(sender), sender);
+            if (mode === 1 || mode === 2) this.#setMode(mode, sender);
             this.#saveScoreboard();
             this.#updateScoreboard();
-            say(`S/A: placar sincronizado com ${sender}.`);
+            say(`S/A: scoreboard synced with ${sender}.`);
         }
 
         #getCharacters(songInfo) {
@@ -2168,13 +2369,43 @@ function charMessageLines(found, names) {
             let entry = anilist != null ? this.#charactersDb[String(anilist)] : null;
             if (!entry?.ok) entry = this.#charactersByMal.get(Number(ids.malId));
             if (!entry?.ok || !Array.isArray(entry.characters)) return [];
+            const animeKey = Object.keys(this.#charactersDb).find(k => this.#charactersDb[k] === entry);
             return entry.characters
                 .map(c => ({
+                    anime: animeKey,
+                    id: String(c.id),
+                    sings: false,
                     names: [...new Set([c.name?.full, ...(c.name?.alternative ?? [])].map(latinName).filter(Boolean))],
                     main: c.role === "MAIN",
                     foundBy: new Set() // time (modo times) ou jogador (solo)
                 }))
                 .filter(c => c.names.length);
+        }
+
+        // Marca os personagens cuja voz está entre os artistas (ou membros dos grupos)
+        #markSingers() {
+            const song = this.#getSongData();
+            if (!song) return;
+            const blocks = song[3]?.length ? song[3] : [[song[2]]];
+            const names = [song[2], this.#officialInfo?.artist];
+            for (const block of blocks) {
+                names.push(...[block].flat(), ...this.#expandAliasTree(block, String(song[1] ?? "")).flat());
+            }
+            const keys = new Set();
+            for (const name of names) {
+                const text = String(name ?? "");
+                // "Personagem (CV: Fulano)" e "Elza starring ReoNa"
+                const voices = [...text.matchAll(/(?:CV|Vo)\s*[.:：]\s*([^()]+)/gi)].map(m => m[1]);
+                [text, ...voices, ...text.split(/\s+(?:starring|feat\.?|ft\.)\s+/i)]
+                    .forEach(part => keys.add(voiceKey(part)));
+            }
+            keys.delete("");
+            for (const unit of this.#charUnits) {
+                // "Narrator" é o mesmo id em centenas de animes: nunca usa as vozes dos outros
+                const voices = this.#characterVoices.get(`${unit.anime}/${unit.id}`)
+                    ?? (unit.names[0] === "Narrator" ? null : this.#characterVoices.get(unit.id));
+                unit.sings = [...(voices ?? [])].some(key => keys.has(key));
+            }
         }
 
         // 1 ponto por personagem; em times, cada personagem conta uma vez por time
@@ -2229,7 +2460,7 @@ function charMessageLines(found, names) {
                 .map(u => ({ names: u.names, found: u.foundBy.has(owner) }))
                 .filter(u => cmd === "/ach" || (cmd === "/cch") === u.found)
                 .flatMap(u => charMessageLines(u.found, u.names));
-            if (!lines.length) lines.push(this.#charUnits.length ? "❌ Nenhum personagem nessa lista" : "❌ (No Data)");
+            if (!lines.length) lines.push(this.#charUnits.length ? "❌ No characters in this list" : "❌ (No Data)");
             this.#charPending = { lines, idx: 0, team: teamMode };
             this.#sendCharacterBurst();
         }
@@ -2649,7 +2880,7 @@ function charMessageLines(found, names) {
                 if (newGroup) rank = teamMode ? rank + 1 : i + 1;
                 previous = item;
 
-                const label = teamMode ? `[T${item.team}] ${item.name}` : item.name;
+                const label = item.name;
                 let cached = saRowCache.get(item.entryId);
                 if (!cached || cached.origEntryEl !== item.origEntryEl || cached.label !== label) {
                     cached = buildSaScoreboardRow(item);
@@ -2659,8 +2890,8 @@ function charMessageLines(found, names) {
                     saRowCache.set(item.entryId, cached);
                 }
                 if (cached.rankEl) cached.rankEl.textContent = String(rank);
-                if (cached.scoreEl) cached.scoreEl.textContent = String(item.total);
-                cached.rowEl.title = `Song: ${item.song} | Artist: ${item.artist}`;
+                this.#renderRowScore(cached, item);
+                cached.rowEl.title = `Song: ${item.song} | Artist: ${item.artist} | Characters: ${item.character}`;
                 return cached.rowEl;
             });
 
@@ -2669,7 +2900,6 @@ function charMessageLines(found, names) {
                 entriesEl.replaceChildren(...rows);
                 entriesEl.scrollTop = scroll;
             }
-            this.#renderCharacterStandings(shell, items, teamMode);
             this.#renderCharacterList(shell, teamMode);
             positionSaScoreboard();
             this.#fitPanel(shell, entriesEl);
@@ -2680,7 +2910,8 @@ function charMessageLines(found, names) {
             const set = (element, styles) => {
                 for (const [name, value] of Object.entries(styles)) element.style.setProperty(name, value, "important");
             };
-            set(shell, { height: "auto", "max-height": "none", "flex-direction": "column", overflow: "visible" });
+            // z-index: fica acima de elementos invisíveis do AMQ, mas abaixo das janelas (1050)
+            set(shell, { height: "auto", "max-height": "none", "flex-direction": "column", overflow: "visible", "z-index": "1000" });
             set(entriesEl, { height: "auto", "min-height": "0", "max-height": "30vh", "overflow-y": "auto", flex: "0 0 auto" });
             // O fundo escuro também cobre as tabelas de personagens
             const background = getComputedStyle(entriesEl.parentElement).backgroundColor;
@@ -2689,8 +2920,24 @@ function charMessageLines(found, names) {
             // A lista ocupa só o espaço que sobra na tela; o resto fica na rolagem
             const list = shell.querySelector("#sam-ch-list")?.lastElementChild;
             if (list && list.style.display !== "none") {
-                const space = window.innerHeight - list.getBoundingClientRect().top - 12;
-                list.style.maxHeight = `${Math.round(Math.max(70, Math.min(260, space)))}px`;
+                const rect = list.getBoundingClientRect();
+                let bottom = window.innerHeight;
+                // barra do AMQ presa no rodapé cobre as últimas linhas: termina acima dela
+                for (const hit of document.elementsFromPoint(rect.left + rect.width / 2, window.innerHeight - 2)) {
+                    if (shell.contains(hit)) continue;
+                    for (let el = hit; el && el !== document.body; el = el.parentElement) {
+                        const r = el.getBoundingClientRect();
+                        if (r.height > 0 && r.height < 120 && r.bottom >= window.innerHeight - 2) bottom = Math.min(bottom, r.top);
+                    }
+                }
+                let space = bottom - rect.top - 10;
+                // pouco espaço: encolhe o S/A Standings em vez de empurrar a lista para fora
+                if (space < 100) {
+                    const height = Math.max(60, entriesEl.offsetHeight - (100 - space));
+                    space += Math.max(0, entriesEl.offsetHeight - height);
+                    set(entriesEl, { "max-height": `${Math.round(height)}px` });
+                }
+                list.style.maxHeight = `${Math.round(Math.max(40, Math.min(260, space)))}px`;
             }
         }
 
@@ -2710,8 +2957,9 @@ function charMessageLines(found, names) {
             const me = unsafeWindow.selfName;
             const owner = teamMode ? this.#getPlayerTeamNumber(me) : me;
             const units = this.#charUnits
-                .map(u => ({ name: u.names[0], main: u.main, found: u.foundBy.has(owner) }))
-                .sort((a, b) => b.main - a.main);
+                .map(u => ({ id: u.id, name: u.names[0], main: u.main, sings: u.sings, found: u.foundBy.has(owner) }))
+                // principais (ordem normal), depois os demais que cantam 🎤, depois o resto
+                .sort((a, b) => (b.main - a.main) || (a.main ? 0 : b.sings - a.sings));
             const minimized = GM_getValue("sam_ch_list_min", false);
             const key = JSON.stringify([minimized, units]);
             if (box.dataset.key === key) return;
@@ -2732,60 +2980,42 @@ function charMessageLines(found, names) {
             list.style.display = minimized ? "none" : "block";
             for (const unit of units) {
                 const row = document.createElement("div");
-                row.textContent = `${unit.found ? "✅" : "❌"} ${unit.name}${unit.main ? " (Main)" : ""}`;
+                row.textContent = `${unit.found ? "✅" : "❌"} ${unit.name}${unit.main ? " ⭐" : ""}${unit.sings ? " 🎤" : ""}`;
+                row.onmouseenter = () => showCharacterImage(unit.id, row, units.map(u => u.id));
+                row.onmouseleave = hideCharacterImage;
                 list.appendChild(row);
             }
             if (!units.length) list.textContent = "-";
+            hideCharacterImage();
             box.replaceChildren(title, list);
             list.scrollTop = scroll;
         }
 
-        // Placar próprio de personagens, menor, abaixo do S/A Standings
-        #renderCharacterStandings(shell, items, teamMode) {
-            let box = shell.querySelector("#sam-ch-standings");
-            if (!box) {
-                box = document.createElement("div");
-                box.id = "sam-ch-standings";
-                box.style.cssText = "margin-top:6px;padding:4px 6px;border-top:2px solid rgba(255,255,255,.25);font-size:11px;line-height:1.35;flex-shrink:0";
-                shell.appendChild(box);
+        // Pontos S/A e, separado (sem somar), os pontos de personagens à direita do nome
+        #renderRowScore(cached, item) {
+            if (cached.scoreEl) cached.scoreEl.textContent = String(item.total);
+
+            let ch = cached.characterEl;
+            if (!ch) {
+                ch = document.createElement("span");
+                ch.style.cssText = "flex-shrink:0;margin-left:6px;font-size:.85em;color:#73b9ff;white-space:nowrap";
+                cached.characterEl = ch;
+
+                const nameEl = cached.rowEl.querySelector(".qpsPlayerName");
+                if (nameEl) {
+                    // Nome longo é cortado com "…" sem esconder o CH
+                    const wrap = document.createElement("span");
+                    wrap.style.cssText = "display:inline-flex;max-width:100%;vertical-align:bottom";
+                    const text = document.createElement("span");
+                    text.style.cssText = "min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+                    text.textContent = item.name;
+                    wrap.append(text, ch);
+                    nameEl.replaceChildren(wrap);
+                } else {
+                    cached.rowEl.appendChild(ch);
+                }
             }
-            // Mesmo tamanho de letra dos nomes do S/A Standings
-            const nameRef = shell.querySelector(`#${SA_SCOREBOARD_ENTRIES_ID} .qpsPlayerName`);
-            if (nameRef) box.style.fontSize = getComputedStyle(nameRef).fontSize;
-
-            const sorted = [...items].sort((a, b) =>
-                b.character - a.character || (a.team ?? 0) - (b.team ?? 0) || a.name.localeCompare(b.name));
-            const key = JSON.stringify(sorted.map(i => [i.name, i.team, i.character]));
-            if (box.dataset.key === key) return;
-            box.dataset.key = key;
-
-            const title = document.createElement("div");
-            title.textContent = "CH Standings";
-            title.style.cssText = "text-align:center;font-weight:bold";
-            const list = document.createElement("div");
-            list.style.cssText = "max-height:90px;overflow-y:auto";
-
-            let rank = 0;
-            let previous = null;
-            sorted.forEach((item, i) => {
-                const newGroup = !previous || item.character !== previous.character || item.team !== previous.team;
-                if (newGroup) rank = teamMode ? rank + 1 : i + 1;
-                previous = item;
-                const row = document.createElement("div");
-                row.style.cssText = "display:flex;gap:6px";
-                const cell = (text, css) => {
-                    const span = document.createElement("span");
-                    span.textContent = text;
-                    span.style.cssText = css;
-                    row.appendChild(span);
-                };
-                cell(String(rank), "min-width:1.5em;text-align:right");
-                cell(teamMode ? `[T${item.team}] ${item.name}` : item.name,
-                    "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left");
-                cell(String(item.character), "font-weight:bold");
-                list.appendChild(row);
-            });
-            box.replaceChildren(title, list);
+            ch.textContent = `CH ${item.character}`;
         }
 
         #ensurePlayerInScoreboard(name) {
@@ -2799,6 +3029,7 @@ function charMessageLines(found, names) {
         }
 
         #rebuildScoreboard() {
+            clearTimeout(this.#syncReplyTimer);
             this.#playerScores.song.clear();
             this.#playerScores.artist.clear();
             this.#playerScores.character.clear();
@@ -3248,7 +3479,7 @@ function charMessageLines(found, names) {
     }
 
     if (!anyMatch) return { state: false, score: 0 };
-    if (hasMemberCluster && allMembersComplete)
+    if (hasMemberCluster && allMembersComplete && allSatisfied)
         return { state: "memberComplete", score: totalScore };
     if (allSatisfied) return { state: true, score: totalScore };
     return { state: "partial", score: totalScore };
