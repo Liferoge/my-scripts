@@ -847,6 +847,16 @@ function charMessageLines(found, names) {
     const AUTOTITLE_KEY = "sam_autotitle";
     const ANIME_NAMES_KEY = "sa_anime_names"; // grafia atual revelada pelo AMQ
     let autoTitle = GM_getValue(AUTOTITLE_KEY, false);
+    // /sam chimg: imagens dos personagens do anime digitado (certo ou errado)
+    const CHIMG_KEY = "sam_chimg";
+    let showCharImages = GM_getValue(CHIMG_KEY, false);
+
+    // Compara nomes de anime ignorando caixa, espaços e enfeites (pontuação conta: K-On! ≠ K-On!!)
+    function animeFold(text) {
+        return String(text ?? "").replace(/&amp;/g, "&").replace(/&#0?39;/g, "'")
+            .normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/[\s☆★♡♥♪・·]/g, "");
+    }
+    const fileName = url => String(url ?? "").split("/").pop();
     const ddCatalogs = { song: [], artist: [], character: [] };
     let ddEnabled = GM_getValue(DD_KEY, true);
     const ddFold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -1187,6 +1197,22 @@ function charMessageLines(found, names) {
         #charactersDb = {};
         #charactersByMal = new Map();
         #charUnits = [];      // personagens da música revelada
+        #roundUnits = [];     // personagens do anime da rodada
+        #unitsByOwner = new Map(); // time/jogador -> personagens do anime que digitou
+        #unitsByKey = new Map();
+        #animeList = [];      // todos os animes que têm a música atual
+        #animeSongKey = "";
+        #animeAnswers = new Map(); // jogador -> anime respondido
+        #songIndex = null;
+        #gridUnits = null;    // personagens mostrados em imagens
+        #imagesAsked = new Set();
+        #nameIndex = null;        // nome de anime -> ids do AniList (songDb)
+        #nameCache = new Map();   // nome -> animes
+        #amqNames = null;         // nomes da lista de autocomplete do AMQ
+        #unitsCache = new Map();  // nome -> personagens
+        #typed = { text: "", since: 0, stable: "" }; // meu campo de anime
+        #gridChoices = [];        // animes disponíveis na grade
+        #gridPick = null;         // escolhido no botão ⇄
         #pointParts = new Map();
         #syncReplyTimer = null;
         #lastVersionAsk = new Map();
@@ -1269,6 +1295,7 @@ function charMessageLines(found, names) {
         this.#syncHintButtonVisibility();
         this.#recoverRuntime();
     }, 500);
+    setInterval(() => this.#watchAnimeInput(), 50);
 
     this.#ensurePartialAnswerStyle();
 }
@@ -1444,7 +1471,12 @@ function charMessageLines(found, names) {
             bind("Game Chat Message", (message) => this.#handleMessages([message]));
             bind("answer results", ({ songInfo }) => this.#answerResults(songInfo));
             bind("guess phase over", () => this.#autoSubmit());
-            bind("player answers", (payload) => this.#answerReveal(payload));
+            bind("player answers", (payload) => {
+                this.#storeAnimeAnswers(payload?.answers);
+                this.#answerReveal(payload);
+            });
+            bind("team member answer", (data) => this.#storeAnimeAnswers([data]));
+            bind("get all song names", ({ names }) => { this.#amqNames = new Set((names ?? []).map(animeFold)); });
             bind("quiz ready", () => this.#reset());
             bind("Game Starting", (payload) => this.#handleGameStartOrJoin(payload));
             bind("Join Game", (payload) => this.#handleGameStartOrJoin(payload));
@@ -1530,6 +1562,7 @@ function charMessageLines(found, names) {
 
         #recoverRuntime() {
             this.#patchChatFilters();
+            this.#animeTick();
             this.#updateScoreboard();
 
             if (!this.#interfaceContainer?.isConnected ||
@@ -1591,6 +1624,12 @@ function charMessageLines(found, names) {
             this.#currentCharacter = "";
             this.#officialInfo = null;
             this.#titleSent = false;
+            this.#gridUnits = null;
+            this.#animeList = [];
+            this.#animeSongKey = "";
+            this.#animeAnswers.clear();
+            this.#typed = { text: "", since: 0, stable: "" };
+            this.#gridPick = null;
             this.#processedRound.clear();
             this.#scored.song.clear();
             this.#scored.artist.clear();
@@ -2223,10 +2262,16 @@ function charMessageLines(found, names) {
         #answerResults(songInfo = {}) {
             this.#learnAnimeName(songInfo);
             const { artist, songName } = songInfo;
-            this.#charUnits = this.#getCharacters(songInfo);
+            this.#roundUnits = this.#getCharacters(songInfo);
             this.#charPending = null;
             this.#officialInfo = { artist: String(artist ?? ""), songName: String(songName ?? "") };
-            this.#markSingers();
+            this.#markSingers(this.#roundUnits);
+            this.#gridUnits = null;
+            this.#addAnime(songInfo.siteIds?.aniListId, songInfo.siteIds?.malId,
+                [songInfo.animeNames?.romaji, songInfo.animeNames?.english, ...(songInfo.altAnimeNames ?? [])]);
+            this.#unitsByOwner.clear();
+            this.#unitsByKey.clear();
+            this.#charUnits = this.#unitsFor(this.#myOwner());
             this.#evaluateAndScore("artist", artist);
             this.#evaluateAndScore("character", null);
             this.#evaluateAndScore("song", songName);
@@ -2292,6 +2337,15 @@ function charMessageLines(found, names) {
                     GM_setValue(AUTOTITLE_KEY, autoTitle);
                     say(`S/A autotitle: ${autoTitle ? "✅" : "❌"}`);
                     this.#tryAutoTitle();
+                    return true;
+                case "chimg":
+                    showCharImages = !showCharImages;
+                    GM_setValue(CHIMG_KEY, showCharImages);
+                    say(`S/A character images: ${showCharImages ? "✅" : "❌"}` +
+                        (unsafeWindow.quiz?.gameMode === "Ranked" ? " (disabled in Ranked)" : ""));
+                    this.#gridUnits = null;
+                    this.#animeTick();
+                    this.#updateScoreboard();
                     return true;
                 case "sync":
                     this.#sendPoints();
@@ -2366,8 +2420,12 @@ function charMessageLines(found, names) {
         #getCharacters(songInfo) {
             const ids = songInfo?.siteIds ?? {};
             const anilist = ids.aniListId ?? songInfo?.anilistId ?? this.#getSongData()?.[4]?.anilist;
+            return this.#charactersFor(anilist, ids.malId);
+        }
+
+        #charactersFor(anilist, mal) {
             let entry = anilist != null ? this.#charactersDb[String(anilist)] : null;
-            if (!entry?.ok) entry = this.#charactersByMal.get(Number(ids.malId));
+            if (!entry?.ok) entry = this.#charactersByMal.get(Number(mal));
             if (!entry?.ok || !Array.isArray(entry.characters)) return [];
             const animeKey = Object.keys(this.#charactersDb).find(k => this.#charactersDb[k] === entry);
             return entry.characters
@@ -2382,8 +2440,378 @@ function charMessageLines(found, names) {
                 .filter(c => c.names.length);
         }
 
+        // =========================
+        // ANIMES DA MÚSICA ATUAL
+        // =========================
+        #addAnime(anilist, mal, names) {
+            const list = names.map(animeFold).filter(Boolean);
+            let anime = this.#animeList.find(a =>
+                (anilist && a.anilist == anilist) || (mal && a.mal == mal));
+            if (!anime) {
+                if (!anilist && !mal) {
+                    anime = this.#animeList.find(a => list.some(n => a.names.has(n)));
+                }
+                if (!anime) {
+                    anime = { anilist: null, mal: null, names: new Set() };
+                    this.#animeList.push(anime);
+                }
+            }
+            anime.anilist ||= anilist || null;
+            anime.mal ||= mal || null;
+            list.forEach(n => anime.names.add(n));
+            const learned = anilist && GM_getValue(ANIME_NAMES_KEY, {})[`al:${anilist}`];
+            if (learned) anime.names.add(animeFold(learned));
+        }
+
+        // Começa pelo songDb (mesma música e artista) e completa com o AnisongDB
+        #lookupSongAnimes() {
+            const vid = this.#getVideoList().find(id => this.#songDb[id] || this.#localDb[id]);
+            if (!vid || vid === this.#animeSongKey) return;
+            this.#animeSongKey = vid;
+            this.#animeList = [];
+            const song = this.#getSongData();
+            if (!song?.[1]) return;
+
+            const keyOf = entry => `${animeFold(entry[1])}|${animeFold(entry[2])}`;
+            if (!this.#songIndex) {
+                this.#songIndex = new Map();
+                for (const entry of [...Object.values(this.#songDb), ...Object.values(this.#localDb)]) {
+                    if (!Array.isArray(entry)) continue;
+                    const key = keyOf(entry);
+                    if (!this.#songIndex.has(key)) this.#songIndex.set(key, []);
+                    this.#songIndex.get(key).push(entry);
+                }
+            }
+            for (const entry of [song, ...(this.#songIndex.get(keyOf(song)) ?? [])]) {
+                this.#addAnime(entry[4]?.anilist, null, [entry[0]]);
+            }
+            void this.#fetchSongAnimes(vid, song);
+        }
+
+        async #fetchSongAnimes(vid, song) {
+            const files = new Set(this.#getVideoList().map(fileName));
+            try {
+                const res = await fetch("https://anisongdb.com/api/search_request", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        and_logic: false,
+                        ignore_duplicate: false,
+                        song_name_search_filter: { search: String(song[1]), partial_match: false }
+                    })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const rows = await res.json();
+                if (this.#animeSongKey !== vid) return; // a música já mudou
+
+                // acha a linha desta música (pelo arquivo, senão pelo artista) e pega o amqSongId
+                let current = rows.filter(r => [r.HQ, r.MQ, r.audio].some(u => u && files.has(fileName(u))));
+                if (!current.length) current = rows.filter(r => animeFold(r.songArtist) === animeFold(song[2]));
+                const songIds = new Set(current.map(r => r.amqSongId).filter(x => x != null));
+                for (const r of rows) {
+                    if (!current.includes(r) && !songIds.has(r.amqSongId)) continue;
+                    this.#addAnime(r.linked_ids?.anilist, r.linked_ids?.myanimelist,
+                        [r.animeJPName, r.animeENName, ...[r.animeAltName ?? []].flat()]);
+                }
+            } catch (e) {
+                console.warn("S/A: AnisongDB não respondeu, usando só o songDb", e);
+            }
+        }
+
+        #storeAnimeAnswers(answers) {
+            for (const { gamePlayerId, answer } of answers ?? []) {
+                const player = unsafeWindow.quiz?.players?.[gamePlayerId];
+                const name = player?._name ?? player?.name;
+                if (!name) continue;
+                this.#animeAnswers.delete(name); // o último envio fica no fim
+                this.#animeAnswers.set(name, String(answer ?? ""));
+            }
+        }
+
+        #myOwner() {
+            const me = unsafeWindow.selfName;
+            return unsafeWindow.quiz?.teamMode ? this.#getPlayerTeamNumber(me) : me;
+        }
+
+        #answersOf(owner, except) {
+            const names = unsafeWindow.quiz?.teamMode
+                ? [...this.#animeAnswers.keys()].filter(n => this.#getPlayerTeamNumber(n) === owner)
+                : [owner];
+            return names.filter(n => n !== except).map(n => this.#animeAnswers.get(n)).filter(Boolean);
+        }
+
+        #matchAnimes(answers) {
+            const wanted = new Set(answers.map(animeFold).filter(Boolean));
+            return this.#animeList.filter(a => [...a.names].some(n => wanted.has(n)));
+        }
+
+        #unitsForAnimes(animes) {
+            const seen = new Set();
+            return animes
+                .flatMap(a => this.#charactersFor(a.anilist, a.mal))
+                .filter(u => !seen.has(u.id) && seen.add(u.id))
+                .sort((a, b) => b.main - a.main);
+        }
+
+        // Personagens que valem ponto: os do anime que o jogador/time digitou, senão os da rodada
+        #unitsFor(owner) {
+            let units = this.#unitsByOwner.get(owner);
+            if (units) return units;
+            const animes = this.#matchAnimes(this.#answersOf(owner));
+            const key = animes.map(a => a.anilist ?? `mal${a.mal}`).sort().join(",");
+            units = key ? this.#unitsByKey.get(key) : this.#roundUnits;
+            if (!units) {
+                units = this.#unitsForAnimes(animes);
+                this.#markSingers(units);
+                if (!units.length) units = this.#roundUnits;
+                this.#unitsByKey.set(key, units);
+            }
+            this.#unitsByOwner.set(owner, units);
+            return units;
+        }
+
+        // Anime(s) com esse nome exato, esteja certo ou não
+        #findAnimes(name) {
+            const key = animeFold(name);
+            if (!key) return [];
+            if (this.#nameCache.has(key)) return this.#nameCache.get(key);
+
+            if (!this.#nameIndex) {
+                this.#nameIndex = new Map();
+                const add = (title, anilist) => {
+                    const fold = animeFold(title);
+                    if (!fold || !anilist) return;
+                    if (!this.#nameIndex.has(fold)) this.#nameIndex.set(fold, new Set());
+                    this.#nameIndex.get(fold).add(Number(anilist));
+                };
+                for (const entry of [...Object.values(this.#songDb), ...Object.values(this.#localDb)]) {
+                    if (Array.isArray(entry)) add(entry[0], entry[4]?.anilist);
+                }
+                for (const [id, title] of Object.entries(GM_getValue(ANIME_NAMES_KEY, {}))) {
+                    if (id.startsWith("al:")) add(title, id.slice(3));
+                }
+            }
+            const animes = [...(this.#nameIndex.get(key) ?? [])].map(anilist => ({ anilist }));
+            this.#nameCache.set(key, animes);
+            // nome em inglês ou alternativo: só consulta se for um anime da lista do AMQ, não um pedaço
+            const list = unsafeWindow.quiz?.answerInput?.typingInput?.autoCompleteController?.list;
+            if (!this.#amqNames && list?.length) this.#amqNames = new Set(list.map(animeFold));
+            if (!animes.length && (this.#amqNames?.has(key) ?? true)) void this.#fetchAnimeByName(name, key);
+            return animes;
+        }
+
+        async #fetchAnimeByName(name, key) {
+            try {
+                const res = await fetch("https://anisongdb.com/api/search_request", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        and_logic: false,
+                        ignore_duplicate: false,
+                        anime_search_filter: { search: name, partial_match: false }
+                    })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const found = new Map();
+                for (const r of await res.json()) {
+                    const names = [r.animeJPName, r.animeENName, ...[r.animeAltName ?? []].flat()];
+                    if (!names.some(n => animeFold(n) === key)) continue;
+                    const anilist = r.linked_ids?.anilist, mal = r.linked_ids?.myanimelist;
+                    if (anilist || mal) found.set(anilist ?? `mal${mal}`, { anilist, mal });
+                }
+                this.#nameCache.set(key, [...found.values()]);
+                // mostra na hora, sem esperar o ciclo de 0,5s
+                if (found.size) {
+                    this.#animeTick();
+                    this.#updateScoreboard();
+                }
+            } catch (e) {
+                console.warn("S/A: busca do anime no AnisongDB", e);
+                setTimeout(() => this.#nameCache.delete(key), 60000);
+            }
+        }
+
+        // Reage rápido ao que digito, sem esperar o ciclo de 0,5s
+        #watchAnimeInput() {
+            if (!this.#enabled || !showCharImages || this.#officialInfo || !unsafeWindow.quiz?.inQuiz) return;
+            const typed = this.#typed;
+            const text = String(document.getElementById("qpAnswerInput")?.value ?? "").trim();
+            if (text === typed.text && (text === typed.stable || Date.now() - typed.since < 250)) return;
+            this.#animeTick();
+            if (typed.stable === text) this.#updateScoreboard();
+        }
+
+        // Durante o chute: animes da música (para os pontos) e a grade de imagens
+        #animeTick() {
+            const quiz = unsafeWindow.quiz;
+            if (!this.#enabled || !quiz?.inQuiz || this.#officialInfo) return; // desligado: não consulta nada
+            this.#lookupSongAnimes();
+            this.#gridUnits = null;
+            this.#gridChoices = [];
+            if (!showCharImages || quiz.isSpectator || quiz.gameMode === "Ranked") return;
+
+            // meu texto só vale depois de 0,25s parado (evita "K" enquanto digito "Kaguya")
+            const typed = this.#typed;
+            const text = String(document.getElementById("qpAnswerInput")?.value ?? "").trim();
+            if (text !== typed.text) {
+                typed.text = text;
+                typed.since = Date.now();
+            } else if (text !== typed.stable && Date.now() - typed.since >= 250) {
+                typed.stable = text;
+                this.#gridPick = null;
+            }
+
+            // primeiro o meu, depois os do time do envio mais recente ao mais antigo
+            const team = quiz.teamMode
+                ? this.#answersOf(this.#myOwner(), unsafeWindow.selfName).reverse()
+                : [];
+            const seen = new Set();
+            for (const name of [typed.stable, ...team]) {
+                const key = animeFold(name);
+                if (!key || seen.has(key)) continue;
+                seen.add(key);
+                let units = this.#unitsCache.get(key);
+                if (!units) {
+                    units = this.#unitsForAnimes(this.#findAnimes(name));
+                    if (units.length) this.#unitsCache.set(key, units);
+                }
+                if (units.length) this.#gridChoices.push({ key, name, units });
+            }
+
+            // só um anime por vez na tela, para não travar
+            const choice = this.#gridChoices.find(c => c.key === this.#gridPick) ?? this.#gridChoices[0];
+            if (!choice) return;
+            this.#gridUnits = choice.units;
+            void this.#loadGridImages(choice.units);
+        }
+
+        async #loadGridImages(units) {
+            const missing = units.map(u => u.id)
+                .filter(id => !characterImages.has(id) && !this.#imagesAsked.has(id));
+            missing.forEach(id => this.#imagesAsked.add(id));
+            for (let i = 0; i < missing.length; i += 50) {
+                const batch = missing.slice(i, i + 50);
+                try {
+                    await loadCharacterImage(batch[0], batch);
+                    this.#updateScoreboard();
+                } catch (e) {
+                    console.warn("S/A: imagens dos personagens", e);
+                    setTimeout(() => batch.forEach(id => this.#imagesAsked.delete(id)), 60000);
+                }
+            }
+        }
+
+        // Grade 2x2 (rolável), só imagens
+        #renderCharacterGrid(box, units) {
+            const minimized = GM_getValue("sam_ch_list_min", false);
+            const items = units.map(u => ({ id: u.id, url: characterImages.get(u.id) }))
+                .filter(item => item.url && !item.url.includes("default.jpg"));
+            const choices = this.#gridChoices;
+            const index = Math.max(0, choices.findIndex(c => c.units === units));
+            const name = choices[index]?.name ?? "";
+            const key = JSON.stringify(["grid", minimized, name, choices.length, items]);
+            if (box.dataset.key === key) return;
+            box.dataset.key = key;
+
+            const scroll = box.dataset.anime === name ? box.lastElementChild?.scrollTop ?? 0 : 0;
+            box.dataset.anime = name;
+            const title = document.createElement("div");
+            title.textContent = `${minimized ? "▸" : "▾"} Characters`;
+            title.style.cssText = "cursor:pointer;font-weight:bold;text-align:center;user-select:none";
+            title.onclick = () => {
+                GM_setValue("sam_ch_list_min", !minimized);
+                this.#updateScoreboard();
+            };
+
+            // anime mostrado; com mais de um no time, clique para trocar
+            const label = document.createElement("div");
+            label.textContent = choices.length > 1 ? `⇄ ${name} (${index + 1}/${choices.length})` : name;
+            label.style.cssText = "text-align:center;user-select:none;opacity:.85";
+            if (choices.length > 1) {
+                label.style.cursor = "pointer";
+                label.onclick = () => {
+                    this.#gridPick = choices[(index + 1) % choices.length].key;
+                    this.#animeTick();
+                    this.#updateScoreboard();
+                };
+            }
+
+            const list = document.createElement("div");
+            list.dataset.grid = "1";
+            list.style.cssText = "position:relative;grid-template-columns:1fr 1fr;gap:3px;align-content:start;max-height:260px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6f6f6f #333";
+            list.style.display = minimized ? "none" : "grid";
+            for (const { id, url } of items) {
+                const cell = document.createElement("div");
+                cell.dataset.id = id;
+                cell.style.cssText = "position:relative;min-height:0;overflow:hidden";
+                const img = document.createElement("img");
+                img.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:top";
+                img.loading = "lazy";
+                img.decoding = "async";
+                img.src = url;
+                const check = document.createElement("div"); // já foi escrito
+                check.textContent = "✔";
+                check.style.cssText = "position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(46,204,113,.45);color:#fff;font-size:40px;text-shadow:0 0 5px #000";
+                cell.append(img, check);
+                list.appendChild(cell);
+            }
+            if (!items.length) list.textContent = "Loading…";
+            hideCharacterImage();
+            box.replaceChildren(title, label, list);
+            list.scrollTop = scroll;
+        }
+
+        #matchesCharacter(answer, unit) {
+            return samMode === 2
+                ? unit.names.some(name => strictContains(answer, name))
+                : validCharName(answer, unit.names);
+        }
+
+        // Marca na grade os personagens já escritos por mim ou pelo time
+        #markGrid(shell) {
+            const list = shell.querySelector("#sam-ch-list")?.lastElementChild;
+            if (!list?.dataset.grid || !this.#gridUnits) return;
+
+            const me = unsafeWindow.selfName;
+            const answers = [this.#characterField?.value, this.#currentCharacter];
+            if (unsafeWindow.quiz?.teamMode) {
+                for (const name of this.#getTeamMembers(me)) {
+                    if (name !== me) answers.push(this.#playerAnswers.character.get(name));
+                }
+            }
+            const typed = answers.map(a => String(a ?? "").trim()).filter(Boolean);
+            const units = new Map(this.#gridUnits.map(u => [u.id, u]));
+
+            const cells = [...list.children].filter(cell => cell.dataset.id);
+            let changed = false;
+            for (const cell of cells) {
+                const unit = units.get(cell.dataset.id);
+                const done = !!unit && typed.some(a => this.#matchesCharacter(a, unit));
+                if (done === !!cell.dataset.done) continue;
+                changed = true;
+                cell.dataset.done = done ? "1" : "";
+                cell.lastElementChild.style.display = done ? "flex" : "none";
+            }
+            // rola só quando uma marca muda, para não brigar com a rolagem manual
+            if (changed) this.#scrollGrid(list, cells);
+        }
+
+        // Quando todos os visíveis já foram escritos, vai para o próximo que falta
+        #scrollGrid(list, cells) {
+            if (!list.clientHeight) return; // minimizada
+            const top = list.scrollTop;
+            const visible = cells.filter(cell => {
+                const middle = cell.offsetTop + cell.offsetHeight / 2;
+                return middle > top && middle < top + list.clientHeight;
+            });
+            if (!visible.length || visible.some(cell => !cell.dataset.done)) return;
+            const after = cells.slice(cells.indexOf(visible[visible.length - 1]) + 1);
+            const next = after.find(cell => !cell.dataset.done) ?? cells.find(cell => !cell.dataset.done);
+            if (next) list.scrollTo({ top: next.offsetTop, behavior: "smooth" });
+        }
+
         // Marca os personagens cuja voz está entre os artistas (ou membros dos grupos)
-        #markSingers() {
+        #markSingers(units) {
             const song = this.#getSongData();
             if (!song) return;
             const blocks = song[3]?.length ? song[3] : [[song[2]]];
@@ -2400,7 +2828,7 @@ function charMessageLines(found, names) {
                     .forEach(part => keys.add(voiceKey(part)));
             }
             keys.delete("");
-            for (const unit of this.#charUnits) {
+            for (const unit of units) {
                 // "Narrator" é o mesmo id em centenas de animes: nunca usa as vozes dos outros
                 const voices = this.#characterVoices.get(`${unit.anime}/${unit.id}`)
                     ?? (unit.names[0] === "Narrator" ? null : this.#characterVoices.get(unit.id));
@@ -2417,14 +2845,12 @@ function charMessageLines(found, names) {
             }
             let gained = 0;
             let matched = false;
-            this.#charUnits.forEach((unit, i) => {
-                if (samMode === 2
-                    ? !unit.names.some(name => strictContains(answer, name))
-                    : !validCharName(answer, unit.names)) return;
+            this.#unitsFor(team ?? player).forEach(unit => {
+                if (!this.#matchesCharacter(answer, unit)) return;
                 matched = true;
                 unit.foundBy.add(team ?? player);
-                if (teamSet?.has(i)) return;
-                teamSet?.add(i);
+                if (teamSet?.has(unit.id)) return;
+                teamSet?.add(unit.id);
                 gained++;
             });
             const slot = this.#playerContainers.get(player);
@@ -2903,6 +3329,7 @@ function charMessageLines(found, names) {
             this.#renderCharacterList(shell, teamMode);
             positionSaScoreboard();
             this.#fitPanel(shell, entriesEl);
+            this.#markGrid(shell); // depois do ajuste de altura
         }
 
         // O painel copia a altura fixa do placar do AMQ: libera para crescer sem sobrepor
@@ -2937,7 +3364,11 @@ function charMessageLines(found, names) {
                     space += Math.max(0, entriesEl.offsetHeight - height);
                     set(entriesEl, { "max-height": `${Math.round(height)}px` });
                 }
-                list.style.maxHeight = `${Math.round(Math.max(40, Math.min(260, space)))}px`;
+                const grid = !!list.dataset.grid;
+                const height = Math.round(Math.max(40, Math.min(grid ? 360 : 260, space)));
+                list.style.maxHeight = `${height}px`;
+                // duas linhas visíveis por vez
+                if (grid) list.style.gridAutoRows = `${Math.floor((height - 3) / 2)}px`;
             }
         }
 
@@ -2954,6 +3385,11 @@ function charMessageLines(found, names) {
             const nameRef = shell.querySelector(`#${SA_SCOREBOARD_ENTRIES_ID} .qpsPlayerName`);
             if (nameRef) box.style.fontSize = getComputedStyle(nameRef).fontSize;
 
+            if (this.#gridUnits) {
+                this.#renderCharacterGrid(box, this.#gridUnits);
+                return;
+            }
+
             const me = unsafeWindow.selfName;
             const owner = teamMode ? this.#getPlayerTeamNumber(me) : me;
             const units = this.#charUnits
@@ -2965,7 +3401,10 @@ function charMessageLines(found, names) {
             if (box.dataset.key === key) return;
             box.dataset.key = key;
 
-            const scroll = box.lastElementChild?.scrollTop ?? 0;
+            // não herda a rolagem da grade de imagens
+            const previous = box.lastElementChild;
+            const scroll = previous && !previous.dataset.grid ? previous.scrollTop : 0;
+            delete box.dataset.anime; // e a grade não herda a rolagem dos nomes
             const title = document.createElement("div");
             const hits = units.filter(u => u.found).length;
             title.textContent = `${minimized ? "▸" : "▾"} Characters${units.length ? ` (${hits}/${units.length})` : ""}`;
